@@ -7,7 +7,7 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import { createVar, style } from '@vanilla-extract/css';
+import { createVar, globalStyle, style } from '@vanilla-extract/css';
 import { recipe, RecipeVariants } from '@vanilla-extract/recipes';
 import { color, config, DefaultReset, Disabled, FocusOutline, toRem } from 'folds';
 import { ContainerColor } from '../../styles/ContainerColor.css';
@@ -71,36 +71,36 @@ export const DropTarget = style({
   },
 });
 
-const PUSH_X = 2;
+/*
+ * Caramel: Discord-style rail item. A white pill on the left edge grows on
+ * hover (20px) and for the selected server (40px). The avatar morphs from a
+ * circle into a rounded square on hover / when selected (see globalStyles below).
+ */
 export const SidebarItem = recipe({
   base: [
     DefaultReset,
     {
-      minWidth: toRem(42),
+      minWidth: toRem(48),
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       position: 'relative',
-      transition: 'transform 200ms cubic-bezier(0, 0.8, 0.67, 0.97)',
 
       selectors: {
-        '&:hover': {
-          transform: `translateX(${toRem(PUSH_X)})`,
-        },
         '&::before': {
           content: '',
-          display: 'none',
           position: 'absolute',
-          left: toRem(-11.5 - PUSH_X),
-          width: toRem(3 + PUSH_X),
-          height: toRem(16),
+          left: toRem(-12),
+          width: toRem(4),
+          height: toRem(0),
+          opacity: 0,
           borderRadius: `0 ${toRem(4)} ${toRem(4)} 0`,
-          background: 'CurrentColor',
-          transition: 'height 200ms linear',
+          background: 'var(--cm-rail-pill, CurrentColor)',
+          transition: 'height 160ms ease-out, opacity 160ms ease-out',
         },
         '&:hover::before': {
-          display: 'block',
-          width: toRem(3),
+          opacity: 1,
+          height: toRem(20),
         },
       },
     },
@@ -111,12 +111,9 @@ export const SidebarItem = recipe({
     active: {
       true: {
         selectors: {
-          '&::before': {
-            display: 'block',
-            height: toRem(24),
-          },
-          '&:hover::before': {
-            width: toRem(3 + PUSH_X),
+          '&::before, &:hover::before': {
+            opacity: 1,
+            height: toRem(40),
           },
         },
       },
@@ -177,13 +174,16 @@ export const SidebarAvatar = recipe({
         height: toRem(34),
       },
       '400': {
-        width: toRem(42),
-        height: toRem(42),
+        width: toRem(48),
+        height: toRem(48),
       },
     },
     outlined: {
       true: {
-        border: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
+        // Caramel: icon tabs (home, DMs, explore, create, ...) sit on a filled
+        // circle like Discord's instead of an outlined one.
+        backgroundColor: color.Surface.Container,
+        color: color.Surface.OnContainer,
       },
     },
   },
@@ -198,8 +198,8 @@ export const SidebarFolder = recipe({
     ContainerColor({ variant: 'Background' }),
     {
       padding: config.space.S100,
-      width: toRem(42),
-      minHeight: toRem(42),
+      width: toRem(48),
+      minHeight: toRem(48),
       display: 'flex',
       flexWrap: 'wrap',
       outline: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
@@ -255,3 +255,36 @@ export const SidebarFolderDropTarget = recipe({
   },
 });
 export type SidebarFolderDropTargetVariants = RecipeVariants<typeof SidebarFolderDropTarget>;
+
+/* ---------- Caramel: Discord rail avatar morph ---------- */
+export const RailAvatar = style({
+  transition: 'border-radius 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out',
+});
+export const RailAvatarGreen = style({});
+
+globalStyle(`${Sidebar} ${RailAvatar}`, {
+  borderRadius: '50%',
+});
+globalStyle(
+  `${Sidebar} :hover > ${RailAvatar}, ${Sidebar} [data-rail-active=true] > ${RailAvatar}, ${Sidebar} ${RailAvatar}[aria-pressed=true]`,
+  {
+    borderRadius: toRem(16),
+  }
+);
+globalStyle(
+  `${Sidebar} :hover > ${RailAvatar}[data-rail-icon=true], ${Sidebar} [data-rail-active=true] > ${RailAvatar}[data-rail-icon=true]`,
+  {
+    backgroundColor: color.Primary.Main,
+    color: color.Primary.OnMain,
+  }
+);
+globalStyle(`${Sidebar} ${RailAvatarGreen}[data-rail-icon=true]`, {
+  color: color.Success.Main,
+});
+globalStyle(
+  `${Sidebar} :hover > ${RailAvatarGreen}[data-rail-icon=true], ${Sidebar} [data-rail-active=true] > ${RailAvatarGreen}[data-rail-icon=true]`,
+  {
+    backgroundColor: color.Success.Main,
+    color: color.Success.OnMain,
+  }
+);

@@ -114,7 +114,7 @@ type AccountSwitcherProps = {
   cords: RectCords;
   requestClose: () => void;
 };
-function AccountSwitcher({ cords, requestClose }: AccountSwitcherProps) {
+export function AccountSwitcher({ cords, requestClose }: AccountSwitcherProps) {
   const navigate = useNavigate();
 
   const sessions = useSessions();

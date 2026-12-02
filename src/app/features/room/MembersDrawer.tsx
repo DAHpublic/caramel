@@ -159,7 +159,7 @@ function MemberItem({
           variant="Background"
           badge={presence && <PresenceBadge size="200" presence={presence.presence} />}
         >
-          <Avatar size="200">
+          <Avatar size="300" radii="Pill">
             <UserAvatar
               userId={member.userId}
               src={avatarUrl ?? undefined}

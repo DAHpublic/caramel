@@ -843,6 +843,7 @@ export function MessageAvatar({
         className={css.MessageAvatar}
         as="button"
         size="300"
+        radii="Pill"
         data-user-id={userId}
         onClick={onUserClick}
       >

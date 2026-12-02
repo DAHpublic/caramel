@@ -60,7 +60,7 @@ export const MemberTile = as<'button', MemberTileProps>(
           variant="Surface"
           badge={presence && <PresenceBadge size="300" presence={presence.presence} />}
         >
-          <Avatar size="300" radii="400">
+          <Avatar size="300" radii="Pill">
             <UserAvatar
               userId={member.userId}
               src={avatarUrl ?? undefined}
