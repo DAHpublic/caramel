@@ -16,14 +16,22 @@ import { trimReplyFromBody } from '../../utils/room';
 import { MessageTextBody } from './layout';
 import {
   AudioContent,
-  FileContent,
   ImageContent,
+  ReadPdfFile,
+  ReadTextFile,
   MessageEditedContent,
   VideoContent,
   FallbackContent,
 } from './content';
-import { FALLBACK_MIMETYPE, getBlobSafeMimeType } from '../../utils/mimeTypes';
-import { parseGeoUri, scaleYDimension } from '../../utils/common';
+import {
+  FALLBACK_MIMETYPE,
+  READABLE_EXT_TO_MIME_TYPE,
+  READABLE_TEXT_MIME_TYPES,
+  getBlobSafeMimeType,
+  getFileNameExt,
+  mimeTypeToExt,
+} from '../../utils/mimeTypes';
+import { bytesToSize, parseGeoUri, scaleYDimension } from '../../utils/common';
 import { Attachment, AttachmentBox, AttachmentContent, AttachmentHeader } from './attachment';
 import { FileHeader, FileDownloadButton } from './FileHeader';
 import { RenderBody } from './RenderBody';
@@ -31,6 +39,7 @@ import { rContent, rEncryptedFile, rInfo } from '../../../client/reader';
 import { UrlPreviewCard, UrlPreviewHolder } from '../url-preview';
 import { testMatrixTo } from '../../plugins/matrix-to';
 import { Code } from '../../styles/CustomHtml.css';
+import * as fileCardCss from './FileCard.css';
 
 type TextProps = {
   size?: 'T400' | 'T300' | 'T200';
@@ -323,22 +332,42 @@ export function MFile({ content, outlined }: MFileProps) {
   const body = rContent.filename(content) ?? rContent.body(content) ?? 'Unnamed File';
   const mimeType = rInfo.mimetype(fileInfo) ?? FALLBACK_MIMETYPE;
 
+  const encInfo = rContent.file(content);
+  const size = rInfo.size(fileInfo);
+  const ext = getFileNameExt(body) || mimeTypeToExt(mimeType);
+  const canReadText =
+    READABLE_TEXT_MIME_TYPES.includes(mimeType) ||
+    !!READABLE_EXT_TO_MIME_TYPE[getFileNameExt(body)];
+  const canReadPdf = mimeType === 'application/pdf';
+
+  // Caramel: compact Discord-style file card (icon, name, size, preview, download).
   return (
     <Attachment outlined={outlined}>
-      <AttachmentHeader>
-        <FileHeader body={body} mimeType={mimeType} />
-      </AttachmentHeader>
-      <AttachmentBox>
-        <AttachmentContent>
-          <FileContent
-            body={body}
-            mimeType={mimeType}
-            info={fileInfo ?? {}}
-            url={mxcUrl}
-            encInfo={rContent.file(content)}
-          />
-        </AttachmentContent>
-      </AttachmentBox>
+      <Box className={fileCardCss.FileCard} alignItems="Center" gap="300">
+        <Box shrink="No" className={fileCardCss.FileIcon} aria-hidden>
+          <Icon size="500" src={Icons.File} />
+          {ext && <span className={fileCardCss.FileExt}>{ext}</span>}
+        </Box>
+        <Box grow="Yes" direction="Column" style={{ minWidth: 0 }}>
+          <Text className={fileCardCss.FileName} size="T300" truncate title={body}>
+            {body}
+          </Text>
+          {typeof size === 'number' && (
+            <Text size="T200" priority="300">
+              {bytesToSize(size)}
+            </Text>
+          )}
+        </Box>
+        <Box shrink="No" gap="100">
+          {canReadText && (
+            <ReadTextFile body={body} mimeType={mimeType} url={mxcUrl} encInfo={encInfo} compact />
+          )}
+          {canReadPdf && (
+            <ReadPdfFile body={body} mimeType={mimeType} url={mxcUrl} encInfo={encInfo} compact />
+          )}
+          <FileDownloadButton filename={body} url={mxcUrl} mimeType={mimeType} encInfo={encInfo} />
+        </Box>
+      </Box>
     </Attachment>
   );
 }

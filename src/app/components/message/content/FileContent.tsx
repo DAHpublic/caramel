@@ -12,6 +12,7 @@ import {
   Box,
   Button,
   Icon,
+  IconButton,
   Icons,
   Modal,
   Overlay,
@@ -72,13 +73,54 @@ const renderErrorButton = (retry: () => void, text: string) => (
   </TooltipProvider>
 );
 
+function PreviewIconButton({
+  loading,
+  error,
+  onClick,
+}: {
+  loading: boolean;
+  error: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <TooltipProvider
+      position="Top"
+      tooltip={
+        <Tooltip variant={error ? 'Critical' : undefined}>
+          <Text size="T200">{error ? 'Failed to load file! Retry' : 'Preview'}</Text>
+        </Tooltip>
+      }
+    >
+      {(triggerRef) => (
+        <IconButton
+          ref={triggerRef}
+          size="300"
+          radii="300"
+          variant={error ? 'Critical' : 'SurfaceVariant'}
+          disabled={loading}
+          onClick={onClick}
+          aria-label="Preview"
+        >
+          {loading ? (
+            <Spinner size="100" variant="Secondary" />
+          ) : (
+            <Icon size="100" src={error ? Icons.Warning : Icons.Eye} />
+          )}
+        </IconButton>
+      )}
+    </TooltipProvider>
+  );
+}
+
 type ReadTextFileProps = {
   body: string;
   mimeType: string;
   url: string;
   encInfo?: object;
+  /** Caramel: small icon button for the Discord-style file card. */
+  compact?: boolean;
 };
-export function ReadTextFile({ body, mimeType, url, encInfo }: ReadTextFileProps) {
+export function ReadTextFile({ body, mimeType, url, encInfo, compact }: ReadTextFileProps) {
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const [textViewer, setTextViewer] = useState(false);
@@ -131,9 +173,19 @@ export function ReadTextFile({ body, mimeType, url, encInfo }: ReadTextFileProps
           </OverlayCenter>
         </Overlay>
       )}
-      {textState.status === AsyncStatus.Error ? (
-        renderErrorButton(loadText, 'Open File')
-      ) : (
+      {compact && (
+        <PreviewIconButton
+          loading={textState.status === AsyncStatus.Loading}
+          error={textState.status === AsyncStatus.Error}
+          onClick={() =>
+            textState.status === AsyncStatus.Success ? setTextViewer(true) : loadText()
+          }
+        />
+      )}
+      {!compact &&
+        textState.status === AsyncStatus.Error &&
+        renderErrorButton(loadText, 'Open File')}
+      {!compact && textState.status !== AsyncStatus.Error && (
         <Button
           variant="Secondary"
           fill="Solid"
@@ -165,8 +217,9 @@ export type ReadPdfFileProps = {
   mimeType: string;
   url: string;
   encInfo?: object;
+  compact?: boolean;
 };
-export function ReadPdfFile({ body, mimeType, url, encInfo }: ReadPdfFileProps) {
+export function ReadPdfFile({ body, mimeType, url, encInfo, compact }: ReadPdfFileProps) {
   const ct = useClient();
   const useAuthentication = useMediaAuthentication();
   const [pdfViewer, setPdfViewer] = useState(false);
@@ -212,9 +265,15 @@ export function ReadPdfFile({ body, mimeType, url, encInfo }: ReadPdfFileProps) 
           </OverlayCenter>
         </Overlay>
       )}
-      {pdfState.status === AsyncStatus.Error ? (
-        renderErrorButton(loadPdf, 'Open PDF')
-      ) : (
+      {compact && (
+        <PreviewIconButton
+          loading={pdfState.status === AsyncStatus.Loading}
+          error={pdfState.status === AsyncStatus.Error}
+          onClick={() => (pdfState.status === AsyncStatus.Success ? setPdfViewer(true) : loadPdf())}
+        />
+      )}
+      {!compact && pdfState.status === AsyncStatus.Error && renderErrorButton(loadPdf, 'Open PDF')}
+      {!compact && pdfState.status !== AsyncStatus.Error && (
         <Button
           variant="Secondary"
           fill="Solid"
