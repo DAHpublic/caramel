@@ -1,0 +1,6 @@
+[Unit]
+Description=Caramel backup
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/caramel-backup

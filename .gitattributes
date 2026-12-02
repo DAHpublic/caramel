@@ -1,0 +1,5 @@
+# Shell-Skripte und Configs für den Linux-Server immer mit LF
+deploy/** text eol=lf
+scripts/stickers/*.py text eol=lf
+*.webp binary
+*.png binary

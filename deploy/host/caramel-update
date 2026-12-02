@@ -1,0 +1,8 @@
+#!/bin/sh
+# Wöchentliches Update der Container-Images (nach dem Backup).
+set -eu
+cd /opt/caramel
+/usr/local/sbin/caramel-backup
+docker compose pull -q
+docker compose up -d --remove-orphans
+docker image prune -f >/dev/null

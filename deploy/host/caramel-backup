@@ -1,0 +1,8 @@
+#!/bin/sh
+# Tägliches Backup: Datenbank-Dump + Synapse-Schlüssel/Medien + Konfiguration. 7 Tage Aufbewahrung.
+set -eu
+D=/var/backups/caramel; T=$(date +%F_%H%M); mkdir -p "$D"; chmod 700 "$D"
+cd /opt/caramel
+docker compose exec -T postgres pg_dump -U synapse -Fc synapse > "$D/db_$T.dump"
+tar -czf "$D/files_$T.tgz" --exclude=data/postgres --exclude=data/synapse/media_store/remote_content --exclude=data/synapse/media_store/remote_thumbnail -C /opt/caramel .env docker-compose.yml Caddyfile livekit.yaml synapse data/synapse data/caddy
+find "$D" -type f -mtime +7 -delete

@@ -1,0 +1,75 @@
+# Caramel Produktions-Stack (läuft so auf zuckermafia.org).
+# Secrets stehen in .env (siehe .env.example), Einrichtung: deploy/README.md
+name: caramel
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: synapse
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synapse"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  synapse:
+    image: matrixdotorg/synapse:latest
+    environment:
+      SYNAPSE_CONFIG_PATH: /config/homeserver.yaml
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        python -m synapse.app.homeserver -c /config/homeserver.yaml --generate-keys
+        && chown -R 991:991 /data && exec /start.py
+    volumes:
+      - ./synapse/homeserver.yaml:/config/homeserver.yaml:ro
+      - ./synapse/log.config:/config/log.config:ro
+      - ./synapse/lk-jwt-registration.yaml:/config/lk-jwt-registration.yaml:ro
+      - ./data/synapse:/data
+    ports:
+      - "127.0.0.1:8008:8008"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    network_mode: host
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    restart: unless-stopped
+
+  lk-jwt:
+    image: ghcr.io/element-hq/lk-jwt-service:latest
+    environment:
+      LIVEKIT_URL: wss://rtc.zuckermafia.org/livekit/sfu
+      LIVEKIT_KEY: ${LIVEKIT_KEY}
+      LIVEKIT_SECRET: ${LIVEKIT_SECRET}
+      LIVEKIT_FULL_ACCESS_HOMESERVERS: zuckermafia.org
+      LIVEKIT_HS_SERVER_NAME: zuckermafia.org
+      LIVEKIT_AS_REGISTRATION_FILE: /config/lk-jwt-registration.yaml
+      LIVEKIT_SANITY_CHECK_INTERVAL_SECONDS: "60"
+    volumes:
+      - ./synapse/lk-jwt-registration.yaml:/config/lk-jwt-registration.yaml:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/caramel:ro
+      - ./data/caddy:/data
+      - ./data/caddy-config:/config
+    restart: unless-stopped
