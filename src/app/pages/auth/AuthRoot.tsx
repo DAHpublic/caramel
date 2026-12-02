@@ -38,6 +38,7 @@ import { AuthLayout, AuthLogo } from '../../components/auth-layout';
 import { useUnauthThemeManager } from '../ThemeManager';
 import { useSessions } from '../../hooks/useSessions';
 import { getRootPath } from '../pathUtils';
+import { BRAND } from '../../brand';
 
 const currentAuthPath = (pathname: string): string => {
   if (matchPath(LOGIN_PATH, pathname)) {
@@ -138,7 +139,7 @@ export function AuthRoot() {
         <Box grow="Yes" direction="Row" gap="300" alignItems="Center">
           <AuthLogo />
           <Box grow="Yes">
-            <Text size="H3">Cinny</Text>
+            <Text size="H3">{BRAND.name}</Text>
           </Box>
           {sessions.length > 0 && (
             <Chip

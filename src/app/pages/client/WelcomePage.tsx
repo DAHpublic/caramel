@@ -10,7 +10,8 @@ Please see LICENSE file in root of repository for full details.
 import React from 'react';
 import { Box, Button, Icon, Icons, Text, config, toRem } from 'folds';
 import { Page, PageHero, PageHeroSection } from '../../components/page';
-import CinnySVG from '../../../../public/res/svg/cinny.svg';
+import CaramelSVG from '../../../../public/res/svg/caramel.svg';
+import { BRAND } from '../../brand';
 
 export function WelcomePage() {
   return (
@@ -23,17 +24,13 @@ export function WelcomePage() {
       >
         <PageHeroSection>
           <PageHero
-            icon={<img width="70" height="70" src={CinnySVG} alt="Cinny Logo" />}
-            title="Welcome to Cinny"
+            icon={<img width="70" height="70" src={CaramelSVG} alt="Caramel Logo" />}
+            title={`Welcome to ${BRAND.name}`}
             subTitle={
               <span>
-                Yet another matrix client.{' '}
-                <a
-                  href="https://github.com/cinnyapp/cinny/releases"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  v4.12.8
+                {BRAND.tagline}{' '}
+                <a href={BRAND.releasesUrl} target="_blank" rel="noreferrer noopener">
+                  v{BRAND.version}
                 </a>
               </span>
             }
@@ -42,7 +39,7 @@ export function WelcomePage() {
               <Box grow="Yes" style={{ maxWidth: toRem(300) }} direction="Column" gap="300">
                 <Button
                   as="a"
-                  href="https://github.com/cinnyapp/cinny"
+                  href={BRAND.sourceUrl}
                   target="_blank"
                   rel="noreferrer noopener"
                   before={<Icon size="200" src={Icons.Code} />}
@@ -53,14 +50,14 @@ export function WelcomePage() {
                 </Button>
                 <Button
                   as="a"
-                  href="https://cinny.in/#sponsor"
+                  href={BRAND.upstreamUrl}
                   target="_blank"
                   rel="noreferrer noopener"
                   fill="Soft"
                   before={<Icon size="200" src={Icons.Heart} />}
                 >
                   <Text as="span" size="B400" truncate>
-                    Support
+                    Based on {BRAND.upstreamName}
                   </Text>
                 </Button>
               </Box>

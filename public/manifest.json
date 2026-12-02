@@ -1,14 +1,14 @@
 {
-  "name": "Cinny",
-  "short_name": "Cinny",
-  "description": "Yet another matrix client",
+  "name": "Caramel",
+  "short_name": "Caramel",
+  "description": "Chat, voice and files for your crew. A Discord-style Matrix client.",
   "dir": "auto",
-  "lang": "en-US",
+  "lang": "de-DE",
   "display": "standalone",
   "orientation": "portrait",
   "start_url": "./",
-  "background_color": "#fff",
-  "theme_color": "#fff",
+  "background_color": "#313338",
+  "theme_color": "#1E1F22",
   "icons": [
     {
       "src": "./public/android/android-chrome-36x36.png",

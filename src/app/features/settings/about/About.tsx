@@ -13,9 +13,10 @@ import { Page, PageContent, PageHeader } from '../../../components/page';
 import { SequenceCard } from '../../../components/sequence-card';
 import { SequenceCardStyle } from '../styles.css';
 import { SettingTile } from '../../../components/setting-tile';
-import CinnySVG from '../../../../../public/res/svg/cinny.svg';
+import CaramelSVG from '../../../../../public/res/svg/caramel.svg';
 import { clearNavToActivePathStore } from '../../../state/navToActivePath';
 import { useClient } from '../../../hooks/useClient';
+import { BRAND } from '../../../brand';
 
 type AboutProps = {
   requestClose: () => void;
@@ -52,23 +53,26 @@ export function About({ requestClose }: AboutProps) {
                 <Box shrink="No">
                   <img
                     style={{ width: toRem(60), height: toRem(60) }}
-                    src={CinnySVG}
-                    alt="Cinny logo"
+                    src={CaramelSVG}
+                    alt="Caramel logo"
                   />
                 </Box>
                 <Box direction="Column" gap="300">
                   <Box direction="Column" gap="100">
                     <Box gap="100" alignItems="End">
-                      <Text size="H3">Cinny</Text>
-                      <Text size="T200">v4.12.8</Text>
+                      <Text size="H3">{BRAND.name}</Text>
+                      <Text size="T200">v{BRAND.version}</Text>
                     </Box>
-                    <Text>Yet another matrix client.</Text>
+                    <Text>{BRAND.tagline}</Text>
+                    <Text size="T200" priority="300">
+                      Based on {BRAND.upstreamName} v{BRAND.upstreamVersion}
+                    </Text>
                   </Box>
 
                   <Box gap="200" wrap="Wrap">
                     <Button
                       as="a"
-                      href="https://github.com/cinnyapp/cinny"
+                      href={BRAND.sourceUrl}
                       rel="noreferrer noopener"
                       target="_blank"
                       variant="Secondary"
@@ -81,7 +85,7 @@ export function About({ requestClose }: AboutProps) {
                     </Button>
                     <Button
                       as="a"
-                      href="https://cinny.in/#sponsor"
+                      href={BRAND.upstreamUrl}
                       rel="noreferrer noopener"
                       target="_blank"
                       variant="Critical"
@@ -90,7 +94,7 @@ export function About({ requestClose }: AboutProps) {
                       radii="300"
                       before={<Icon src={Icons.Heart} size="100" filled />}
                     >
-                      <Text size="B300">Support</Text>
+                      <Text size="B300">{BRAND.upstreamName}</Text>
                     </Button>
                   </Box>
                 </Box>
