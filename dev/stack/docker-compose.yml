@@ -1,0 +1,71 @@
+# Caramel – lokaler Test-Stack (NUR für Entwicklung, nie öffentlich betreiben!)
+#
+#   Synapse (Homeserver)  ->  https://caramel.localhost
+#   LiveKit + lk-jwt      ->  https://rtc.caramel.localhost  (Sprach-/Videokanäle)
+#   Caddy                 ->  TLS (lokale CA) + .well-known
+#
+# Start:   docker compose -f dev/stack/docker-compose.yml up -d
+# Anleitung: docs/lokal-testen.md
+
+name: caramel-dev
+
+services:
+  synapse:
+    image: matrixdotorg/synapse:latest
+    environment:
+      SYNAPSE_CONFIG_PATH: /config/homeserver.yaml
+    # Beim ersten Start den Signaturschlüssel in /data erzeugen, dann normal starten.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        python -m synapse.app.homeserver -c /config/homeserver.yaml --generate-keys
+        && chown -R 991:991 /data && exec /start.py
+    volumes:
+      - ./synapse/homeserver.yaml:/config/homeserver.yaml:ro
+      - synapse-data:/data
+    ports:
+      # Direktzugriff ohne TLS, z. B. für scripts/dev/seed-demo.py
+      - "127.0.0.1:8008:8008"
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml --node-ip 127.0.0.1
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "127.0.0.1:7881:7881/tcp"
+      - "127.0.0.1:50000-50100:50000-50100/udp"
+    restart: unless-stopped
+
+  lk-jwt:
+    image: ghcr.io/element-hq/lk-jwt-service:latest
+    environment:
+      # Adresse, unter der der Browser LiveKit erreicht (über Caddy).
+      LIVEKIT_URL: wss://rtc.caramel.localhost/livekit/sfu
+      LIVEKIT_KEY: caramel-dev-key
+      LIVEKIT_SECRET: caramel-dev-secret-change-me-0123456789
+      LIVEKIT_FULL_ACCESS_HOMESERVERS: caramel.localhost
+      # Caddy nutzt eine lokale CA, der der Container nicht vertraut.
+      LIVEKIT_INSECURE_SKIP_VERIFY_TLS: YES_I_KNOW_WHAT_I_AM_DOING
+    depends_on: [synapse, livekit]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    ports:
+      - "127.0.0.1:443:443"
+    networks:
+      default:
+        # Damit lk-jwt den Homeserver unter seinem Namen findet.
+        aliases: [caramel.localhost, rtc.caramel.localhost]
+    depends_on: [synapse, lk-jwt, livekit]
+    restart: unless-stopped
+
+volumes:
+  synapse-data:
+  caddy-data:

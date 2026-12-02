@@ -1,0 +1,58 @@
+# Synapse-Konfiguration für den LOKALEN Test-Stack.
+# Offene Registrierung ohne Prüfung und feste Secrets: niemals so ins Internet!
+
+server_name: caramel.localhost
+public_baseurl: https://caramel.localhost/
+pid_file: /data/homeserver.pid
+report_stats: false
+
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    bind_addresses: ['0.0.0.0']
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+
+database:
+  name: sqlite3
+  args:
+    database: /data/homeserver.db
+
+media_store_path: /data/media_store
+max_upload_size: 100M
+signing_key_path: /data/signing.key
+trusted_key_servers: []
+suppress_key_server_warning: true
+
+registration_shared_secret: caramel-dev-registration-secret
+macaroon_secret_key: caramel-dev-macaroon-secret
+form_secret: caramel-dev-form-secret
+
+enable_registration: true
+enable_registration_without_verification: true
+
+# Großzügige Limits, damit Demo-Skript und Tests nicht gebremst werden.
+rc_message:
+  per_second: 100
+  burst_count: 200
+rc_registration:
+  per_second: 100
+  burst_count: 200
+rc_login:
+  address: { per_second: 100, burst_count: 200 }
+  account: { per_second: 100, burst_count: 200 }
+
+# MatrixRTC (Sprachkanäle) braucht diese Funktionen.
+experimental_features:
+  msc3266_enabled: true # Room summary API
+  msc4140_enabled: true # Delayed events (sauberes Verlassen bei Verbindungsabbruch)
+  msc4222_enabled: true # state_after in /sync
+  msc4143_enabled: true # MatrixRTC
+  msc4354_enabled: true # Sticky events
+max_event_delay_duration: 24h
+rc_delayed_event_mgmt:
+  per_second: 1
+  burst_count: 20
