@@ -1,0 +1,58 @@
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}
+
+zuckermafia.org {
+	import security
+
+	handle /.well-known/matrix/* {
+		header Content-Type application/json
+		header Access-Control-Allow-Origin *
+		respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://matrix.zuckermafia.org"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://rtc.zuckermafia.org/livekit/jwt"}]}`
+		respond /.well-known/matrix/server `{"m.server":"matrix.zuckermafia.org:443"}`
+		respond 404
+	}
+
+	handle {
+		root * /srv/caramel
+		header X-Frame-Options SAMEORIGIN
+		header Content-Security-Policy "frame-ancestors 'self'"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+matrix.zuckermafia.org {
+	import security
+	handle /_matrix/* {
+		reverse_proxy 127.0.0.1:8008
+	}
+	handle /_synapse/client/* {
+		reverse_proxy 127.0.0.1:8008
+	}
+	handle {
+		respond 404
+	}
+}
+
+rtc.zuckermafia.org {
+	import security
+	handle_path /livekit/jwt/* {
+		reverse_proxy 127.0.0.1:8080
+	}
+	handle_path /livekit/sfu/* {
+		reverse_proxy 127.0.0.1:7880
+	}
+	handle {
+		respond 404
+	}
+}
+
+srv01.zuckermafia.org {
+	respond 404
+}

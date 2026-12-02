@@ -9,6 +9,12 @@ Ersetze sie überall durch deine eigene.
 > konfiguriert** (offene Registrierung, feste Secrets) und darf so nicht ins
 > Internet.
 
+> Eine fertige, abgesicherte Produktions-Konfiguration (so läuft
+> zuckermafia.org) mit Installations-, Backup- und Update-Skripten liegt in
+> [`deploy/`](../deploy/README.md). Dort ist lk-jwt-service zusätzlich als
+> Application Service eingebunden (`LIVEKIT_HS_SERVER_NAME`,
+> `msc4502_enabled`/`msc4512_enabled`), wie es aktuelle Versionen verlangen.
+
 ## Überblick
 
 | Dienst             | Aufgabe                                              | Adresse (Beispiel)               |
