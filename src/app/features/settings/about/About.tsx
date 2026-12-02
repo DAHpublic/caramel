@@ -126,6 +126,54 @@ export function About({ requestClose }: AboutProps) {
                 </SequenceCard>
               </Box>
               <Box direction="Column" gap="100">
+                <Text size="L400">Rechtliches</Text>
+                <SequenceCard
+                  className={SequenceCardStyle}
+                  variant="SurfaceVariant"
+                  direction="Column"
+                  gap="400"
+                >
+                  <SettingTile
+                    title="Datenschutzerklärung"
+                    description="Welche Daten anfallen, wo sie liegen und welche Rechte du hast."
+                    after={
+                      <Button
+                        as="a"
+                        href={BRAND.privacyUrl}
+                        target="_blank"
+                        rel="noopener"
+                        variant="Secondary"
+                        fill="Soft"
+                        size="300"
+                        radii="300"
+                        outlined
+                      >
+                        <Text size="B300">Öffnen</Text>
+                      </Button>
+                    }
+                  />
+                  <SettingTile
+                    title="Impressum"
+                    description="Wer diesen Server betreibt und wie du ihn erreichst."
+                    after={
+                      <Button
+                        as="a"
+                        href={BRAND.imprintUrl}
+                        target="_blank"
+                        rel="noopener"
+                        variant="Secondary"
+                        fill="Soft"
+                        size="300"
+                        radii="300"
+                        outlined
+                      >
+                        <Text size="B300">Öffnen</Text>
+                      </Button>
+                    }
+                  />
+                </SequenceCard>
+              </Box>
+              <Box direction="Column" gap="100">
                 <Text size="L400">Credits</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
