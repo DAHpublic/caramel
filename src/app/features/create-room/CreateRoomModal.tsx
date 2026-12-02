@@ -63,7 +63,7 @@ function CreateRoomModal({ state }: CreateRoomModalProps) {
                 >
                   <Box grow="Yes">
                     <Text size="H4">
-                      {type === CreateRoomType.VoiceRoom ? 'New Voice Room' : 'New Chat Room'}
+                      {type === CreateRoomType.VoiceRoom ? 'New Voice Channel' : 'New Text Channel'}
                     </Text>
                   </Box>
                   <Box shrink="No">

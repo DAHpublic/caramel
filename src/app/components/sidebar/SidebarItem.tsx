@@ -16,6 +16,7 @@ export const SidebarItem = as<'div', css.SidebarItemVariants>(
   ({ as: AsSidebarAvatarBox = 'div', className, active, ...props }, ref) => (
     <AsSidebarAvatarBox
       className={classNames(css.SidebarItem({ active }), className)}
+      data-rail-active={active ? true : undefined}
       {...props}
       ref={ref}
     />
@@ -58,16 +59,23 @@ export function SidebarItemTooltip({
   );
 }
 
-export const SidebarAvatar = as<'div', css.SidebarAvatarVariants & ComponentProps<typeof Avatar>>(
-  ({ className, size, outlined, radii, ...props }, ref) => (
-    <Avatar
-      className={classNames(css.SidebarAvatar({ size, outlined }), className)}
-      radii={radii}
-      {...props}
-      ref={ref}
-    />
-  )
-);
+export const SidebarAvatar = as<
+  'div',
+  css.SidebarAvatarVariants & ComponentProps<typeof Avatar> & { green?: boolean }
+>(({ className, size, outlined, radii, green, ...props }, ref) => (
+  <Avatar
+    className={classNames(
+      css.SidebarAvatar({ size, outlined }),
+      (size === undefined || size === '400') && css.RailAvatar,
+      green && css.RailAvatarGreen,
+      className
+    )}
+    data-rail-icon={outlined ? true : undefined}
+    radii={radii}
+    {...props}
+    ref={ref}
+  />
+));
 
 export const SidebarFolder = as<'div', css.SidebarFolderVariants>(
   ({ as: AsSidebarFolder = 'div', className, state, ...props }, ref) => (
