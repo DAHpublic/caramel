@@ -13,4 +13,7 @@ export const BRAND = {
   upstreamName: 'Cinny',
   upstreamUrl: 'https://github.com/cinnyapp/cinny',
   upstreamVersion: '4.12.8',
+  /** Rechtsseiten (statisches HTML aus public/legal, ohne Login erreichbar). */
+  privacyUrl: '/public/legal/datenschutz.html',
+  imprintUrl: '/public/legal/impressum.html',
 } as const;
