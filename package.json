@@ -1,7 +1,7 @@
 {
-  "name": "cinny",
-  "version": "4.12.8",
-  "description": "Yet another matrix client",
+  "name": "caramel",
+  "version": "0.1.0",
+  "description": "Caramel \u2013 a Discord-style Matrix client (based on Cinny)",
   "main": "index.js",
   "type": "module",
   "engines": {
@@ -30,7 +30,7 @@
     }
   },
   "keywords": [],
-  "author": "Ajay Bura",
+  "author": "Zuckermafia (based on Cinny by Ajay Bura)",
   "license": "AGPL-3.0-only",
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "1.1.6",

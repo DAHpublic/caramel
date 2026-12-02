@@ -7,10 +7,9 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import { lightTheme } from 'folds';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { onDarkFontWeight, onLightFontWeight } from '../../config.css';
-import { butterTheme, darkTheme, silverTheme } from '../../colors.css';
+import { caramelDarkTheme, caramelLightTheme, discordTheme, venylTheme } from '../../colors.css';
 import { useSetting } from '../state/hooks/settings';
 
 export enum ThemeKind {
@@ -24,30 +23,32 @@ export type Theme = {
   classNames: string[];
 };
 
+/** Discord classic colors. Default theme of Caramel. */
+export const DiscordTheme: Theme = {
+  id: 'discord-theme',
+  kind: ThemeKind.Dark,
+  classNames: ['dark-theme', 'cm-discord-theme', discordTheme, onDarkFontWeight, 'prism-dark'],
+};
 export const LightTheme: Theme = {
   id: 'light-theme',
   kind: ThemeKind.Light,
-  classNames: [lightTheme, onLightFontWeight, 'prism-light'],
-};
-
-export const SilverTheme: Theme = {
-  id: 'silver-theme',
-  kind: ThemeKind.Light,
-  classNames: ['silver-theme', silverTheme, onLightFontWeight, 'prism-light'],
+  classNames: ['cm-light-theme', caramelLightTheme, onLightFontWeight, 'prism-light'],
 };
 export const DarkTheme: Theme = {
   id: 'dark-theme',
   kind: ThemeKind.Dark,
-  classNames: ['dark-theme', darkTheme, onDarkFontWeight, 'prism-dark'],
+  classNames: ['dark-theme', 'cm-dark-theme', caramelDarkTheme, onDarkFontWeight, 'prism-dark'],
 };
-export const ButterTheme: Theme = {
-  id: 'butter-theme',
+export const VenylTheme: Theme = {
+  id: 'venyl-theme',
   kind: ThemeKind.Dark,
-  classNames: ['butter-theme', butterTheme, onDarkFontWeight, 'prism-dark'],
+  classNames: ['dark-theme', 'cm-venyl-theme', venylTheme, onDarkFontWeight, 'prism-dark'],
 };
 
+export const DefaultTheme = DiscordTheme;
+
 export const useThemes = (): Theme[] => {
-  const themes: Theme[] = useMemo(() => [LightTheme, SilverTheme, DarkTheme, ButterTheme], []);
+  const themes: Theme[] = useMemo(() => [DiscordTheme, LightTheme, DarkTheme, VenylTheme], []);
 
   return themes;
 };
@@ -55,10 +56,10 @@ export const useThemes = (): Theme[] => {
 export const useThemeNames = (): Record<string, string> =>
   useMemo(
     () => ({
+      [DiscordTheme.id]: 'Discord',
       [LightTheme.id]: 'Light',
-      [SilverTheme.id]: 'Silver',
       [DarkTheme.id]: 'Dark',
-      [ButterTheme.id]: 'Butter',
+      [VenylTheme.id]: 'Venyl',
     }),
     []
   );
@@ -92,14 +93,14 @@ export const useActiveTheme = (): Theme => {
   const [darkThemeId] = useSetting('darkThemeId');
 
   if (!systemTheme) {
-    const selectedTheme = themes.find((theme) => theme.id === themeId) ?? LightTheme;
+    const selectedTheme = themes.find((theme) => theme.id === themeId) ?? DefaultTheme;
 
     return selectedTheme;
   }
 
   const selectedTheme =
     systemThemeKind === ThemeKind.Dark
-      ? themes.find((theme) => theme.id === darkThemeId) ?? DarkTheme
+      ? themes.find((theme) => theme.id === darkThemeId) ?? DiscordTheme
       : themes.find((theme) => theme.id === lightThemeId) ?? LightTheme;
 
   return selectedTheme;

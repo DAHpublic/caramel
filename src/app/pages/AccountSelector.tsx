@@ -41,6 +41,7 @@ import { useSessionRequest } from '../hooks/sw/useSessionRequest';
 import { useDocumentVisibilityChange } from '../hooks/useDocumentVisibilityChange';
 import { useDocumentFocusChange } from '../hooks/useDocumentFocusChange';
 import { useSingleSessionTab } from '../hooks/useSingleSessionTab';
+import { BRAND } from '../brand';
 
 function AccountCard({ session }: { session: Session }) {
   const { userId } = session;
@@ -144,7 +145,7 @@ export function AccountSelector() {
           <AuthLogo large />
           <Box direction="Column" gap="100" alignItems="Center">
             <Text size="H3" priority="400" align="Center">
-              Welcome to Cinny
+              Welcome to {BRAND.name}
             </Text>
             <Text size="T300" priority="400" align="Center">
               Choose an account to continue.

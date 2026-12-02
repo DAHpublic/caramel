@@ -15,9 +15,8 @@ import { ContainerColor } from '../../styles/ContainerColor.css';
 export const Sidebar = style([
   DefaultReset,
   {
-    width: toRem(66),
-    backgroundColor: color.Background.Container,
-    borderRight: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
+    width: toRem(72),
+    backgroundColor: `var(--cm-rail, ${color.Background.Container})`,
 
     display: 'flex',
     flexDirection: 'column',

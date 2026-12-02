@@ -14,15 +14,16 @@ import { useSetting } from '../../state/hooks/settings';
 import { unreadRoomsAtom } from '../../state/room/roomToUnread';
 import { roomToNotificationsAtom } from '../../state/room/roomToNotifications';
 import { notificationPermission, setFavicon, tryNotify } from '../../utils/dom';
-import LogoSVG from '../../../../public/res/svg/cinny.svg';
-import LogoUnreadSVG from '../../../../public/res/svg/cinny-unread.svg';
-import LogoHighlightSVG from '../../../../public/res/svg/cinny-highlight.svg';
+import LogoSVG from '../../../../public/res/svg/caramel.svg';
+import LogoUnreadSVG from '../../../../public/res/svg/caramel-unread.svg';
+import LogoHighlightSVG from '../../../../public/res/svg/caramel-highlight.svg';
 import { getRoomsTotalNotifications } from '../../state/hooks/roomNotifications';
 import { useClient } from '../../hooks/useClient';
 import { getInboxInvitesPath, getInboxNotificationsPath } from '../pathUtils';
 import InviteSound from '../../../../public/sound/invite.ogg';
 import NotificationSound from '../../../../public/sound/notification.ogg';
 import { useSound } from '../../hooks/useSound';
+import { BRAND } from '../../brand';
 
 function SystemEmojiFeature() {
   const [twitterEmoji] = useSetting('twitterEmoji');
@@ -144,9 +145,9 @@ function MessageNotifications() {
       const noti = new window.Notification(total === 1 ? 'New message' : `${total} new messages`, {
         icon: LogoSVG,
         badge: LogoSVG,
-        body: 'You have unread notifications in Cinny.',
+        body: `You have unread notifications in ${BRAND.name}.`,
         silent: true,
-        tag: 'cinny-messages',
+        tag: 'caramel-messages',
       });
 
       noti.onclick = () => {
