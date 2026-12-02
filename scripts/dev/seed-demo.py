@@ -7,7 +7,8 @@ so the UI can be tried without a real community.
 Usage:
     python3 scripts/dev/seed-demo.py [--hs http://localhost:8008] [--password demo1234]
 
-Needs a homeserver with open registration (the dev stack in docs/dev/ has it).
+Needs a homeserver with open registration, e.g. the local stack in dev/stack/
+(see docs/lokal-testen.md; use --hs http://127.0.0.1:8008 there).
 Only uses the Python standard library. Never point this at a real server.
 """
 

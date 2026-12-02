@@ -1,0 +1,27 @@
+# Lokaler Reverse-Proxy. `tls internal` erzeugt Zertifikate aus einer lokalen CA
+# (Root-Zertifikat: siehe docs/lokal-testen.md).
+
+caramel.localhost {
+	tls internal
+
+	header /.well-known/matrix/* {
+		Content-Type application/json
+		Access-Control-Allow-Origin *
+	}
+	respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://caramel.localhost"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://rtc.caramel.localhost/livekit/jwt"}]}`
+	respond /.well-known/matrix/server `{"m.server":"caramel.localhost:443"}`
+
+	reverse_proxy /_matrix/* synapse:8008
+	reverse_proxy /_synapse/client/* synapse:8008
+}
+
+rtc.caramel.localhost {
+	tls internal
+
+	handle_path /livekit/jwt/* {
+		reverse_proxy lk-jwt:8080
+	}
+	handle_path /livekit/sfu/* {
+		reverse_proxy livekit:7880
+	}
+}
