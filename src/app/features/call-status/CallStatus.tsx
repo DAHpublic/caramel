@@ -98,10 +98,15 @@ export function CallStatus({ callEmbed }: CallStatusProps) {
 export function CallStatusRenderer() {
   const callEmbed = useCallEmbed();
   const selectedRoom = useSelectedRoom();
+  const screenSize = useScreenSize();
 
   if (!callEmbed) return null;
 
   if (callEmbed.roomId === selectedRoom) return null;
+
+  // Caramel: on desktop the "Voice Connected" box above the user panel
+  // replaces this bar; on phones the channel list is hidden, so keep it there.
+  if (screenSize !== ScreenSize.Mobile) return null;
 
   return <CallStatus callEmbed={callEmbed} />;
 }

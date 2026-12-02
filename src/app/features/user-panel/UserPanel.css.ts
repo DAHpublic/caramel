@@ -48,3 +48,33 @@ export const UserText = style({
 export const MutedIcon = style({
   color: color.Critical.Main,
 });
+
+export const VoicePanel = style({
+  flexShrink: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: config.space.S100,
+  padding: `${config.space.S200} ${config.space.S200} ${config.space.S100}`,
+  backgroundColor: `var(--cm-panel, ${color.Background.ContainerHover})`,
+  borderBottom: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
+});
+
+export const VoiceInfo = style({
+  all: 'unset',
+  boxSizing: 'border-box',
+  cursor: 'pointer',
+  flexGrow: 1,
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: toRem(2),
+  padding: `${toRem(2)} ${toRem(4)}`,
+  borderRadius: config.radii.R300,
+  selectors: {
+    '&:hover': { backgroundColor: color.Background.ContainerActive },
+    '&:focus-visible': { outline: `${config.borderWidth.B400} solid ${color.Other.FocusRing}` },
+  },
+});
+
+export const VoiceOk = style({ color: color.Success.Main });
+export const VoiceWait = style({ color: color.Warning.Main });

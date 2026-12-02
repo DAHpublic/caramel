@@ -126,6 +126,25 @@ class Client:
         return res["content_uri"]
 
 
+def announce_in_call(client, room_id, device_id="DEMODEVICE"):
+    """Legacy MatrixRTC membership (org.matrix.msc3401.call.member), valid for 4h."""
+    state_key = f"_{client.user_id}_{device_id}_m.call"
+    return client.state(
+        room_id,
+        "org.matrix.msc3401.call.member",
+        state_key,
+        {
+            "application": "m.call",
+            "call_id": "",
+            "scope": "m.room",
+            "device_id": device_id,
+            "expires": 4 * 60 * 60 * 1000,
+            "focus_active": {"type": "livekit", "focus_selection": "oldest_membership"},
+            "foci_preferred": [],
+        },
+    )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hs", default="http://localhost:8008")
@@ -164,6 +183,14 @@ def main():
         )
         if voice:
             body["creation_content"] = {"type": "org.matrix.msc3417.call"}
+            body["initial_state"].append(
+                {"type": "org.matrix.msc3401.call", "state_key": "", "content": {}}
+            )
+            # Everyone may announce that they joined the call.
+            body["power_level_content_override"] = {
+                **power,
+                "events": {"org.matrix.msc3401.call.member": 0},
+            }
         room = owner.create_room(**body)
         owner.state(space, "m.space.child", room, {"via": [server_name], "suggested": True})
         return room
@@ -172,12 +199,17 @@ def main():
     memes = channel("memes", "Nur die besten")
     zocken = channel("zocken", "Wer ist heute Abend online?")
     channel("Lounge", "Einfach quatschen", voice=True)
-    channel("Gaming", "Voice für Games", voice=True)
+    gaming = channel("Gaming", "Voice für Games", voice=True)
 
     for c in others:
         c.join(space, server_name)
-        for room in (allgemein, memes, zocken):
+        for room in (allgemein, memes, zocken, gaming):
             c.join(room, server_name)
+
+    # Pretend Tom and Ben sit in the "Gaming" voice channel, so the participant
+    # list under voice channels can be seen without a LiveKit server.
+    for user in ("tom", "ben"):
+        announce_in_call(clients[user], gaming)
 
     script = [
         ("daniel", allgemein, "Willkommen bei Caramel, Leute! 🍬"),

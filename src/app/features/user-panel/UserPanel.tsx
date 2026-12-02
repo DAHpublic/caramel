@@ -42,6 +42,7 @@ import { useCallEmbed } from '../../hooks/useCallEmbed';
 import { CallEmbed, useCallControlState } from '../../plugins/call';
 import { useCallPreferences } from '../../state/hooks/callPreferences';
 import { AccountSwitcher } from '../../pages/client/sidebar/SettingsTab';
+import { VoiceConnectedPanel } from './VoiceConnectedPanel';
 import * as css from './UserPanel.css';
 
 type PanelButtonProps = {
@@ -162,108 +163,111 @@ export function UserPanel() {
   };
 
   return (
-    <div className={css.UserPanel}>
-      <button
-        type="button"
-        className={css.UserButton}
-        onClick={handleOpenMenu}
-        aria-pressed={!!menuAnchor}
-        aria-label="User menu"
-      >
-        <AvatarPresence
-          variant="Background"
-          badge={presence && <PresenceBadge presence={presence.presence} size="200" />}
+    <>
+      <VoiceConnectedPanel />
+      <div className={css.UserPanel}>
+        <button
+          type="button"
+          className={css.UserButton}
+          onClick={handleOpenMenu}
+          aria-pressed={!!menuAnchor}
+          aria-label="User menu"
         >
-          <Avatar size="300" radii="Pill">
-            <UserAvatar
-              userId={userId}
-              src={avatarUrl}
-              alt={displayName}
-              renderFallback={() => <Text size="H6">{nameInitials(displayName)}</Text>}
-            />
-          </Avatar>
-        </AvatarPresence>
-        <span className={css.UserText}>
-          <Text as="span" size="T300" truncate>
-            <b>{displayName}</b>
-          </Text>
-          <Text as="span" size="T200" priority="300" truncate>
-            {statusText}
-          </Text>
-        </span>
-      </button>
-      <Box shrink="No" alignItems="Center">
-        {callEmbed ? <CallAudioButtons callEmbed={callEmbed} /> : <PreferenceAudioButtons />}
-        <PanelButton
-          label="User Settings"
-          icon={Icons.Setting}
-          onClick={openSettings}
-          pressed={settings}
-        />
-      </Box>
-
-      <PopOut
-        anchor={menuAnchor}
-        position="Top"
-        align="Start"
-        offset={8}
-        content={
-          <FocusTrap
-            focusTrapOptions={{
-              initialFocus: false,
-              returnFocusOnDeactivate: false,
-              onDeactivate: () => setMenuAnchor(undefined),
-              clickOutsideDeactivates: true,
-              isKeyForward: (evt: KeyboardEvent) => evt.key === 'ArrowDown',
-              isKeyBackward: (evt: KeyboardEvent) => evt.key === 'ArrowUp',
-              escapeDeactivates: stopPropagation,
-            }}
+          <AvatarPresence
+            variant="Background"
+            badge={presence && <PresenceBadge presence={presence.presence} size="200" />}
           >
-            <Menu style={{ maxWidth: toRem(220), width: '100vw' }}>
-              <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
-                <MenuItem
-                  size="300"
-                  radii="300"
-                  onClick={openSettings}
-                  after={<Icon size="100" src={Icons.Setting} />}
-                >
-                  <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    User Settings
-                  </Text>
-                </MenuItem>
-                <MenuItem
-                  size="300"
-                  radii="300"
-                  after={<Icon size="100" src={Icons.ArrowUpDown} />}
-                  onClick={(evt) => {
-                    const cords = evt.currentTarget.getBoundingClientRect();
-                    setSwitcherAnchor((current) => (current ? undefined : cords));
-                  }}
-                  aria-pressed={!!switcherAnchor}
-                >
-                  <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Switch Accounts
-                  </Text>
-                </MenuItem>
-              </Box>
-            </Menu>
-          </FocusTrap>
-        }
-      />
-      {switcherAnchor && (
-        <AccountSwitcher
-          cords={switcherAnchor}
-          requestClose={() => {
-            setMenuAnchor(undefined);
-            setSwitcherAnchor(undefined);
-          }}
+            <Avatar size="300" radii="Pill">
+              <UserAvatar
+                userId={userId}
+                src={avatarUrl}
+                alt={displayName}
+                renderFallback={() => <Text size="H6">{nameInitials(displayName)}</Text>}
+              />
+            </Avatar>
+          </AvatarPresence>
+          <span className={css.UserText}>
+            <Text as="span" size="T300" truncate>
+              <b>{displayName}</b>
+            </Text>
+            <Text as="span" size="T200" priority="300" truncate>
+              {statusText}
+            </Text>
+          </span>
+        </button>
+        <Box shrink="No" alignItems="Center">
+          {callEmbed ? <CallAudioButtons callEmbed={callEmbed} /> : <PreferenceAudioButtons />}
+          <PanelButton
+            label="User Settings"
+            icon={Icons.Setting}
+            onClick={openSettings}
+            pressed={settings}
+          />
+        </Box>
+
+        <PopOut
+          anchor={menuAnchor}
+          position="Top"
+          align="Start"
+          offset={8}
+          content={
+            <FocusTrap
+              focusTrapOptions={{
+                initialFocus: false,
+                returnFocusOnDeactivate: false,
+                onDeactivate: () => setMenuAnchor(undefined),
+                clickOutsideDeactivates: true,
+                isKeyForward: (evt: KeyboardEvent) => evt.key === 'ArrowDown',
+                isKeyBackward: (evt: KeyboardEvent) => evt.key === 'ArrowUp',
+                escapeDeactivates: stopPropagation,
+              }}
+            >
+              <Menu style={{ maxWidth: toRem(220), width: '100vw' }}>
+                <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+                  <MenuItem
+                    size="300"
+                    radii="300"
+                    onClick={openSettings}
+                    after={<Icon size="100" src={Icons.Setting} />}
+                  >
+                    <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                      User Settings
+                    </Text>
+                  </MenuItem>
+                  <MenuItem
+                    size="300"
+                    radii="300"
+                    after={<Icon size="100" src={Icons.ArrowUpDown} />}
+                    onClick={(evt) => {
+                      const cords = evt.currentTarget.getBoundingClientRect();
+                      setSwitcherAnchor((current) => (current ? undefined : cords));
+                    }}
+                    aria-pressed={!!switcherAnchor}
+                  >
+                    <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                      Switch Accounts
+                    </Text>
+                  </MenuItem>
+                </Box>
+              </Menu>
+            </FocusTrap>
+          }
         />
-      )}
-      {settings && (
-        <Modal500 requestClose={() => setSettings(false)}>
-          <Settings requestClose={() => setSettings(false)} />
-        </Modal500>
-      )}
-    </div>
+        {switcherAnchor && (
+          <AccountSwitcher
+            cords={switcherAnchor}
+            requestClose={() => {
+              setMenuAnchor(undefined);
+              setSwitcherAnchor(undefined);
+            }}
+          />
+        )}
+        {settings && (
+          <Modal500 requestClose={() => setSettings(false)}>
+            <Settings requestClose={() => setSettings(false)} />
+          </Modal500>
+        )}
+      </div>
+    </>
   );
 }
