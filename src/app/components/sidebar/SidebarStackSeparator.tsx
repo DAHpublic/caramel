@@ -14,7 +14,7 @@ export function SidebarStackSeparator() {
   return (
     <Line
       role="separator"
-      style={{ width: toRem(24), margin: '0 auto' }}
+      style={{ width: toRem(32), margin: '0 auto', borderRadius: toRem(1) }}
       variant="Background"
       size="300"
     />

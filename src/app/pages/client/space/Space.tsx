@@ -21,7 +21,6 @@ import {
   Box,
   Button,
   Icon,
-  IconButton,
   Icons,
   Line,
   Menu,
@@ -103,6 +102,7 @@ import { unreadRoomsAtom } from '../../../state/room/roomToUnread';
 import { useRoomsUnread } from '../../../state/hooks/unread';
 import { RoomAccessIndicator } from '../../../components/RoomAccessIndicator';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
+import { UserPanel } from '../../../features/user-panel';
 
 type SpaceMenuProps = {
   requestClose: () => void;
@@ -214,7 +214,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Space Settings
+            Server Settings
           </Text>
         </MenuItem>
       </Box>
@@ -233,7 +233,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
                 aria-pressed={promptLeave}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Leave Space
+                  Leave Server
                 </Text>
               </MenuItem>
               {promptLeave && (
@@ -268,7 +268,13 @@ function SpaceHeader({ spaceName }: SpaceHeaderProps) {
 
   return (
     <>
-      <PageNavHeader>
+      {/* Caramel: the whole server header opens the server menu, like Discord. */}
+      <PageNavHeader
+        as="button"
+        aria-pressed={!!menuAnchor}
+        aria-haspopup="menu"
+        onClick={handleOpenMenu}
+      >
         <Box alignItems="Center" grow="Yes" gap="300">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H4" truncate>
@@ -276,10 +282,8 @@ function SpaceHeader({ spaceName }: SpaceHeaderProps) {
             </Text>
             <RoomAccessIndicator roomId={spaceId} />
           </Box>
-          <Box shrink="No">
-            <IconButton aria-pressed={!!menuAnchor} variant="Background" onClick={handleOpenMenu}>
-              <Icon src={Icons.VerticalDots} size="200" />
-            </IconButton>
+          <Box shrink="No" style={{ padding: `0 ${config.space.S200}` }}>
+            <Icon src={menuAnchor ? Icons.Cross : Icons.ChevronBottom} size="200" />
           </Box>
         </Box>
       </PageNavHeader>
@@ -524,7 +528,7 @@ export function Space() {
                           onClick={handleCategoryClick}
                           closed={closedCategories.has(categoryId)}
                         >
-                          {roomId === spaceId ? 'Rooms' : getRoomName(roomId) ?? 'Unknown'}
+                          {roomId === spaceId ? 'Channels' : getRoomName(roomId) ?? 'Unknown'}
                         </RoomNavCategoryButton>
                       </NavCategoryHeader>
                     </div>
@@ -565,6 +569,7 @@ export function Space() {
           </NavCategory>
         </Box>
       </PageNavContent>
+      <UserPanel />
     </PageNav>
   );
 }

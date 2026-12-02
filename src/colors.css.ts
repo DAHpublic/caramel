@@ -100,6 +100,7 @@ themePalettes.forEach((p) => {
   globalStyle(`.cm-${p.id}`, {
     vars: {
       '--cm-rail': p.rail,
+      '--cm-panel': mix(p.background, p.rail, 0.45),
       '--cm-rail-pill': p.dark ? '#FFFFFF' : p.text,
       '--cm-online': p.success,
       '--cm-idle': p.warning,

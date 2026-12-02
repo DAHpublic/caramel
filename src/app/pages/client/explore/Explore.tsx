@@ -48,6 +48,7 @@ import { useNavToActivePathMapper } from '../../../hooks/useNavToActivePathMappe
 import { PageNav, PageNavContent, PageNavHeader } from '../../../components/page';
 import { stopPropagation } from '../../../utils/keyboard';
 import { useClient } from '../../../hooks/useClient';
+import { UserPanel } from '../../../features/user-panel';
 
 export function AddServer() {
   const ct = useClient();
@@ -290,6 +291,7 @@ export function Explore() {
           </Box>
         </Box>
       </PageNavContent>
+      <UserPanel />
     </PageNav>
   );
 }

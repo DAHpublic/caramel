@@ -20,6 +20,7 @@ import { useNavToActivePathMapper } from '../../../hooks/useNavToActivePathMappe
 import { PageNav, PageNavContent, PageNavHeader } from '../../../components/page';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
+import { UserPanel } from '../../../features/user-panel';
 
 function InvitesNavItem() {
   const ct = useClient();
@@ -92,6 +93,7 @@ export function Inbox() {
           </NavCategory>
         </Box>
       </PageNavContent>
+      <UserPanel />
     </PageNav>
   );
 }

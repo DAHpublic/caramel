@@ -7,7 +7,7 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import React, { MouseEventHandler, forwardRef, useState } from 'react';
+import React, { MouseEventHandler, forwardRef, useMemo, useState } from 'react';
 import {
   Avatar,
   Box,
@@ -65,6 +65,7 @@ import { livekitSupport } from '../../hooks/useLivekitSupport';
 import { webRTCSupported } from '../../utils/rtc';
 import { getJoinRoomStateId } from '../../../client/storage/collections';
 import { isCallRoom } from '../../utils/room';
+import { VoiceChannelMembers } from './VoiceChannelMembers';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 
 type RoomNavItemMenuProps = {
@@ -301,6 +302,11 @@ export function RoomNavItem({
   const callEmbed = useCallEmbed();
   const callPref = useAtomValue(useCallPreferencesAtom());
   const autoDiscoveryInfo = useAutoDiscoveryInfo();
+  const isVoiceChannel = isCallRoom(ct.roomToType.read.get(roomId));
+  const callUsers = useMemo(
+    () => Array.from(new Set(callMembers.map((m) => m.userId))),
+    [callMembers]
+  );
 
   const handleStartCall: MouseEventHandler<HTMLAnchorElement> = async (evt) => {
     const powerLevelsStateObj = await ct.storage.joinRoomState.read.get(
@@ -324,151 +330,146 @@ export function RoomNavItem({
     if (callEmbed) {
       return;
     }
-    // Start call in second click
-    if (selected) {
-      evt.preventDefault();
-      startCall(roomId, callPref);
-    }
+    // Caramel: like Discord, a single click on a voice channel joins it.
+    if (selected) evt.preventDefault();
+    startCall(roomId, callPref);
   };
 
   return (
-    <NavItem
-      variant="Background"
-      radii="400"
-      highlight={unreadOrNotification}
-      aria-selected={selected}
-      data-hover={!!menuAnchor}
-      onContextMenu={handleContextMenu}
-      {...hoverProps}
-      {...focusWithinProps}
-    >
-      <NavLink
-        to={linkPath}
-        onClick={isCallRoom(ct.roomToType.read.get(roomId)) ? handleStartCall : undefined}
+    <>
+      <NavItem
+        variant="Background"
+        radii="400"
+        highlight={unreadOrNotification}
+        aria-selected={selected}
+        data-hover={!!menuAnchor}
+        onContextMenu={handleContextMenu}
+        {...hoverProps}
+        {...focusWithinProps}
       >
-        <NavItemContent>
-          <Box as="span" grow="Yes" alignItems="Center" gap="200">
-            <Avatar size="200" radii="400">
-              {showAvatar ? (
-                <RoomAvatar
-                  roomId={roomId}
-                  src={
-                    avatarUrl &&
-                    mxcToHttp(baseUrl, avatarUrl, useAuthentication).thumbnail({
-                      width: 96,
-                      height: 96,
-                    })
-                  }
-                  alt={roomName}
-                  renderFallback={() => (
-                    <Text as="span" size="H6">
-                      {nameInitials(roomName)}
-                    </Text>
-                  )}
-                />
-              ) : (
-                <RoomIcon
-                  style={{
-                    opacity: unreadOrNotification ? config.opacity.P500 : config.opacity.P300,
-                  }}
-                  filled={selected}
-                  size="100"
-                  joinRule={joinRule}
-                  roomType={ct.roomToType.read.get(roomId)}
+        <NavLink to={linkPath} onClick={isVoiceChannel ? handleStartCall : undefined}>
+          <NavItemContent>
+            <Box as="span" grow="Yes" alignItems="Center" gap="200">
+              <Avatar size="200" radii="400">
+                {showAvatar ? (
+                  <RoomAvatar
+                    roomId={roomId}
+                    src={
+                      avatarUrl &&
+                      mxcToHttp(baseUrl, avatarUrl, useAuthentication).thumbnail({
+                        width: 96,
+                        height: 96,
+                      })
+                    }
+                    alt={roomName}
+                    renderFallback={() => (
+                      <Text as="span" size="H6">
+                        {nameInitials(roomName)}
+                      </Text>
+                    )}
+                  />
+                ) : (
+                  <RoomIcon
+                    style={{
+                      opacity: unreadOrNotification ? config.opacity.P500 : config.opacity.P300,
+                    }}
+                    filled={selected}
+                    size="100"
+                    joinRule={joinRule}
+                    roomType={ct.roomToType.read.get(roomId)}
+                  />
+                )}
+              </Avatar>
+              <Box as="span" grow="Yes">
+                <Text
+                  priority={unreadOrNotification ? '500' : '300'}
+                  as="span"
+                  size="Inherit"
+                  truncate
+                >
+                  {roomName}
+                </Text>
+              </Box>
+              {!optionsVisible && !unreadOrNotification && !selected && typingMember.length > 0 && (
+                <Badge size="300" variant="Secondary" fill="Soft" radii="Pill" outlined>
+                  <TypingIndicator size="300" disableAnimation />
+                </Badge>
+              )}
+              {!optionsVisible && unreadOrNotification && (
+                <UnreadBadgeCenter>
+                  <UnreadBadge
+                    highlight={notifications?.highlight}
+                    count={notifications?.count ?? 0}
+                  />
+                </UnreadBadgeCenter>
+              )}
+              {!optionsVisible && notificationMode !== RoomNotificationMode.Unset && (
+                <Icon
+                  size="50"
+                  src={getRoomNotificationModeIcon(notificationMode)}
+                  aria-label={notificationMode}
                 />
               )}
-            </Avatar>
-            <Box as="span" grow="Yes">
-              <Text
-                priority={unreadOrNotification ? '500' : '300'}
-                as="span"
-                size="Inherit"
-                truncate
-              >
-                {roomName}
-              </Text>
+              {callMembers.length > 0 && !isVoiceChannel && (
+                <Badge variant="Critical" fill="Solid" size="400">
+                  <Text as="span" size="L400" truncate>
+                    {callUsers.length} Live
+                  </Text>
+                </Badge>
+              )}
             </Box>
-            {!optionsVisible && !unreadOrNotification && !selected && typingMember.length > 0 && (
-              <Badge size="300" variant="Secondary" fill="Soft" radii="Pill" outlined>
-                <TypingIndicator size="300" disableAnimation />
-              </Badge>
-            )}
-            {!optionsVisible && unreadOrNotification && (
-              <UnreadBadgeCenter>
-                <UnreadBadge
-                  highlight={notifications?.highlight}
-                  count={notifications?.count ?? 0}
-                />
-              </UnreadBadgeCenter>
-            )}
-            {!optionsVisible && notificationMode !== RoomNotificationMode.Unset && (
-              <Icon
-                size="50"
-                src={getRoomNotificationModeIcon(notificationMode)}
-                aria-label={notificationMode}
-              />
-            )}
-            {callMembers.length > 0 && (
-              <Badge variant="Critical" fill="Solid" size="400">
-                <Text as="span" size="L400" truncate>
-                  {new Set(callMembers.map((m) => m.userId)).size} Live
-                </Text>
-              </Badge>
-            )}
-          </Box>
-        </NavItemContent>
-      </NavLink>
-      {optionsVisible && (
-        <NavItemOptions>
-          {selected &&
-            (callEmbed?.roomId === roomId || isCallRoom(ct.roomToType.read.get(roomId))) && (
-              <CallChatToggle />
-            )}
-          <PopOut
-            id={`menu-${roomId}`}
-            aria-expanded={!!menuAnchor}
-            anchor={menuAnchor}
-            offset={menuAnchor?.width === 0 ? 0 : undefined}
-            alignOffset={menuAnchor?.width === 0 ? 0 : -5}
-            position="Bottom"
-            align={menuAnchor?.width === 0 ? 'Start' : 'End'}
-            content={
-              <FocusTrap
-                focusTrapOptions={{
-                  initialFocus: false,
-                  returnFocusOnDeactivate: false,
-                  onDeactivate: () => setMenuAnchor(undefined),
-                  clickOutsideDeactivates: true,
-                  isKeyForward: (evt: KeyboardEvent) => evt.key === 'ArrowDown',
-                  isKeyBackward: (evt: KeyboardEvent) => evt.key === 'ArrowUp',
-                  escapeDeactivates: stopPropagation,
-                }}
-              >
-                <RoomNavItemMenu
-                  roomId={roomId}
-                  requestClose={() => setMenuAnchor(undefined)}
-                  notificationMode={notificationMode}
-                  notifications={notifications}
-                  unread={unread}
-                />
-              </FocusTrap>
-            }
-          >
-            <IconButton
-              onClick={handleOpenMenu}
-              aria-pressed={!!menuAnchor}
-              aria-controls={`menu-${roomId}`}
-              aria-label="More Options"
-              variant="Background"
-              fill="None"
-              size="300"
-              radii="300"
+          </NavItemContent>
+        </NavLink>
+        {optionsVisible && (
+          <NavItemOptions>
+            {selected && (callEmbed?.roomId === roomId || isVoiceChannel) && <CallChatToggle />}
+            <PopOut
+              id={`menu-${roomId}`}
+              aria-expanded={!!menuAnchor}
+              anchor={menuAnchor}
+              offset={menuAnchor?.width === 0 ? 0 : undefined}
+              alignOffset={menuAnchor?.width === 0 ? 0 : -5}
+              position="Bottom"
+              align={menuAnchor?.width === 0 ? 'Start' : 'End'}
+              content={
+                <FocusTrap
+                  focusTrapOptions={{
+                    initialFocus: false,
+                    returnFocusOnDeactivate: false,
+                    onDeactivate: () => setMenuAnchor(undefined),
+                    clickOutsideDeactivates: true,
+                    isKeyForward: (evt: KeyboardEvent) => evt.key === 'ArrowDown',
+                    isKeyBackward: (evt: KeyboardEvent) => evt.key === 'ArrowUp',
+                    escapeDeactivates: stopPropagation,
+                  }}
+                >
+                  <RoomNavItemMenu
+                    roomId={roomId}
+                    requestClose={() => setMenuAnchor(undefined)}
+                    notificationMode={notificationMode}
+                    notifications={notifications}
+                    unread={unread}
+                  />
+                </FocusTrap>
+              }
             >
-              <Icon size="50" src={Icons.VerticalDots} />
-            </IconButton>
-          </PopOut>
-        </NavItemOptions>
-      )}
-    </NavItem>
+              <IconButton
+                onClick={handleOpenMenu}
+                aria-pressed={!!menuAnchor}
+                aria-controls={`menu-${roomId}`}
+                aria-label="More Options"
+                variant="Background"
+                fill="None"
+                size="300"
+                radii="300"
+              >
+                <Icon size="50" src={Icons.VerticalDots} />
+              </IconButton>
+            </PopOut>
+          </NavItemOptions>
+        )}
+      </NavItem>
+      {isVoiceChannel && <VoiceChannelMembers roomId={roomId} users={callUsers} />}
+    </>
   );
 }

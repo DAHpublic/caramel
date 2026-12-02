@@ -149,6 +149,7 @@ function MemberItem({
   return (
     <MenuItem
       style={{ padding: `0 ${config.space.S200}` }}
+      className={presence?.presence === 'offline' ? css.MemberOffline : undefined}
       aria-pressed={pressed}
       data-user-id={member.userId}
       variant="Background"
@@ -159,7 +160,7 @@ function MemberItem({
           variant="Background"
           badge={presence && <PresenceBadge size="200" presence={presence.presence} />}
         >
-          <Avatar size="200">
+          <Avatar size="300" radii="Pill">
             <UserAvatar
               userId={member.userId}
               src={avatarUrl ?? undefined}
@@ -252,6 +253,21 @@ export function MembersDrawer() {
   const processMembers = result ? result.items : filteredMembers;
 
   const PLTagOrRoomMember = useFlattenPowerTagMembers(processMembers, getPowerTag);
+
+  // Caramel: Discord-style "MODERATOR — 2" group headers.
+  const groupCounts = useMemo(() => {
+    const counts = new Map<number, number>();
+    let current = -1;
+    PLTagOrRoomMember.forEach((item, index) => {
+      if (!('userId' in item)) {
+        current = index;
+        counts.set(index, 0);
+        return;
+      }
+      if (current >= 0) counts.set(current, (counts.get(current) ?? 0) + 1);
+    });
+    return counts;
+  }, [PLTagOrRoomMember]);
 
   const virtualizer = useVirtualizer({
     count: PLTagOrRoomMember.length,
@@ -432,6 +448,7 @@ export function MembersDrawer() {
                         size="L400"
                       >
                         {tagOrMember.name}
+                        {groupCounts.has(vItem.index) && ` — ${groupCounts.get(vItem.index)}`}
                       </Text>
                     );
                   }

@@ -1,35 +1,27 @@
-# Cinny
-<p>
-    <a href="https://github.com/cinnyapp/cinny/releases">
-        <img alt="GitHub release downloads" src="https://img.shields.io/github/downloads/cinnyapp/cinny/total?logo=github&style=social"></a>
-    <a href="https://hub.docker.com/r/ajbura/cinny">
-        <img alt="DockerHub downloads" src="https://img.shields.io/docker/pulls/ajbura/cinny?logo=docker&style=social"></a>
-    <a href="https://fosstodon.org/@cinnyapp">
-        <img alt="Follow on Mastodon" src="https://img.shields.io/mastodon/follow/106845779685925461?domain=https%3A%2F%2Ffosstodon.org&logo=mastodon&style=social"></a>
-    <a href="https://twitter.com/intent/follow?screen_name=cinnyapp">
-        <img alt="Follow on Twitter" src="https://img.shields.io/twitter/follow/cinnyapp?logo=twitter&style=social"></a>
-    <a href="https://cinny.in/#sponsor">
-        <img alt="Sponsor Cinny" src="https://img.shields.io/opencollective/all/cinny?logo=opencollective&style=social"></a>
-</p>
+# Caramel 🍬
 
-A Matrix client focusing primarily on simple, elegant and secure interface.
-The main goal is to have an instant messaging application that is easy on
-people and has a modern touch.
-- [Roadmap](https://github.com/orgs/cinnyapp/projects/1)
-- [Contributing](./CONTRIBUTING.md)
+Ein Matrix-Client im Discord-Stil für die Zuckermafia: Server (Spaces) mit
+Text- und Sprachkanälen, Dateien, Mitgliederliste und vier Themes
+(Discord, Light, Dark, Venyl).
 
-<img align="center" src="https://raw.githubusercontent.com/cinnyapp/cinny-site/main/assets/preview2-light.png" height="380">
+Caramel ist ein Fork von [Cinny](https://github.com/cinnyapp/cinny) und steht
+wie Cinny unter der AGPL-3.0.
 
-## Getting started
-The web app is available at [app.cinny.in] and gets updated on each new
-release. The `dev` branch is continuously deployed at [dev.cinny.in]
-but keep in mind that it could have things broken.
+## Loslegen
 
-You can also download our desktop app from the [cinny-desktop repository].
+- **Lokal ausprobieren:** [docs/lokal-testen.md](docs/lokal-testen.md)
+  (Web-App starten, lokaler Test-Stack mit Synapse und LiveKit, Demo-Daten)
+- **Eigenen Server aufsetzen:** [docs/homeserver-einrichten.md](docs/homeserver-einrichten.md)
+- **Desktop:** geplant als Electron-App für Windows, macOS und Linux
 
-[app.cinny.in]: https://app.cinny.in
-[dev.cinny.in]: https://dev.cinny.in
-[cinny-desktop repository]: https://github.com/cinnyapp/cinny-desktop 
+```sh
+npm ci
+npm start   # http://localhost:8080
+```
+
+---
+
+*Der folgende Teil stammt aus dem Cinny-README und gilt sinngemäß weiter.*
 
 ## Contributing and Developing
 

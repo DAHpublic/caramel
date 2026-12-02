@@ -68,6 +68,7 @@ import { unreadRoomsAtom } from '../../../state/room/roomToUnread';
 import { useRoomsUnread } from '../../../state/hooks/unread';
 import { useRoomsLatestEvent } from '../../../hooks/useRoomsLatestEvent';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
+import { UserPanel } from '../../../features/user-panel';
 
 type DirectMenuProps = {
   requestClose: () => void;
@@ -336,6 +337,7 @@ export function Direct() {
           </Box>
         </PageNavContent>
       )}
+      <UserPanel />
     </PageNav>
   );
 }

@@ -49,7 +49,7 @@ export function CreateTab() {
 
   return (
     <SidebarItem active={createSelected}>
-      <SidebarItemTooltip tooltip="Add Space">
+      <SidebarItemTooltip tooltip="Add a Server">
         {(triggerRef) => (
           <PopOut
             anchor={menuCords}
@@ -82,7 +82,7 @@ export function CreateTab() {
                       onClick={handleCreateSpace}
                     >
                       <SettingTile before={<Icon size="400" src={Icons.Space} />}>
-                        <Text size="H6">Create Space</Text>
+                        <Text size="H6">Create Server</Text>
                         <Text size="T300" priority="300">
                           Build a space for your community.
                         </Text>
@@ -115,6 +115,7 @@ export function CreateTab() {
               as="button"
               ref={triggerRef}
               outlined
+              green
               onClick={handleMenu}
             >
               <Icon src={Icons.Plus} />
