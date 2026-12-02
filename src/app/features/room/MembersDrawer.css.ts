@@ -56,6 +56,8 @@ export const MembersGroup = style({
 });
 export const MembersGroupLabel = style({
   padding: config.space.S200,
+  textTransform: 'uppercase',
+  letterSpacing: '0.02em',
   selectors: {
     '&:not(:first-child)': {
       paddingTop: config.space.S500,
@@ -68,4 +70,14 @@ export const DrawerVirtualItem = style({
   top: 0,
   left: 0,
   width: '100%',
+});
+
+/** Caramel: offline members are faded out, like in Discord. */
+export const MemberOffline = style({
+  opacity: 0.45,
+  selectors: {
+    '&:hover, &[aria-pressed=true]': {
+      opacity: 1,
+    },
+  },
 });
