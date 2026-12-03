@@ -50,21 +50,27 @@ export function UserHeroCover({
   userId,
   avatarUrl,
   bannerUrl,
+  accentColor,
   hasStatus,
 }: {
   userId: string;
   avatarUrl?: string;
   bannerUrl?: string;
+  /** Caramel: Akzentfarbe aus dem Profil, ersetzt die zufällige Farbe. */
+  accentColor?: string;
   hasStatus: boolean;
 }) {
   const [err, setError] = useState(false);
+  const showsImage = !!bannerUrl && !err;
+  // Ohne Banner, aber mit Akzentfarbe zeigen wir die Farbe unverfälscht.
+  const dim = showsImage ? hasStatus : !accentColor;
 
   return (
     <div
       className={css.UserHeroCoverContainer}
       style={{
-        backgroundColor: colorMXID(userId),
-        filter: bannerUrl && !hasStatus ? undefined : 'brightness(50%)',
+        backgroundColor: accentColor ?? colorMXID(userId),
+        filter: dim ? 'brightness(50%)' : undefined,
       }}
     >
       {!err && bannerUrl && (
