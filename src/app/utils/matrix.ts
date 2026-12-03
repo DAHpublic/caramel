@@ -122,16 +122,14 @@ export const decryptFile = async (
 export type UploadContent = File | Blob;
 
 export const getUserDirectRooms = (ct: ClientContext, userId: string): string[] => {
-  const rooms = Object.keys(ct.roomToSummary.read);
-  const directRooms = rooms.filter((roomId) => {
-    const summary = ct.roomToSummary.read.get(roomId);
-    const heroes = summary?.['m.heroes'];
-    return (
-      Array.isArray(heroes) &&
-      heroes.length === 1 &&
-      heroes[1] === userId &&
-      ct.directRooms.read.has(roomId)
-    );
+  // Caramel: roomToSummary is a Map (Object.keys() returned nothing) and the
+  // only hero sits at index 0 – this never found an existing DM before.
+  const joined = new Set(ct.rooms.join.read);
+  const directRooms = Array.from(ct.directRooms.read).filter((roomId) => {
+    if (!joined.has(roomId)) return false;
+    if (ct.directRoomToUser.read.get(roomId) === userId) return true;
+    const heroes = ct.roomToSummary.read.get(roomId)?.['m.heroes'];
+    return Array.isArray(heroes) && heroes.length === 1 && heroes[0] === userId;
   });
 
   return directRooms;

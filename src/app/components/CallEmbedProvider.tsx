@@ -9,7 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 /* eslint-disable jsx-a11y/media-has-caption */
 import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import FocusTrap from 'focus-trap-react';
 import {
   Avatar,
@@ -39,7 +39,7 @@ import {
   useCallMemberSoundSync,
   useCallStart,
 } from '../hooks/useCallEmbed';
-import { callChatAtom, callEmbedAtom } from '../state/callEmbed';
+import { callChatAtom, callEmbedAtom, pendingCallAtom } from '../state/callEmbed';
 import { CallEmbed } from '../plugins/call';
 import { useSelectedRoom } from '../hooks/router/useSelectedRoom';
 import { ScreenSize, useScreenSizeContext } from '../hooks/useScreenSize';
@@ -186,7 +186,7 @@ function IncomingCall({ dm, info, onIgnore, onAnswer, onReject }: IncomingCallPr
                     Your homeserver does not support calling.
                   </Text>
                 )}
-                {!webRTCSupported && (
+                {!rtcSupported && (
                   <Text
                     style={{ margin: 'auto', color: color.Critical.Main }}
                     size="L400"
@@ -403,6 +403,21 @@ function IncomingCallListener({ callEmbed, joined }: IncomingCallListenerProps) 
   ) : null;
 }
 
+/** Starts a call requested from outside the provider (see pendingCallAtom). */
+function PendingCallStarter({ callEmbed }: { callEmbed?: CallEmbed }) {
+  const [pending, setPending] = useAtom(pendingCallAtom);
+  const startCall = useCallStart();
+
+  useEffect(() => {
+    if (!pending) return;
+    setPending(undefined);
+    if (callEmbed) return; // already in a call – the user has to hang up first
+    startCall(pending.roomId, { microphone: true, video: pending.video, sound: true });
+  }, [pending, setPending, startCall, callEmbed]);
+
+  return null;
+}
+
 function CallUtils({ embed }: { embed: CallEmbed }) {
   const setCallEmbed = useSetAtom(callEmbedAtom);
 
@@ -439,6 +454,7 @@ export function CallEmbedProvider({ children }: CallEmbedProviderProps) {
       {callEmbed && <CallUtils embed={callEmbed} />}
       <CallEmbedRefContextProvider value={callEmbedRef}>
         <IncomingCallListener callEmbed={callEmbed} joined={joined} />
+        <PendingCallStarter callEmbed={callEmbed} />
         {children}
       </CallEmbedRefContextProvider>
       <div

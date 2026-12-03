@@ -8,7 +8,8 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { Box, Button, config, Icon, Icons, Text } from 'folds';
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useNavigate } from 'react-router-dom';
 import { ObjectReader } from 'neurone/lib/utils';
 import {
@@ -19,7 +20,7 @@ import {
   UserHeroName,
   UserTimezone,
 } from './UserHero';
-import { getMxIdServer } from '../../utils/matrix';
+import { getMxIdServer, getUserDirectRooms } from '../../utils/matrix';
 import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
 import {
   PowerLevelsContextProvider,
@@ -44,7 +45,10 @@ import { useRoomCreators } from '../../hooks/useRoomCreators';
 import { useRoomPermissions } from '../../hooks/useRoomPermissions';
 import { useMemberPowerCompare } from '../../hooks/useMemberPowerCompare';
 import { CreatorChip } from './CreatorChip';
-import { getDirectCreatePath, withSearchParam } from '../../pages/pathUtils';
+import { getDirectCreatePath, getDirectRoomPath, withSearchParam } from '../../pages/pathUtils';
+import { callEmbedAtom, pendingCallAtom } from '../../state/callEmbed';
+import { useLivekitSupport } from '../../hooks/useLivekitSupport';
+import { webRTCSupported } from '../../utils/rtc';
 import { DirectCreateSearchParams } from '../../pages/paths';
 import { useRoomMember } from '../../hooks/useRoomMember';
 import { mxcToHttp } from '../../../client/mxcToHttp';
@@ -102,6 +106,22 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
   const bannerUrl = profile?.bannerUrl
     ? mxcToHttp(ct.session.baseUrl, profile.bannerUrl, useAuthentication).url()
     : profile && avatarUrl;
+
+  const dmRoomId = useMemo(
+    () => (userId === myUserId ? undefined : getUserDirectRooms(ct, userId)[0]),
+    [ct, userId, myUserId]
+  );
+  const callEmbed = useAtomValue(callEmbedAtom);
+  const setPendingCall = useSetAtom(pendingCallAtom);
+  const livekitSupported = useLivekitSupport();
+  const canCall = !!dmRoomId && livekitSupported && webRTCSupported();
+
+  const handleCall = (video: boolean) => {
+    if (!dmRoomId) return;
+    closeUserRoomProfile();
+    navigate(getDirectRoomPath(dmRoomId));
+    setPendingCall({ roomId: dmRoomId, video });
+  };
 
   const handleMessage = () => {
     closeUserRoomProfile();
@@ -196,6 +216,20 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
                 >
                   <Text size="B300">Message</Text>
                 </Button>
+                {canCall && (
+                  <Button
+                    size="300"
+                    variant="Success"
+                    fill="Soft"
+                    radii="300"
+                    before={<Icon size="50" src={Icons.Phone} filled />}
+                    onClick={() => handleCall(false)}
+                    disabled={!!callEmbed}
+                    title={callEmbed ? 'End your current call first' : 'Start a voice call'}
+                  >
+                    <Text size="B300">Call</Text>
+                  </Button>
+                )}
               </Box>
             )}
           </Box>

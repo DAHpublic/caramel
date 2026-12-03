@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, forwardRef, useState } from 'react';
+import { useAtomValue } from 'jotai';
 import FocusTrap from 'focus-trap-react';
 import {
   Box,
@@ -87,6 +88,7 @@ import { useLivekitSupport } from '../../hooks/useLivekitSupport';
 import { webRTCSupported } from '../../utils/rtc';
 import { StateEvent } from '../../../types/matrix/room';
 import { isCallRoom } from '../../utils/room';
+import { mDirectAtom } from '../../state/mDirectList';
 import { ThreadsMenu } from './threads-menu';
 import { millify } from '../../plugins/millify';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
@@ -355,6 +357,66 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
   }
 );
 
+type HeaderCallButtonProps = {
+  label: string;
+  icon: typeof Icons[keyof typeof Icons];
+  disabled?: boolean;
+  onClick: () => void;
+};
+function HeaderCallButton({ label, icon, disabled, onClick }: HeaderCallButtonProps) {
+  return (
+    <TooltipProvider
+      position="Bottom"
+      offset={4}
+      tooltip={
+        <Tooltip>
+          <Text size="L400">{label}</Text>
+        </Tooltip>
+      }
+    >
+      {(triggerRef) => (
+        <IconButton
+          variant="Surface"
+          fill="None"
+          ref={triggerRef}
+          onClick={onClick}
+          disabled={disabled}
+          aria-label={label}
+        >
+          <Icon size="400" src={icon} filled />
+        </IconButton>
+      )}
+    </TooltipProvider>
+  );
+}
+
+/** Caramel: direct messages get Discord-style voice and video call buttons. */
+function DirectCallButtons() {
+  const roomId = useRoom();
+  const callEmbed = useCallEmbed();
+  const startCall = useCallStart();
+  const callStarted = callEmbed?.roomId === roomId;
+  const inAnotherCall = !!callEmbed && !callStarted;
+  const busy = 'Already in another call — End the current call first!';
+
+  return (
+    <>
+      <HeaderCallButton
+        label={inAnotherCall ? busy : 'Start Voice Call'}
+        icon={Icons.Phone}
+        disabled={inAnotherCall || callStarted}
+        onClick={() => startCall(roomId, { microphone: true, video: false, sound: true })}
+      />
+      <HeaderCallButton
+        label={inAnotherCall ? busy : 'Start Video Call'}
+        icon={Icons.VideoCamera}
+        disabled={inAnotherCall || callStarted}
+        onClick={() => startCall(roomId, { microphone: true, video: true, sound: true })}
+      />
+    </>
+  );
+}
+
 function CallButton() {
   const roomId = useRoom();
 
@@ -454,6 +516,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
   );
   const livekitSupported = useLivekitSupport();
   const rtcSupported = webRTCSupported();
+  const directs = useAtomValue(mDirectAtom);
 
   const pinnedEvents = useRoomPinnedEvents(roomId);
 
@@ -700,7 +763,8 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
           {!isCallRoom(ct.roomToType.read.get(roomId)) &&
             livekitSupported &&
             rtcSupported &&
-            hasCallPermission && <CallButton />}
+            hasCallPermission &&
+            (directs.has(roomId) ? <DirectCallButtons /> : <CallButton />)}
 
           {screenSize === ScreenSize.Desktop && (
             <TooltipProvider

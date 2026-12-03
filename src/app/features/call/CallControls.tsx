@@ -38,6 +38,10 @@ import { CallEmbed, useCallControlState } from '../../plugins/call';
 import { useResizeObserver } from '../../hooks/useResizeObserver';
 import { stopPropagation } from '../../utils/keyboard';
 import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
+import { MicLevelMeter } from './MicLevelMeter';
+import { AudioSettingsCard } from './AudioSettingsCard';
+import { ElementCallSetting, useElementCallSetting } from '../../plugins/call/mediaSettings';
+import * as audioCss from './AudioSettings.css';
 
 type CallControlsProps = {
   callEmbed: CallEmbed;
@@ -60,6 +64,12 @@ export function CallControls({ callEmbed }: CallControlsProps) {
   );
 
   const [cords, setCords] = useState<RectCords>();
+  const [audioCords, setAudioCords] = useState<RectCords>();
+  const [audioInput] = useElementCallSetting(ElementCallSetting.AudioInput);
+
+  const handleOpenAudio: MouseEventHandler<HTMLButtonElement> = (evt) => {
+    setAudioCords(evt.currentTarget.getBoundingClientRect());
+  };
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setCords(evt.currentTarget.getBoundingClientRect());
@@ -80,7 +90,10 @@ export function CallControls({ callEmbed }: CallControlsProps) {
     setCords(undefined);
   };
 
-  const handleMicrophoneToggle = useCallback(() => callEmbed.control.toggleMicrophone(), [callEmbed]);
+  const handleMicrophoneToggle = useCallback(
+    () => callEmbed.control.toggleMicrophone(),
+    [callEmbed]
+  );
   const handleVideoToggle = useCallback(() => callEmbed.control.toggleVideo(), [callEmbed]);
 
   const [hangupState, hangup] = useAsyncCallback(
@@ -106,10 +119,55 @@ export function CallControls({ callEmbed }: CallControlsProps) {
       >
         <Box alignItems="Center" gap="Inherit" grow="Yes" direction={compact ? 'Column' : 'Row'}>
           <Box shrink="No" alignItems="Inherit" justifyContent="Inherit" gap="200">
-            <MicrophoneButton
-              enabled={microphone}
-              onToggle={handleMicrophoneToggle}
-            />
+            <MicrophoneButton enabled={microphone} onToggle={handleMicrophoneToggle} />
+            <Box direction="Column" gap="100" alignItems="Center">
+              <MicLevelMeter
+                className={audioCss.InlineMeter}
+                deviceId={audioInput}
+                active={microphone}
+                size="small"
+                segments={10}
+              />
+              <PopOut
+                anchor={audioCords}
+                position="Top"
+                align="Start"
+                content={
+                  <FocusTrap
+                    focusTrapOptions={{
+                      initialFocus: false,
+                      onDeactivate: () => setAudioCords(undefined),
+                      clickOutsideDeactivates: true,
+                      escapeDeactivates: stopPropagation,
+                    }}
+                  >
+                    <Menu style={{ width: toRem(320), maxWidth: '90vw' }}>
+                      <AudioSettingsCard
+                        inCall={{
+                          microphone,
+                          openCallSettings: () => {
+                            setAudioCords(undefined);
+                            callEmbed.control.toggleSettings();
+                          },
+                        }}
+                      />
+                    </Menu>
+                  </FocusTrap>
+                }
+              >
+                <IconButton
+                  variant="Surface"
+                  fill="None"
+                  radii="300"
+                  size="300"
+                  onClick={handleOpenAudio}
+                  aria-label="Voice settings"
+                  aria-pressed={!!audioCords}
+                >
+                  <Icon size="100" src={Icons.ChevronTop} />
+                </IconButton>
+              </PopOut>
+            </Box>
             <SoundButton enabled={sound} onToggle={() => callEmbed.control.toggleSound()} />
           </Box>
           {!compact && <ControlDivider />}
