@@ -260,6 +260,28 @@ export function CreateRoomForm({
           />
         </SequenceCard>
       )}
+      {simple && !advance && access !== CreateRoomAccess.Public && (
+        <SequenceCard
+          style={{ padding: config.space.S300 }}
+          variant="SurfaceVariant"
+          direction="Column"
+          gap="500"
+        >
+          <SettingTile
+            before={<Icon size="200" src={Icons.ShieldLock} />}
+            title="Encrypted Channel"
+            description="End-to-end encrypted. New members and new devices can't read older messages. Can't be turned off later."
+            after={
+              <Switch
+                variant="Primary"
+                value={encryption}
+                onChange={setEncryption}
+                disabled={disabled}
+              />
+            }
+          />
+        </SequenceCard>
+      )}
       {showMore && (
         <Box shrink="No" direction="Column" gap="100">
           <Text size="L400">Topic (Optional)</Text>
