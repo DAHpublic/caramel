@@ -74,8 +74,14 @@ Die Admin-API von Synapse ist von außen nicht erreichbar. Auf dem Server:
     http://127.0.0.1:8008/_synapse/admin/v1/registration_tokens/new \
     -d '{"uses_allowed": 1}'
   ```
-- **Neue Räume sind Ende-zu-Ende-verschlüsselt** (`encryption_enabled_by_default_for_room_type: all`),
-  Link-Vorschauen sind aus, Profile sehen nur Leute mit gemeinsamen Räumen.
+- **Kanäle offen, Direktnachrichten verschlüsselt.** Der Server erzwingt keine
+  Verschlüsselung (`encryption_enabled_by_default_for_room_type: off`). Caramel
+  verschlüsselt Direktnachrichten und private Räume außerhalb des Spaces, Kanäle im
+  Space sind unverschlüsselt, damit neue Mitglieder und neue Geräte den ganzen
+  Verlauf sehen (wie bei Discord). Wer einen Kanal verschlüsselt haben will, schaltet
+  es beim Anlegen unter „Advanced Options“ ein. Bestehende Räume lassen sich nicht
+  zurückstellen, siehe „Bestehende Kanäle umstellen“.
+- Link-Vorschauen sind aus, Profile sehen nur Leute mit gemeinsamen Räumen.
 - **Föderation ist an.** Das Raumverzeichnis ist auch von anderen Servern aus
   lesbar, aber nur Nutzer von zuckermafia.org dürfen Räume eintragen.
 - **Einbetten nur durch die eigene Seite** (`X-Frame-Options SAMEORIGIN`,
@@ -115,3 +121,15 @@ HOMESERVER=http://127.0.0.1:8008 TOKEN=<admin-token> \
 Nutzer treten dem Raum bei und aktivieren das Pack unter
 „Emojis & Sticker“ als globales Pack. Liegt ein Pack in einem Space, haben es alle
 Räume darin automatisch.
+
+## Bestehende Kanäle umstellen
+
+Kanäle, die vor der Umstellung angelegt wurden, bleiben verschlüsselt. Matrix kann
+Verschlüsselung in einem Raum nicht wieder abschalten. So zieht man um:
+
+1. In `/opt/caramel/synapse/homeserver.yaml` die Zeile auf
+   `encryption_enabled_by_default_for_room_type: off` ändern, dann
+   `cd /opt/caramel && sudo docker compose restart synapse`.
+2. Im Space über „Add Channel“ den Kanal neu anlegen (gleicher Name, Verschlüsselung aus).
+3. Den alten Kanal umbenennen (z. B. „allgemein-alt“) oder aus dem Space entfernen.
+   Wer den alten Verlauf braucht, kann ihn dort weiter lesen.

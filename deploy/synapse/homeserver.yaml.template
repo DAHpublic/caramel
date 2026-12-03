@@ -40,7 +40,10 @@ registration_requires_token: true
 allow_guest_access: false
 
 # Datenschutz
-encryption_enabled_by_default_for_room_type: all
+# Der Server erzwingt keine Verschlüsselung, der Client entscheidet: Caramel verschlüsselt
+# Direktnachrichten immer, Kanäle im Space standardmäßig nicht (Verlauf für alle Mitglieder
+# lesbar, auch für neue Geräte). Mit "invite" würden auch Space-Kanäle verschlüsselt.
+encryption_enabled_by_default_for_room_type: off
 url_preview_enabled: false
 require_auth_for_profile_requests: true
 limit_profile_requests_to_users_who_share_rooms: true
