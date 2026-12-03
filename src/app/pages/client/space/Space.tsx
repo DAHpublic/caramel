@@ -11,10 +11,12 @@ import React, {
   MouseEventHandler,
   forwardRef,
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAtom, useAtomValue } from 'jotai';
 import {
   Avatar,
@@ -98,6 +100,12 @@ import { RoomAccessIndicator } from '../../../components/RoomAccessIndicator';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 import { UserPanel } from '../../../features/user-panel';
 import { SpaceCategoryHeader } from './SpaceCategoryHeader';
+import { UnjoinedChannelItem } from './UnjoinedChannelItem';
+import {
+  useAutoJoinServerCategories,
+  useHierarchyWithUnjoined,
+  useServerDirectory,
+} from '../../../hooks/useServerDirectory';
 import { useOpenCreateRoomModal } from '../../../state/hooks/createRoomModal';
 import { useOpenCreateSpaceModal } from '../../../state/hooks/createSpaceModal';
 import { CreateRoomType } from '../../../components/create-room/types';
@@ -453,12 +461,33 @@ export function Space() {
 
   const [closedCategories, setClosedCategories] = useAtom(useClosedNavCategoriesAtom());
 
-  const hierarchy = useSpaceJoinedHierarchy(spaceId);
+  const joinedHierarchy = useSpaceJoinedHierarchy(spaceId);
 
   const rooms = useMemo(
-    () => hierarchy.flatMap((item) => item.childItems.map((c) => c.roomId)),
-    [hierarchy]
+    () => joinedHierarchy.flatMap((item) => item.childItems.map((c) => c.roomId)),
+    [joinedHierarchy]
   );
+
+  // Caramel: also list channels the user hasn't joined yet (click joins).
+  const serverDirectory = useServerDirectory(spaceId);
+  useAutoJoinServerCategories(spaceId, serverDirectory);
+  const { hierarchy, unjoined } = useHierarchyWithUnjoined(
+    spaceId,
+    joinedHierarchy,
+    serverDirectory
+  );
+
+  // open a channel joined from the sidebar once it has arrived via sync
+  const navigate = useNavigate();
+  const [roomToOpen, setRoomToOpen] = useState<string>();
+  useEffect(() => {
+    if (!roomToOpen || !rooms.includes(roomToOpen)) return undefined;
+    const timer = setTimeout(() => {
+      navigate(getSpaceRoomPath(spaceIdOrAlias, roomToOpen));
+      setRoomToOpen(undefined);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [roomToOpen, rooms, navigate, spaceIdOrAlias]);
 
   const getRoomHeroes = useRoomHeroes();
   const getRoomName = useGetRoomName(getRoomHeroes);
@@ -566,6 +595,23 @@ export function Space() {
                         name={roomId === spaceId ? 'Channels' : getRoomName(roomId) ?? 'Unknown'}
                       />
                     </div>
+                  </VirtualTile>
+                );
+              }
+
+              if (unjoined.has(roomId)) {
+                return (
+                  <VirtualTile
+                    virtualItem={vItem}
+                    key={vItem.index}
+                    ref={virtualizer.measureElement}
+                  >
+                    <UnjoinedChannelItem
+                      roomId={roomId}
+                      chunk={serverDirectory.get(roomId)}
+                      via={item.content.via}
+                      onJoined={setRoomToOpen}
+                    />
                   </VirtualTile>
                 );
               }
