@@ -214,6 +214,18 @@ export function PasswordRegisterForm({
 
   const handleRegisterComplete = useRegisterComplete();
 
+  // Every register request can be the one that finishes registration: the first submit
+  // (no auth needed) or any later UIA stage (registration token, dummy, terms ...).
+  const registerAndComplete = useCallback(
+    (registerReqData: PostRegisterBody) =>
+      handleRegister(registerReqData).then((result) => {
+        const [, , data] = result;
+        if (data) handleRegisterComplete(data);
+        return result;
+      }),
+    [handleRegister, handleRegisterComplete]
+  );
+
   const handleSubmit: ChangeEventHandler<HTMLFormElement> = (evt) => {
     evt.preventDefault();
     const {
@@ -252,16 +264,13 @@ export function PasswordRegisterForm({
     const pickedFlow = getUIAFlowForStages(uiaFlows, pickedStages);
     setOngoingFlow(pickedFlow);
     setFormData(fData);
-    handleRegister({
+    registerAndComplete({
       username,
       password,
       auth: {
         session: authData.session,
       },
       initial_device_display_name: getInitialDeviceDisplayName(),
-    }).then((result) => {
-      const [, , data] = result;
-      if (data) handleRegisterComplete(data);
     });
   };
 
@@ -421,7 +430,7 @@ export function PasswordRegisterForm({
             authData={ongoingAuthData}
             registerEmail={registerEmail}
             registerEmailState={registerEmailState}
-            onRegister={handleRegister}
+            onRegister={registerAndComplete}
           />
         )}
       {registerState.status === AsyncStatus.Loading && (
