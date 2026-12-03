@@ -8,9 +8,10 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { MemberPowerTag } from '../../types/matrix/room';
+import { t } from '../i18n';
 
 const DEFAULT_TAG: MemberPowerTag = {
-  name: 'Founder',
+  name: t('Founder'),
   color: '#0000ff',
 };
 

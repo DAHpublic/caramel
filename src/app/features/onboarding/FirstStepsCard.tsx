@@ -34,11 +34,12 @@ const writeState = (userId: string, state: FirstStepsState) => {
 
 type StepProps = {
   done: boolean;
+  showHint?: boolean;
   title: string;
   hint: string;
   onClick?: () => void;
 };
-function Step({ done, title, hint, onClick }: StepProps) {
+function Step({ done, showHint, title, hint, onClick }: StepProps) {
   const content = (
     <Box gap="200" alignItems="Start">
       <Box
@@ -67,7 +68,7 @@ function Step({ done, title, hint, onClick }: StepProps) {
         >
           {title}
         </Text>
-        {!done && (
+        {!done && showHint && (
           <Text size="T200" priority="300">
             {hint}
           </Text>
@@ -133,7 +134,7 @@ export function FirstStepsCard() {
   return (
     <Box
       direction="Column"
-      gap="300"
+      gap="200"
       shrink="No"
       style={{
         margin: config.space.S200,
@@ -163,18 +164,21 @@ export function FirstStepsCard() {
       </Box>
       <Step
         done={hasAvatar}
+        showHint
         title={t('Upload a profile picture')}
         hint={t('So your friends recognise you right away.')}
         onClick={() => setSettingsPage(SettingsPages.AccountPage)}
       />
       <Step
         done={notificationsDecided}
+        showHint={hasAvatar}
         title={t('Allow notifications')}
         hint={t('So you notice when someone writes to you.')}
         onClick={() => window.Notification?.requestPermission()}
       />
       <Step
         done={voiceTried}
+        showHint={hasAvatar && notificationsDecided}
         title={t('Join a voice channel')}
         hint={t('Click a channel with a speaker icon, like "Lounge".')}
       />

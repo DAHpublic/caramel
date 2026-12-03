@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import { useMemo } from 'react';
 import { GetRoomMemberMembershipCallback } from './useRoomMembers';
 import { JoinRoomMemberObject } from '../../client/storage/collections';
+import { t } from '../i18n';
 
 export const getMembershipFilter = (getMembership: GetRoomMemberMembershipCallback) => ({
   filterJoined: (m: JoinRoomMemberObject) => getMembership(m.userId) === 'join',
@@ -36,23 +37,23 @@ export const useMembershipFilterMenu = (
   return useMemo(
     () => [
       {
-        name: 'Joined',
+        name: t('Joined'),
         filterFn: filterFn.filterJoined,
       },
       {
-        name: 'Invited',
+        name: t('Invited'),
         filterFn: filterFn.filterInvited,
       },
       {
-        name: 'Left',
+        name: t('Left'),
         filterFn: filterFn.filterLeaved,
       },
       {
-        name: 'Kicked',
+        name: t('Kicked'),
         filterFn: filterFn.filterKicked,
       },
       {
-        name: 'Banned',
+        name: t('Banned'),
         filterFn: filterFn.filterBanned,
       },
     ],

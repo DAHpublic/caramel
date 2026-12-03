@@ -586,7 +586,9 @@ export function Space() {
                         data-category-id={categoryId}
                         onToggle={handleCategoryClick}
                         closed={closedCategories.has(categoryId)}
-                        name={roomId === spaceId ? 'Channels' : getRoomName(roomId) ?? 'Unknown'}
+                        name={
+                          roomId === spaceId ? t('Channels') : getRoomName(roomId) ?? t('Unknown')
+                        }
                       />
                     </div>
                   </VirtualTile>

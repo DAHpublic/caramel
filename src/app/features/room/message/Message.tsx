@@ -728,25 +728,25 @@ export function MemberChangeBadge({
 
   switch (memberChange) {
     case 'kick':
-      text = 'Kicked';
+      text = t('Kicked');
       iconSrc = Icons.ArrowLeft;
       variant = 'Warning';
       break;
 
     case 'leave':
-      text = 'Left';
+      text = t('Left');
       iconSrc = Icons.ArrowLeft;
       variant = 'Secondary';
       break;
 
     case 'ban':
-      text = 'Banned';
+      text = t('Banned');
       iconSrc = Icons.NoEntry;
       variant = 'Critical';
       break;
 
     case 'invite':
-      text = 'Invited';
+      text = t('Invited');
       iconSrc = Icons.Mail;
       variant = 'Success';
       break;
