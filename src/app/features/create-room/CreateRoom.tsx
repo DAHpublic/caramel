@@ -119,9 +119,9 @@ export function CreateRoomForm({
   const { additionalCreators, addAdditionalCreator, removeAdditionalCreator } =
     useAdditionalCreators();
   const [federation, setFederation] = useState(true);
-  // Caramel: Kanäle im Space sind offen (Verlauf für alle Mitglieder lesbar), private
-  // Gruppen außerhalb eines Spaces werden standardmäßig verschlüsselt.
-  const [encryption, setEncryption] = useState(!spaceId);
+  // Caramel: neue Kanäle sind standardmäßig verschlüsselt; im Dialog lässt sich das
+  // abschalten, damit auch später Beitretende den Verlauf lesen können.
+  const [encryption, setEncryption] = useState(true);
   const [knock, setKnock] = useState(false);
   const [advance, setAdvance] = useState(false);
   // Caramel: inside a server we show a slim, Discord-like form (type, name,
@@ -254,6 +254,28 @@ export function CreateRoomForm({
                 onChange={(isPrivate) =>
                   setAccess(isPrivate ? CreateRoomAccess.Private : CreateRoomAccess.Restricted)
                 }
+                disabled={disabled}
+              />
+            }
+          />
+        </SequenceCard>
+      )}
+      {simple && !advance && access !== CreateRoomAccess.Public && (
+        <SequenceCard
+          style={{ padding: config.space.S300 }}
+          variant="SurfaceVariant"
+          direction="Column"
+          gap="500"
+        >
+          <SettingTile
+            before={<Icon size="200" src={Icons.ShieldLock} />}
+            title="Encrypted Channel"
+            description="End-to-end encrypted. New members and new devices can't read older messages. Can't be turned off later."
+            after={
+              <Switch
+                variant="Primary"
+                value={encryption}
+                onChange={setEncryption}
                 disabled={disabled}
               />
             }
