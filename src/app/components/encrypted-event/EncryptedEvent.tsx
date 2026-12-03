@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import React, { ReactNode, useMemo } from 'react';
 import { as, Box, color, config, Icon, Icons, Text } from 'folds';
 import { MessageEventWithoutRoomId } from 'neurone/lib/api/types';
+import { MegolmDecryptionError } from 'neurone/lib/crypto/machine';
 import {
   DecryptionManager,
   EventDecryptionIdle,
@@ -47,6 +48,30 @@ export const MessageDecryptionError = as<'div', { message: string; children?: ne
     </Box>
   )
 );
+
+/**
+ * Caramel: verständliche Texte statt der technischen Meldungen aus dem Krypto-SDK
+ * (z. B. "Can't find the room key to decrypt the event, withheld code: None").
+ * Die Originalmeldung bleibt als Tooltip erhalten.
+ */
+export const getDecryptionErrorMessage = (error: MegolmDecryptionError): string => {
+  switch (error.code) {
+    case 'missing-room-key':
+    case 'unknown-message-index':
+      if (error.withheldCode === 'm.unverified') {
+        return 'Nicht lesbar: Der Absender teilt Schlüssel nur mit bestätigten Geräten. Bestätige dieses Gerät unter Settings → Devices.';
+      }
+      return 'Nicht lesbar: Diese Nachricht wurde verschlüsselt, bevor dieses Gerät Zugriff hatte. Mit der Geräte-Bestätigung unter Settings → Devices lassen sich ältere Nachrichten freischalten.';
+    case 'unknown-sender-device':
+    case 'unsigned-sender-device':
+    case 'sender-identity-verification-violation':
+    case 'mismatched-identity-keys':
+    case 'mismatched-sender':
+      return 'Nicht lesbar: Das Gerät des Absenders konnte nicht überprüft werden.';
+    default:
+      return 'Nicht lesbar: Die Nachricht konnte nicht entschlüsselt werden.';
+  }
+};
 
 type EncryptedMessageEventProps = {
   decryptionManager: DecryptionManager;
@@ -125,7 +150,10 @@ export function EncryptedMessageEvent({
 
   return (
     <Text size={size} truncate={truncate}>
-      <MessageDecryptionError message={error.description} />
+      <MessageDecryptionError
+        message={getDecryptionErrorMessage(error)}
+        title={error.description}
+      />
     </Text>
   );
 }

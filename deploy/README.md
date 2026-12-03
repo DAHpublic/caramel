@@ -55,7 +55,9 @@ Die Admin-API von Synapse ist von außen nicht erreichbar. Auf dem Server:
    npm install && npm run build
    ```
    In `dist/config.json` `homeserverList` auf `["zuckermafia.org", "matrix.org"]`
-   setzen. `dist/` nach `/opt/caramel/web/` kopieren.
+   und `"passwordResetDisabledServers": ["zuckermafia.org"]` setzen (der Server
+   verschickt keine E-Mails, „Passwort vergessen“ zeigt dann einen Hinweis statt
+   eines Formulars, das nie funktioniert). `dist/` nach `/opt/caramel/web/` kopieren.
 6. **Admin-Konto anlegen:**
    ```sh
    sudo docker exec -it caramel-synapse-1 register_new_matrix_user \

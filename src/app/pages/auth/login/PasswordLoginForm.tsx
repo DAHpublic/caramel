@@ -119,6 +119,8 @@ type PasswordLoginFormProps = {
 export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLoginFormProps) {
   const server = useAuthServer();
   const clientConfig = useClientConfig();
+  const passwordResetDisabled =
+    clientConfig.passwordResetDisabledServers?.includes(server) ?? false;
 
   const navigate = useNavigate();
   const setSessionUserId = useSetAtom(sessionUserIdAtom);
@@ -288,7 +290,11 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
           )}
           <Box grow="Yes" shrink="No" justifyContent="End">
             <Text as="span" size="T200" priority="400" align="Right">
-              <Link to={getResetPasswordPath(server)}>Forget Password?</Link>
+              {passwordResetDisabled ? (
+                clientConfig.passwordResetHint ?? 'Passwort vergessen? Wende dich an den Admin.'
+              ) : (
+                <Link to={getResetPasswordPath(server)}>Forget Password?</Link>
+              )}
             </Text>
           </Box>
         </Box>
