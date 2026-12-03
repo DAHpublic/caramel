@@ -14,6 +14,7 @@ import { StageComponentProps } from './types';
 import { AsyncState, AsyncStatus } from '../../hooks/useAsyncCallback';
 import { RequestEmailTokenCallback, RequestEmailTokenResult } from '../../hooks/types';
 import { AuthType } from '../../utils/matrix-uia';
+import { t } from '../../i18n';
 
 function EmailErrorDialog({
   title,
@@ -33,8 +34,8 @@ function EmailErrorDialog({
     const { retryEmailInput } = evt.target as HTMLFormElement & {
       retryEmailInput: HTMLInputElement;
     };
-    const t = retryEmailInput.value;
-    onRetry(t);
+    const emailValue = retryEmailInput.value;
+    onRetry(emailValue);
   };
 
   return (
@@ -50,7 +51,7 @@ function EmailErrorDialog({
           <Text size="H4">{title}</Text>
           <Text>{message}</Text>
           <Text as="label" size="L400" style={{ paddingTop: config.space.S400 }}>
-            Email
+            {t('Email')}
           </Text>
           <Input
             name="retryEmailInput"
@@ -63,12 +64,12 @@ function EmailErrorDialog({
         </Box>
         <Button variant="Primary" type="submit">
           <Text as="span" size="B400">
-            Send Verification Email
+            {t('Send Verification Email')}
           </Text>
         </Button>
         <Button variant="Critical" fill="None" outlined type="button" onClick={onCancel}>
           <Text as="span" size="B400">
-            Cancel
+            {t('Cancel')}
           </Text>
         </Button>
       </Box>
@@ -129,7 +130,7 @@ export function EmailStageDialog({
     return (
       <Box direction="Column" alignItems="Center" gap="400">
         <Spinner variant="Secondary" size="600" />
-        <Text style={{ color: color.Secondary.Main }}>Sending verification email...</Text>
+        <Text style={{ color: color.Secondary.Main }}>{t('Sending verification email...')}</Text>
       </Box>
     );
   }
@@ -137,8 +138,8 @@ export function EmailStageDialog({
   if (requestError) {
     return (
       <EmailErrorDialog
-        title={requestError.name ?? 'Verify Email'}
-        message={requestError.message ?? 'Failed to send verification Email request.'}
+        title={requestError.name ?? t('Verify Email')}
+        message={requestError.message ?? t('Failed to send verification Email request.')}
         onRetry={handleEmailSubmit}
         onCancel={onCancel}
       />
@@ -148,9 +149,11 @@ export function EmailStageDialog({
   if (matrixError) {
     return (
       <EmailErrorDialog
-        title={matrixError?.data.errcode ?? 'Verify Email'}
+        title={matrixError?.data.errcode ?? t('Verify Email')}
         message={
-          matrixError ? printMatrixError(matrixError) : 'Failed to send verification Email request.'
+          matrixError
+            ? printMatrixError(matrixError)
+            : t('Failed to send verification Email request.')
         }
         onRetry={handleEmailSubmit}
         onCancel={onCancel}
@@ -163,7 +166,7 @@ export function EmailStageDialog({
       <Dialog>
         <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
           <Box direction="Column" gap="100">
-            <Text size="H4">Verification Request Sent</Text>
+            <Text size="H4">{t('Verification Request Sent')}</Text>
             <Text>{`Please check your email "${result.email}" and validate before continuing further.`}</Text>
 
             {errorCode && (
@@ -172,7 +175,7 @@ export function EmailStageDialog({
           </Box>
           <Button variant="Primary" onClick={() => handleSubmit(result.result.sid)}>
             <Text as="span" size="B400">
-              Continue
+              {t('Continue')}
             </Text>
           </Button>
         </Box>
@@ -183,7 +186,7 @@ export function EmailStageDialog({
   if (!email) {
     return (
       <EmailErrorDialog
-        title="Provide Email"
+        title={t('Provide Email')}
         message="Please provide email to send verification request."
         onRetry={handleEmailSubmit}
         onCancel={onCancel}

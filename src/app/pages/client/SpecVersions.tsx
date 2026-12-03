@@ -12,12 +12,13 @@ import { Box, Dialog, config, Text, Button } from 'folds';
 import { SpecVersionsLoader } from '../../components/SpecVersionsLoader';
 import { SpecVersionsProvider } from '../../hooks/useSpecVersions';
 import { SplashScreen } from '../../components/splash-screen';
+import { t } from '../../i18n';
 
 export function SpecVersions({ baseUrl, children }: { baseUrl: string; children: ReactNode }) {
   return (
     <SpecVersionsLoader
       baseUrl={baseUrl}
-      fallback={() => <SplashScreen footer={<Text>Looking for server...</Text>} />}
+      fallback={() => <SplashScreen footer={<Text>{t('Looking for server...')}</Text>} />}
       error={(err, retry, ignore) => (
         <SplashScreen>
           <Box direction="Column" grow="Yes" alignItems="Center" justifyContent="Center" gap="400">
@@ -29,12 +30,12 @@ export function SpecVersions({ baseUrl, children }: { baseUrl: string; children:
                 </Text>
                 <Button variant="Critical" onClick={retry}>
                   <Text as="span" size="B400">
-                    Retry
+                    {t('Retry')}
                   </Text>
                 </Button>
                 <Button variant="Critical" onClick={ignore} fill="Soft">
                   <Text as="span" size="B400">
-                    Continue
+                    {t('Continue')}
                   </Text>
                 </Button>
               </Box>

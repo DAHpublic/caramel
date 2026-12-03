@@ -321,7 +321,9 @@ export function PasswordRegisterForm({
                     message={
                       registerError.message ??
                       t(
-                        'Weak Password. Password rejected by server please choosing more strong Password.'
+                        t(
+                          'Weak Password. Password rejected by server please choosing more strong Password.'
+                        )
                       )
                     }
                   />
@@ -331,7 +333,9 @@ export function PasswordRegisterForm({
                     message={
                       registerError.message ??
                       t(
-                        'Short Password. Password rejected by server please choosing more long Password.'
+                        t(
+                          'Short Password. Password rejected by server please choosing more long Password.'
+                        )
                       )
                     }
                   />

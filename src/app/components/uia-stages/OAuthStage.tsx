@@ -11,6 +11,7 @@ import { Box, Button, color, config, Dialog, Header, Icon, IconButton, Icons, Te
 import React, { useCallback } from 'react';
 import { ObjectReader } from 'neurone/lib/utils';
 import { StageComponentProps } from './types';
+import { t } from '../../i18n';
 
 export function OAuthStage({ stageData, submitAuthDict, onCancel }: StageComponentProps) {
   const { errorCode, error, session, info } = stageData;
@@ -77,7 +78,7 @@ export function OAuthStage({ stageData, submitAuthDict, onCancel }: StageCompone
           </Button>
           <Button variant="Primary" onClick={handleSubmit}>
             <Text as="span" size="B400">
-              Continue
+              {t('Continue')}
             </Text>
           </Button>
         </Box>

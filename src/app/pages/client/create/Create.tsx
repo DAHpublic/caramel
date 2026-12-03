@@ -18,6 +18,7 @@ import {
 } from '../../../components/page';
 import { CreateSpaceForm } from '../../../features/create-space';
 import { useRoomNavigate } from '../../../hooks/useRoomNavigate';
+import { t } from '../../../i18n';
 
 export function Create() {
   const { navigateSpace } = useRoomNavigate();
@@ -32,7 +33,7 @@ export function Create() {
                 <Box direction="Column" gap="700">
                   <PageHero
                     icon={<Icon size="600" src={Icons.Space} />}
-                    title="Create Server"
+                    title={t('Create Server')}
                     subTitle="Build a space for your community."
                   />
                   <CreateSpaceForm onCreate={navigateSpace} />

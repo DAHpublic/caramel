@@ -43,6 +43,7 @@ import { useClient } from '../../../hooks/useClient';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { Image } from '../../media';
 import { ImageViewer } from '../../image-viewer';
+import { t } from '../../../i18n';
 
 export type ImageContentProps = {
   body: string;
@@ -156,7 +157,7 @@ export const ImageContent = as<'div', ImageContentProps>(
               onClick={loadSrc}
               before={<Icon size="Inherit" src={Icons.Photo} filled />}
             >
-              <Text size="B300">View</Text>
+              <Text size="B300">{t('View')}</Text>
             </Button>
           </Box>
         )}
@@ -201,7 +202,7 @@ export const ImageContent = as<'div', ImageContentProps>(
                     }
                   }}
                 >
-                  <Text size="B300">Spoiler</Text>
+                  <Text size="B300">{t('Spoiler')}</Text>
                 </Chip>
               )}
             </TooltipProvider>
@@ -219,7 +220,7 @@ export const ImageContent = as<'div', ImageContentProps>(
             <TooltipProvider
               tooltip={
                 <Tooltip variant="Critical">
-                  <Text>Failed to load image!</Text>
+                  <Text>{t('Failed to load image!')}</Text>
                 </Tooltip>
               }
               position="Top"
@@ -236,7 +237,7 @@ export const ImageContent = as<'div', ImageContentProps>(
                   onClick={handleRetry}
                   before={<Icon size="Inherit" src={Icons.Warning} filled />}
                 >
-                  <Text size="B300">Retry</Text>
+                  <Text size="B300">{t('Retry')}</Text>
                 </Button>
               )}
             </TooltipProvider>

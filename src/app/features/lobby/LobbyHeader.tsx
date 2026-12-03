@@ -48,6 +48,7 @@ import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useGetRoomAvatar } from '../../hooks/storage/useGetRoomAvatar';
 import { mxcToHttp } from '../../../client/mxcToHttp';
+import { t } from '../../i18n';
 
 type LobbyMenuProps = {
   powerLevels: IPowerLevels;
@@ -97,7 +98,7 @@ const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
             disabled={!canInvite}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Invite
+              {t('Invite')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -107,7 +108,7 @@ const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Server Settings
+              {t('Server Settings')}
             </Text>
           </MenuItem>
         </Box>
@@ -126,7 +127,7 @@ const LobbyMenu = forwardRef<HTMLDivElement, LobbyMenuProps>(
                   aria-pressed={promptLeave}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Leave Server
+                    {t('Leave Server')}
                   </Text>
                 </MenuItem>
                 {promptLeave && (
@@ -232,7 +233,7 @@ export function LobbyHeader({ showProfile, powerLevels }: LobbyHeaderProps) {
               offset={4}
               tooltip={
                 <Tooltip>
-                  <Text>Members</Text>
+                  <Text>{t('Members')}</Text>
                 </Tooltip>
               }
             >
@@ -253,7 +254,7 @@ export function LobbyHeader({ showProfile, powerLevels }: LobbyHeaderProps) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>More Options</Text>
+                <Text>{t('More Options')}</Text>
               </Tooltip>
             }
           >

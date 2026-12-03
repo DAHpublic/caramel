@@ -113,6 +113,7 @@ import { redacted } from '../../../../client/room/relations';
 import { useMarkAsRead } from '../../../hooks/useMarkAsRead';
 import { useRoomNotifications } from '../../../state/hooks/roomNotifications';
 import { roomToNotificationsAtom } from '../../../state/room/roomToNotifications';
+import { t } from '../../../i18n';
 
 type RoomNotificationsGroup = {
   roomId: string;
@@ -405,7 +406,7 @@ function RoomNotifications({
                     variant="Secondary"
                     radii="400"
                   >
-                    <Text size="T200">Open</Text>
+                    <Text size="T200">{t('Open')}</Text>
                   </Chip>
                 </Box>
               </Box>
@@ -527,7 +528,7 @@ function RoomNotificationsGroupComp({
               onClick={handleMarkAsRead}
               before={<Icon size="100" src={Icons.CheckTwice} />}
             >
-              <Text size="T200">Mark as Read</Text>
+              <Text size="T200">{t('Mark as Read')}</Text>
             </Chip>
           )}
         </Box>
@@ -660,7 +661,7 @@ export function Notifications() {
               <Box direction="Column" gap="200">
                 <Box ref={scrollTopAnchorRef} direction="Column" gap="100">
                   <span data-spacing-node />
-                  <Text size="L400">Filter</Text>
+                  <Text size="L400">{t('Filter')}</Text>
                   <Box gap="200">
                     <Chip
                       onClick={() => setOnlyHighlighted(false)}
@@ -693,7 +694,7 @@ export function Notifications() {
                     radii="Pill"
                     outlined
                     size="300"
-                    aria-label="Scroll to Top"
+                    aria-label={t('Scroll to Top')}
                   >
                     <Icon src={Icons.ChevronTop} size="300" />
                   </IconButton>
@@ -782,7 +783,7 @@ export function Notifications() {
                     <Text size="L400">
                       {timelineState.error instanceof Error
                         ? timelineState.error.message
-                        : 'Unknown Error'}
+                        : t('Unknown Error')}
                     </Text>
                   </Box>
                 )}

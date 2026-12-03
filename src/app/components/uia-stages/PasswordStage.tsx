@@ -69,7 +69,9 @@ export function PasswordStage({
         <Box direction="Column" gap="400">
           <Text size="T200">
             {t(
-              'To perform this action you need to authenticate yourself by entering you account password.'
+              t(
+                'To perform this action you need to authenticate yourself by entering you account password.'
+              )
             )}
           </Text>
           <Box direction="Column" gap="100">

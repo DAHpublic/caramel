@@ -505,7 +505,9 @@ export const MessageDeleteItem = as<
               >
                 <Text priority="400">
                   {t(
-                    'This action is irreversible! Are you sure that you want to delete this message?'
+                    t(
+                      'This action is irreversible! Are you sure that you want to delete this message?'
+                    )
                   )}
                 </Text>
                 <Box direction="Column" gap="100">
@@ -649,7 +651,9 @@ export const MessageReportItem = as<
               >
                 <Text priority="400">
                   {t(
-                    'Report this message to server, which may then notify the appropriate people to take action.'
+                    t(
+                      'Report this message to server, which may then notify the appropriate people to take action.'
+                    )
                   )}
                 </Text>
                 <Box direction="Column" gap="100">

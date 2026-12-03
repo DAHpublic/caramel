@@ -25,6 +25,7 @@ import {
 import { BackRouteHandler } from '../../../components/BackRouteHandler';
 import { CreateChat } from '../../../features/create-chat';
 import { useClient } from '../../../hooks/useClient';
+import { t } from '../../../i18n';
 
 export function DirectCreate() {
   const ct = useClient();
@@ -67,7 +68,7 @@ export function DirectCreate() {
                 <Box direction="Column" gap="700">
                   <PageHero
                     icon={<Icon size="600" src={Icons.Mention} />}
-                    title="Create Chat"
+                    title={t('Create Chat')}
                     subTitle="Start a private, encrypted chat by entering a user ID."
                   />
                   <CreateChat defaultUserId={userId} />

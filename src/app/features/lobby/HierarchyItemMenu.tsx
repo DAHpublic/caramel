@@ -39,6 +39,7 @@ import { IPowerLevels } from '../../hooks/usePowerLevels';
 import { getRoomPermissionsAPI } from '../../hooks/useRoomPermissions';
 import { InviteUserPrompt } from '../../components/invite-user-prompt';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 type HierarchyItemWithParent = HierarchyItem & {
   parentId: string;
@@ -81,7 +82,7 @@ function SuggestMenuItem({
       disabled={toggleState.status === AsyncStatus.Loading}
     >
       <Text as="span" size="T300" truncate>
-        {content.suggested ? 'Unset Suggested' : 'Set Suggested'}
+        {content.suggested ? t('Unset Suggested') : t('Set Suggested')}
       </Text>
     </MenuItem>
   );
@@ -131,7 +132,7 @@ function RemoveMenuItem({
       disabled={removeState.status === AsyncStatus.Loading}
     >
       <Text as="span" size="T300" truncate>
-        Remove
+        {t('Remove')}
       </Text>
     </MenuItem>
   );
@@ -164,7 +165,7 @@ function InviteMenuItem({
         disabled={disabled}
       >
         <Text as="span" size="T300" truncate>
-          Invite
+          {t('Invite')}
         </Text>
       </MenuItem>
       {invitePrompt && (
@@ -205,7 +206,7 @@ function SettingsMenuItem({
   return (
     <MenuItem onClick={handleSettings} size="300" radii="300" disabled={disabled}>
       <Text as="span" size="T300" truncate>
-        Settings
+        {t('Settings')}
       </Text>
     </MenuItem>
   );
@@ -292,7 +293,7 @@ export function HierarchyItemMenu({
                         }}
                       >
                         <Text as="span" size="T300" truncate>
-                          {pinned ? 'Unpin from Sidebar' : 'Pin to Sidebar'}
+                          {pinned ? t('Unpin from Sidebar') : t('Pin to Sidebar')}
                         </Text>
                       </MenuItem>
                     )}
@@ -315,7 +316,7 @@ export function HierarchyItemMenu({
                             aria-pressed={promptLeave}
                           >
                             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                              Leave
+                              {t('Leave')}
                             </Text>
                           </MenuItem>
                           {promptLeave &&

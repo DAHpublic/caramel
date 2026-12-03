@@ -19,6 +19,7 @@ import { useRoom } from '../../../hooks/useRoom';
 import { ReadMarker } from '../../../../client/ReadMarker';
 import { getUnreadThreadNotificationId } from '../../../../client/storage/collections';
 import { ThreadMeta } from '../../../../client/room/ThreadMeta';
+import { t } from '../../../i18n';
 
 export const TimelineFloat = as<'div', css.TimelineFloatVariants>(
   ({ position, className, ...props }, ref) => (
@@ -80,7 +81,7 @@ export function UnreadControls({ visible, onJumpToUnread, onMarkAsRead }: Unread
           before={<Icon size="50" src={Icons.MessageUnread} />}
           onClick={onJumpToUnread}
         >
-          <Text size="L400">Jump to Unread</Text>
+          <Text size="L400">{t('Jump to Unread')}</Text>
         </Chip>
       )}
 
@@ -91,7 +92,7 @@ export function UnreadControls({ visible, onJumpToUnread, onMarkAsRead }: Unread
         before={<Icon size="50" src={Icons.CheckTwice} />}
         onClick={onMarkAsRead}
       >
-        <Text size="L400">Mark as Read</Text>
+        <Text size="L400">{t('Mark as Read')}</Text>
       </Chip>
     </TimelineFloat>
   );
@@ -150,7 +151,7 @@ export function ThreadUnreadControls({
           before={<Icon size="50" src={Icons.MessageUnread} />}
           onClick={onJumpToUnread}
         >
-          <Text size="L400">Jump to Unread</Text>
+          <Text size="L400">{t('Jump to Unread')}</Text>
         </Chip>
       )}
 
@@ -161,7 +162,7 @@ export function ThreadUnreadControls({
         before={<Icon size="50" src={Icons.CheckTwice} />}
         onClick={onMarkAsRead}
       >
-        <Text size="L400">Mark as Read</Text>
+        <Text size="L400">{t('Mark as Read')}</Text>
       </Chip>
     </TimelineFloat>
   );

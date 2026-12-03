@@ -24,6 +24,7 @@ import { AutoDiscovery } from './AutoDiscovery';
 import { ClientRootOptions } from './ClientRootOptions';
 import { FlickerText } from '../../styles/Animations.css';
 import { useSession } from '../../hooks/useSessions';
+import { t } from '../../i18n';
 
 type ClientRootProps = {
   children: ReactNode;
@@ -68,7 +69,7 @@ export function ClientRoot({ children }: ClientRootProps) {
                   <Text>{`Failed to load. ${initState.error.message}`}</Text>
                   <Button variant="Critical" onClick={initialize}>
                     <Text as="span" size="B400">
-                      Retry
+                      {t('Retry')}
                     </Text>
                   </Button>
                 </Box>

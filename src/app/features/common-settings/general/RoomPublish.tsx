@@ -19,6 +19,7 @@ import { JoinRule, StateEventType } from '../../../../types/matrix/room';
 import { RoomPermissionsAPI } from '../../../hooks/useRoomPermissions';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
+import { t } from '../../../i18n';
 
 type RoomPublishProps = {
   permissions: RoomPermissionsAPI;
@@ -50,11 +51,11 @@ export function RoomPublish({ permissions }: RoomPublishProps) {
       gap="400"
     >
       <SettingTile
-        title="Publish to Directory"
+        title={t('Publish to Directory')}
         description={
           ct.spaceRooms.read.has(roomId)
-            ? 'List the space in the public directory to make it discoverable by others.'
-            : 'List the room in the public directory to make it discoverable by others.'
+            ? t('List the space in the public directory to make it discoverable by others.')
+            : t('List the room in the public directory to make it discoverable by others.')
         }
         after={
           <Box gap="200" alignItems="Center">
@@ -73,13 +74,13 @@ export function RoomPublish({ permissions }: RoomPublishProps) {
           <Text style={{ color: color.Critical.Main }} size="T200">
             {visibilityState.error instanceof Error
               ? visibilityState.error.message
-              : 'Unknown Error'}
+              : t('Unknown Error')}
           </Text>
         )}
 
         {toggleState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {toggleState.error instanceof Error ? toggleState.error.message : 'Unknown Error'}
+            {toggleState.error instanceof Error ? toggleState.error.message : t('Unknown Error')}
           </Text>
         )}
       </SettingTile>

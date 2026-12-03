@@ -49,6 +49,7 @@ import {
 import { RoomType } from '../../../types/matrix/room';
 import { useClient } from '../../hooks/useClient';
 import { rError } from '../../../client/reader';
+import { t } from '../../i18n';
 
 const getCreateSpaceAccessToIcon = (access: CreateRoomAccess) => {
   if (access === CreateRoomAccess.Private) return Icons.SpaceLock;
@@ -167,7 +168,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
       {showMore && (
         <Box direction="Column" gap="100">
-          <Text size="L400">Access</Text>
+          <Text size="L400">{t('Access')}</Text>
           <CreateRoomAccessSelector
             value={access}
             onSelect={setAccess}
@@ -178,7 +179,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
         </Box>
       )}
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">{simple ? 'Category Name' : 'Name'}</Text>
+        <Text size="L400">{simple ? t('Category Name') : 'Name'}</Text>
         <Input
           required
           placeholder={simple ? 'e.g. Gaming' : undefined}
@@ -201,8 +202,8 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
         >
           <SettingTile
             before={<Icon size="200" src={Icons.Lock} />}
-            title="Private Category"
-            description="Only invited people can see it. Otherwise every server member can."
+            title={t('Private Category')}
+            description={t('Only invited people can see it. Otherwise every server member can.')}
             after={
               <Switch
                 variant="Primary"
@@ -218,7 +219,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
       )}
       {showMore && (
         <Box shrink="No" direction="Column" gap="100">
-          <Text size="L400">Topic (Optional)</Text>
+          <Text size="L400">{t('Topic (Optional)')}</Text>
           <TextArea
             name="topicTextAria"
             size="500"
@@ -241,7 +242,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
               onClick={() => setAdvance(!advance)}
               type="button"
             >
-              <Text size="T200">Advanced Options</Text>
+              <Text size="T200">{t('Advanced Options')}</Text>
             </Chip>
           </Box>
         </Box>
@@ -267,8 +268,8 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
             gap="500"
           >
             <SettingTile
-              title="Knock to Join"
-              description="Anyone can send request to join this space."
+              title={t('Knock to Join')}
+              description={t('Anyone can send request to join this space.')}
               after={
                 <Switch variant="Primary" value={knock} onChange={setKnock} disabled={disabled} />
               }
@@ -284,8 +285,8 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
             gap="500"
           >
             <SettingTile
-              title="Allow Federation"
-              description="Users from other servers can join."
+              title={t('Allow Federation')}
+              description={t('Users from other servers can join.')}
               after={
                 <Switch
                   variant="Primary"
@@ -333,7 +334,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
           disabled={disabled}
           before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">{simple ? 'Create Category' : 'Create'}</Text>
+          <Text size="B500">{simple ? t('Create Category') : 'Create'}</Text>
         </Button>
       </Box>
     </Box>

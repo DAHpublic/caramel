@@ -35,7 +35,7 @@ function EmailNotification() {
                 kind: 'email',
                 app_id: 'm.email',
                 pushkey: email,
-                app_display_name: 'Email Notifications',
+                app_display_name: t('Email Notifications'),
                 device_display_name: email,
                 lang: 'en',
                 data: {
@@ -131,7 +131,9 @@ export function SystemNotification() {
               <Text as="span" style={{ color: color.Critical.Main }} size="T200">
                 {'Notification' in window
                   ? t(
-                      'Notification permission is blocked. Please allow notification permission from browser address bar.'
+                      t(
+                        'Notification permission is blocked. Please allow notification permission from browser address bar.'
+                      )
                     )
                   : t('Notifications are not supported by the system.')}
               </Text>

@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { Box, ContainerColor, Icon, IconSrc, Icons, Text, as, color, config } from 'folds';
 import React, { ReactNode } from 'react';
+import { t } from '../../../i18n';
 
 const criticalStyle = { color: color.Critical.Main, opacity: config.opacity.P300 };
 
@@ -33,7 +34,7 @@ export function FallbackContent({ variant, iconSrc, children }: FallbackContentP
 export const MessageEmptyContent = as<'div', { children?: never }>(({ ...props }, ref) => (
   <Box as="span" alignItems="Center" gap="100" style={criticalStyle} {...props} ref={ref}>
     <Icon size="50" src={Icons.Warning} />
-    <i>Empty message</i>
+    <i>{t('Empty message')}</i>
   </Box>
 ));
 

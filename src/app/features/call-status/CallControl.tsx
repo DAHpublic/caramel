@@ -14,6 +14,7 @@ import { StatusDivider } from './components';
 import { CallEmbed, useCallControlState } from '../../plugins/call';
 import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
 import { callEmbedAtom } from '../../state/callEmbed';
+import { t } from '../../i18n';
 
 type MicrophoneButtonProps = {
   enabled: boolean;
@@ -23,13 +24,13 @@ type MicrophoneButtonProps = {
 function MicrophoneButton({ enabled, onToggle, disabled }: MicrophoneButtonProps) {
   const [micState, toggleMic] = useAsyncCallback(onToggle);
   const loading = micState.status === AsyncStatus.Loading;
-  
+
   return (
     <TooltipProvider
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Turn Off Microphone' : 'Turn On Microphone'}</Text>
+          <Text size="T200">{enabled ? t('Turn Off Microphone') : t('Turn On Microphone')}</Text>
         </Tooltip>
       }
     >
@@ -62,7 +63,7 @@ function SoundButton({ enabled, onToggle, disabled }: SoundButtonProps) {
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Turn Off Sound' : 'Turn On Sound'}</Text>
+          <Text size="T200">{enabled ? t('Turn Off Sound') : t('Turn On Sound')}</Text>
         </Tooltip>
       }
     >
@@ -102,7 +103,7 @@ function VideoButton({ enabled, onToggle, disabled }: VideoButtonProps) {
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Stop Camera' : 'Start Camera'}</Text>
+          <Text size="T200">{enabled ? t('Stop Camera') : t('Start Camera')}</Text>
         </Tooltip>
       }
     >
@@ -139,7 +140,7 @@ function ScreenShareButton({ enabled, onToggle, disabled }: ScreenShareButtonPro
       position="Top"
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Stop Screenshare' : 'Start Screenshare'}</Text>
+          <Text size="T200">{enabled ? t('Stop Screenshare') : t('Start Screenshare')}</Text>
         </Tooltip>
       }
     >
@@ -173,7 +174,10 @@ export function CallControl({
   const { microphone, video, sound, screenshare } = useCallControlState(callEmbed.control);
   const setCallEmbed = useSetAtom(callEmbedAtom);
 
-  const handleMicrophoneToggle = useCallback(() => callEmbed.control.toggleMicrophone(), [callEmbed]);
+  const handleMicrophoneToggle = useCallback(
+    () => callEmbed.control.toggleMicrophone(),
+    [callEmbed]
+  );
   const handleVideoToggle = useCallback(() => callEmbed.control.toggleVideo(), [callEmbed]);
 
   const [hangupState, hangup] = useAsyncCallback(
@@ -204,11 +208,7 @@ export function CallControl({
           disabled={!callJoined}
         />
         {!compact && <StatusDivider />}
-        <VideoButton
-          enabled={video}
-          onToggle={handleVideoToggle}
-          disabled={!callJoined}
-        />
+        <VideoButton enabled={video} onToggle={handleVideoToggle} disabled={!callJoined} />
         {!compact && (
           <ScreenShareButton
             enabled={screenshare}
@@ -235,7 +235,7 @@ export function CallControl({
       >
         {!compact && (
           <Text as="span" size="L400">
-            End
+            {t('End')}
           </Text>
         )}
       </Chip>

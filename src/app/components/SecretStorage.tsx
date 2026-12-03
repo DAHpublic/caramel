@@ -19,6 +19,7 @@ import {
 import { PasswordInput } from './password-input';
 import { AsyncStatus, useAsyncCallback } from '../hooks/useAsyncCallback';
 import { useAlive } from '../hooks/useAlive';
+import { t } from '../i18n';
 
 type SecretStorageRecoveryPassphraseProps = {
   processing?: boolean;
@@ -49,7 +50,7 @@ export function SecretStorageRecoveryPassphrase({
         );
 
         if (regeneratedMac !== keyDescription.mac) {
-          throw new Error('Invalid recovery passphrase.');
+          throw new Error(t('Invalid recovery passphrase.'));
         }
 
         return decodedRecoveryKey;
@@ -83,7 +84,7 @@ export function SecretStorageRecoveryPassphrase({
     <Box as="form" onSubmit={handleSubmit} direction="Column" gap="100">
       <Box gap="200" alignItems="End">
         <Box grow="Yes" direction="Column" gap="100">
-          <Text size="L400">Recovery Passphrase</Text>
+          <Text size="L400">{t('Recovery Passphrase')}</Text>
           <PasswordInput
             name="recoveryPassphraseInput"
             size="400"
@@ -105,7 +106,7 @@ export function SecretStorageRecoveryPassphrase({
             before={loading && <Spinner size="200" variant="Success" fill="Solid" />}
           >
             <Text as="span" size="B400">
-              Verify
+              {t('Verify')}
             </Text>
           </Button>
         </Box>
@@ -146,7 +147,7 @@ export function SecretStorageRecoveryKey({
         );
 
         if (regeneratedMac !== keyDescription.mac) {
-          throw new Error('Invalid recovery key.');
+          throw new Error(t('Invalid recovery key.'));
         }
 
         return decodedRecoveryKey;
@@ -179,7 +180,7 @@ export function SecretStorageRecoveryKey({
     <Box as="form" onSubmit={handleSubmit} direction="Column" gap="100">
       <Box gap="200" alignItems="End">
         <Box grow="Yes" direction="Column" gap="100">
-          <Text size="L400">Recovery Key</Text>
+          <Text size="L400">{t('Recovery Key')}</Text>
           <PasswordInput
             name="recoveryKeyInput"
             size="400"
@@ -201,7 +202,7 @@ export function SecretStorageRecoveryKey({
             before={loading && <Spinner size="200" variant="Success" fill="Solid" />}
           >
             <Text as="span" size="B400">
-              Verify
+              {t('Verify')}
             </Text>
           </Button>
         </Box>

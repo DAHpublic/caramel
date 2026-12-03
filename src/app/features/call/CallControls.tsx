@@ -42,6 +42,7 @@ import { MicLevelMeter } from './MicLevelMeter';
 import { AudioSettingsCard } from './AudioSettingsCard';
 import { ElementCallSetting, useElementCallSetting } from '../../plugins/call/mediaSettings';
 import * as audioCss from './AudioSettings.css';
+import { t } from '../../i18n';
 
 type CallControlsProps = {
   callEmbed: CallEmbed;
@@ -161,7 +162,7 @@ export function CallControls({ callEmbed }: CallControlsProps) {
                   radii="300"
                   size="300"
                   onClick={handleOpenAudio}
-                  aria-label="Voice settings"
+                  aria-label={t('Voice settings')}
                   aria-pressed={!!audioCords}
                 >
                   <Icon size="100" src={Icons.ChevronTop} />
@@ -207,7 +208,7 @@ export function CallControls({ callEmbed }: CallControlsProps) {
                         onClick={handleSpotlightClick}
                       >
                         <Text size="B300" truncate>
-                          {spotlight ? 'Grid View' : 'Spotlight View'}
+                          {spotlight ? t('Grid View') : t('Spotlight View')}
                         </Text>
                       </MenuItem>
                       <MenuItem
@@ -217,7 +218,7 @@ export function CallControls({ callEmbed }: CallControlsProps) {
                         onClick={handleReactionsClick}
                       >
                         <Text size="B300" truncate>
-                          Reactions
+                          {t('Reactions')}
                         </Text>
                       </MenuItem>
                       <MenuItem
@@ -227,7 +228,7 @@ export function CallControls({ callEmbed }: CallControlsProps) {
                         onClick={handleSettingsClick}
                       >
                         <Text size="B300" truncate>
-                          Settings
+                          {t('Settings')}
                         </Text>
                       </MenuItem>
                     </Box>
@@ -263,7 +264,7 @@ export function CallControls({ callEmbed }: CallControlsProps) {
               }
               disabled={exiting}
             >
-              <Text size="B400">End</Text>
+              <Text size="B400">{t('End')}</Text>
             </Button>
           </Box>
         </Box>

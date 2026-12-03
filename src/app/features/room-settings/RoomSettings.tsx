@@ -39,6 +39,7 @@ import {
 import { RoomMembersAPIProvider, useCreateRoomMembersAPI } from '../../hooks/useRoomMembers';
 import { usePendingMemberLoader, usePendingMembers } from '../../hooks/usePendingMembers';
 import { Activity } from '../common-settings/activity';
+import { t } from '../../i18n';
 
 type RoomSettingsMenuItem = {
   page: RoomSettingsPage;
@@ -76,7 +77,7 @@ const useRoomSettingsMenuItems = (): RoomSettingsMenuItem[] =>
       },
       {
         page: RoomSettingsPage.DeveloperToolsPage,
-        name: 'Developer Tools',
+        name: t('Developer Tools'),
         icon: Icons.Terminal,
       },
     ],

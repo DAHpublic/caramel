@@ -22,6 +22,7 @@ import {
   IconButton,
 } from 'folds';
 import FocusTrap from 'focus-trap-react';
+import { t } from '../i18n';
 
 export type UIAFlowOverlayProps = {
   currentStep: number;
@@ -55,7 +56,7 @@ export function UIAFlowOverlay({
             <TooltipProvider
               tooltip={
                 <Tooltip variant="Critical">
-                  <Text>Exit</Text>
+                  <Text>{t('Exit')}</Text>
                 </Tooltip>
               }
               position="Top"

@@ -35,6 +35,7 @@ import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { Video } from '../../media';
 import { rInfo, rThumbnailInfo } from '../../../../client/reader';
 import { ThumbnailContent } from './ThumbnailContent';
+import { t } from '../../../i18n';
 
 type VideoContentProps = {
   body: string;
@@ -135,7 +136,7 @@ export const VideoContent = as<'div', VideoContentProps>(
               onClick={loadSrc}
               before={<Icon size="Inherit" src={Icons.Play} filled />}
             >
-              <Text size="B300">Watch</Text>
+              <Text size="B300">{t('Watch')}</Text>
             </Button>
           </Box>
         )}
@@ -175,7 +176,7 @@ export const VideoContent = as<'div', VideoContentProps>(
                     setBlurred(false);
                   }}
                 >
-                  <Text size="B300">Spoiler</Text>
+                  <Text size="B300">{t('Spoiler')}</Text>
                 </Chip>
               )}
             </TooltipProvider>
@@ -193,7 +194,7 @@ export const VideoContent = as<'div', VideoContentProps>(
             <TooltipProvider
               tooltip={
                 <Tooltip variant="Critical">
-                  <Text>Failed to load video!</Text>
+                  <Text>{t('Failed to load video!')}</Text>
                 </Tooltip>
               }
               position="Top"
@@ -210,7 +211,7 @@ export const VideoContent = as<'div', VideoContentProps>(
                   onClick={handleRetry}
                   before={<Icon size="Inherit" src={Icons.Warning} filled />}
                 >
-                  <Text size="B300">Retry</Text>
+                  <Text size="B300">{t('Retry')}</Text>
                 </Button>
               )}
             </TooltipProvider>

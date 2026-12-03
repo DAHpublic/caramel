@@ -13,6 +13,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SequenceCard } from '../../components/sequence-card';
 import { CutoutCard } from '../../components/cutout-card';
 import { useCallPreferencesAtom } from '../../state/hooks/callPreferences';
+import { t } from '../../i18n';
 
 type CameraStatus = 'idle' | 'loading' | 'ready' | 'denied' | 'not-found' | 'in-use' | 'error';
 
@@ -41,7 +42,7 @@ function useCameraStream(enabled: boolean) {
       .getUserMedia({ video: true, audio: false })
       .then((s) => {
         if (cancelled) {
-          s.getTracks().forEach((t) => t.stop());
+          s.getTracks().forEach((track) => track.stop());
           return;
         }
         active = s;
@@ -71,7 +72,7 @@ function useCameraStream(enabled: boolean) {
 
     return () => {
       cancelled = true;
-      active?.getTracks().forEach((t) => t.stop());
+      active?.getTracks().forEach((track) => track.stop());
     };
   }, [enabled]);
 
@@ -79,12 +80,12 @@ function useCameraStream(enabled: boolean) {
 }
 
 const STATUS_MESSAGE: Record<Exclude<CameraStatus, 'ready'>, string> = {
-  idle: 'Camera off',
+  idle: t('Camera off'),
   loading: 'Starting camera…',
-  denied: 'Camera permission denied',
-  'not-found': 'No camera found',
-  'in-use': 'Camera is in use by another app',
-  error: 'Unable to access camera',
+  denied: t('Camera permission denied'),
+  'not-found': t('No camera found'),
+  'in-use': t('Camera is in use by another app'),
+  error: t('Unable to access camera'),
 };
 
 export function CameraPreview() {

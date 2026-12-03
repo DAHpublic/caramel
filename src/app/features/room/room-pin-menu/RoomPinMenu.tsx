@@ -86,6 +86,7 @@ import { RenderMessageContent } from '../../../components/RenderMessageContent';
 import { rContent } from '../../../../client/reader';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { redacted } from '../../../../client/room/relations';
+import { t } from '../../../i18n';
 
 type PinnedMessageProps = {
   pinnedEvents: string[];
@@ -140,7 +141,7 @@ function PinnedMessage({
   const renderOptions = () => (
     <Box shrink="No" gap="200" alignItems="Center">
       <Chip data-event-id={eventId} onClick={handleOpenClick} variant="Secondary" radii="Pill">
-        <Text size="T200">Open</Text>
+        <Text size="T200">{t('Open')}</Text>
       </Chip>
       {canPinEvent && (
         <IconButton
@@ -166,7 +167,7 @@ function PinnedMessage({
     return (
       <Box gap="300" justifyContent="SpaceBetween" alignItems="Center">
         <Box>
-          <Text style={{ color: color.Critical.Main }}>Failed to load message!</Text>
+          <Text style={{ color: color.Critical.Main }}>{t('Failed to load message!')}</Text>
         </Box>
         {renderOptions()}
       </Box>
@@ -239,7 +240,7 @@ export const RoomPinMenu = forwardRef<HTMLDivElement, RoomPinMenuProps>(({ reque
       <Box grow="Yes" direction="Column">
         <Header className={css.PinMenuHeader} size="500">
           <Box grow="Yes">
-            <Text size="H5">Pinned Messages</Text>
+            <Text size="H5">{t('Pinned Messages')}</Text>
           </Box>
           <Box shrink="No">
             <IconButton size="300" onClick={requestClose} radii="300">
@@ -417,10 +418,12 @@ export const RoomPinMenu = forwardRef<HTMLDivElement, RoomPinMenuProps>(({ reque
                     alignItems="Center"
                   >
                     <Text size="H4" align="Center">
-                      No Pinned Messages
+                      {t('No Pinned Messages')}
                     </Text>
                     <Text size="T400" align="Center">
-                      Users with sufficient power level can pin a messages from its context menu.
+                      {t(
+                        'Users with sufficient power level can pin a messages from its context menu.'
+                      )}
                     </Text>
                   </Box>
                 </Box>

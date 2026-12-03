@@ -23,14 +23,14 @@ import { t } from '../../i18n';
 export const MessageDecryptionIdle = as<'div', { children?: never }>(({ ...props }, ref) => (
   <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
     <Icon size="50" src={Icons.ShieldLock} />
-    <i>Decrypt message event to view.</i>
+    <i>{t('Decrypt message event to view.')}</i>
   </Box>
 ));
 
 export const MessageDecryptionPending = as<'div', { children?: never }>(({ ...props }, ref) => (
   <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
     <Icon size="50" src={Icons.Clock} />
-    <i>Waiting for message to be decrypted...</i>
+    <i>{t('Waiting for message to be decrypted...')}</i>
   </Box>
 ));
 
@@ -138,7 +138,7 @@ export function EncryptedMessageEvent({
           message={
             cause instanceof Error
               ? cause.message
-              : 'Unknown error occurs while decrypting message.'
+              : t('Unknown error occurs while decrypting message.')
           }
         />
       </Text>

@@ -13,6 +13,7 @@ import { Box, Text, TooltipProvider, Tooltip, Icon, Icons, IconButton, toRem } f
 import { Page, PageHeader } from '../../components/page';
 import { callChatAtom } from '../../state/callEmbed';
 import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
+import { t } from '../../i18n';
 
 export function CallChatView({ children }: { children: ReactNode }) {
   const setChat = useSetAtom(callChatAtom);
@@ -32,7 +33,7 @@ export function CallChatView({ children }: { children: ReactNode }) {
         <Box grow="Yes" alignItems="Center" gap="200">
           <Box grow="Yes">
             <Text size="H5" truncate>
-              Chat
+              {t('Chat')}
             </Text>
           </Box>
           <Box shrink="No" alignItems="Center">
@@ -42,7 +43,7 @@ export function CallChatView({ children }: { children: ReactNode }) {
               offset={4}
               tooltip={
                 <Tooltip>
-                  <Text>Close</Text>
+                  <Text>{t('Close')}</Text>
                 </Tooltip>
               }
             >

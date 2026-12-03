@@ -24,6 +24,7 @@ import { RoomInputPlaceholder } from '../RoomInputPlaceholder';
 import { useMarkAsRead } from '../../../hooks/useMarkAsRead';
 import { useRoom } from '../../../hooks/useRoom';
 import { useEscToReadThread } from '../hooks/useEscToRead';
+import { t } from '../../../i18n';
 
 type ThreadViewProps = {
   threadTimeline: ThreadTimeline;
@@ -60,7 +61,7 @@ export function ThreadView({ threadTimeline, threadFocusRef, requestClose }: Thr
         <Box grow="Yes" alignItems="Center" gap="200">
           <Box grow="Yes">
             <Text size="H5" truncate>
-              Thread
+              {t('Thread')}
             </Text>
           </Box>
           <Box shrink="No" alignItems="Center">
@@ -70,7 +71,7 @@ export function ThreadView({ threadTimeline, threadFocusRef, requestClose }: Thr
               offset={4}
               tooltip={
                 <Tooltip>
-                  <Text>Close</Text>
+                  <Text>{t('Close')}</Text>
                 </Tooltip>
               }
             >
@@ -100,7 +101,7 @@ export function ThreadView({ threadTimeline, threadFocusRef, requestClose }: Thr
               alignItems="Center"
               justifyContent="Center"
             >
-              <Text align="Center">No permission</Text>
+              <Text align="Center">{t('No permission')}</Text>
             </RoomInputPlaceholder>
           )}
         </div>

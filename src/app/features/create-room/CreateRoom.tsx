@@ -248,7 +248,7 @@ export function CreateRoomForm({
             before={<Icon size="200" src={Icons.Lock} />}
             title={t('Private Channel')}
             description={t(
-              'Only invited people can see and join. Otherwise every server member can.'
+              t('Only invited people can see and join. Otherwise every server member can.')
             )}
             after={
               <Switch

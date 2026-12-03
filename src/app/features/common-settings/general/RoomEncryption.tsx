@@ -38,6 +38,7 @@ import { stopPropagation } from '../../../utils/keyboard';
 import { RoomPermissionsAPI } from '../../../hooks/useRoomPermissions';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
+import { t } from '../../../i18n';
 
 const ROOM_ENC_ALGO = 'm.megolm.v1.aes-sha2';
 
@@ -84,16 +85,16 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
       gap="400"
     >
       <SettingTile
-        title="Room Encryption"
+        title={t('Room Encryption')}
         description={
           enabled
             ? 'Messages in this room are protected by end-to-end encryption.'
-            : 'Once enabled, encryption cannot be disabled!'
+            : t('Once enabled, encryption cannot be disabled!')
         }
         after={
           enabled ? (
             <Badge size="500" variant="Success" fill="Solid" radii="300">
-              <Text size="L400">Enabled</Text>
+              <Text size="L400">{t('Enabled')}</Text>
             </Badge>
           ) : (
             <Button
@@ -105,14 +106,14 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
               onClick={() => setPrompt(true)}
               before={enabling && <Spinner size="100" variant="Primary" fill="Solid" />}
             >
-              <Text size="B300">Enable</Text>
+              <Text size="B300">{t('Enable')}</Text>
             </Button>
           )
         }
       >
         {enableState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {enableState.error instanceof Error ? enableState.error.message : 'Unknown Error'}
+            {enableState.error instanceof Error ? enableState.error.message : t('Unknown Error')}
           </Text>
         )}
         {prompt && (
@@ -136,7 +137,7 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
                     size="500"
                   >
                     <Box grow="Yes">
-                      <Text size="H4">Enable Encryption</Text>
+                      <Text size="H4">{t('Enable Encryption')}</Text>
                     </Box>
                     <IconButton size="300" onClick={() => setPrompt(false)} radii="300">
                       <Icon src={Icons.Cross} />
@@ -144,10 +145,10 @@ export function RoomEncryption({ permissions }: RoomEncryptionProps) {
                   </Header>
                   <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
                     <Text priority="400">
-                      Are you sure? Once enabled, encryption cannot be disabled!
+                      {t('Are you sure? Once enabled, encryption cannot be disabled!')}
                     </Text>
                     <Button type="submit" variant="Primary" onClick={handleEnable}>
-                      <Text size="B400">Enable E2E Encryption</Text>
+                      <Text size="B400">{t('Enable E2E Encryption')}</Text>
                     </Button>
                   </Box>
                 </Dialog>

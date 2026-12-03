@@ -10,6 +10,7 @@ import classNames from 'classnames';
 import { useMicrophoneLevel } from '../../hooks/useMediaDevices';
 import { MicrophoneStatus } from '../../plugins/call/microphoneMonitor';
 import * as css from './AudioSettings.css';
+import { t } from '../../i18n';
 
 type MicLevelMeterProps = {
   deviceId?: string;
@@ -80,7 +81,7 @@ export function MicLevelMeter({
       ref={meterRef}
       className={classNames(css.Meter, css.MeterSize[size], !active && css.MeterOff, className)}
       role="img"
-      aria-label="Microphone level"
+      aria-label={t('Microphone level')}
     >
       {Array.from({ length: segments }, (_, i) => (
         <span key={i} className={css.MeterSegment} />

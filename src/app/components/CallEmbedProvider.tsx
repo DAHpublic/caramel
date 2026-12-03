@@ -67,6 +67,7 @@ import { rContent, rMentions, rRelatesTo } from '../../client/reader';
 import { getJoinRoomStateId } from '../../client/storage/collections';
 import { getPowerLevels } from '../hooks/usePowerLevels';
 import { getRoomPermissionsAPI } from '../hooks/useRoomPermissions';
+import { t } from '../i18n';
 
 type IncomingCallInfo = {
   roomId: string;
@@ -173,7 +174,7 @@ function IncomingCall({ dm, info, onIgnore, onAnswer, onReject }: IncomingCallPr
                       {roomName}
                     </Text>
                     <Text size="T300" align="Center">
-                      Incoming Call
+                      {t('Incoming Call')}
                     </Text>
                   </Box>
                 </Box>
@@ -183,7 +184,7 @@ function IncomingCall({ dm, info, onIgnore, onAnswer, onReject }: IncomingCallPr
                     size="L400"
                     align="Center"
                   >
-                    Your homeserver does not support calling.
+                    {t('Your homeserver does not support calling.')}
                   </Text>
                 )}
                 {!rtcSupported && (
@@ -192,7 +193,7 @@ function IncomingCall({ dm, info, onIgnore, onAnswer, onReject }: IncomingCallPr
                     size="L400"
                     align="Center"
                   >
-                    Your browser does not support WebRTC, which is required for calling.
+                    {t('Your browser does not support WebRTC, which is required for calling.')}
                   </Text>
                 )}
                 <Box direction="Column" gap="300">
@@ -212,7 +213,7 @@ function IncomingCall({ dm, info, onIgnore, onAnswer, onReject }: IncomingCallPr
                     disabled={!canAnswer}
                   >
                     <Text as="span" size="B400">
-                      Answer
+                      {t('Answer')}
                     </Text>
                   </Button>
                   <Button

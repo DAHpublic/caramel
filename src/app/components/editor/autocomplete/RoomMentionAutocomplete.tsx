@@ -31,6 +31,7 @@ import { useGetRoomAvatar } from '../../../hooks/storage/useGetRoomAvatar';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { useMediaAuthentication } from '../../../hooks/useMediaAuthentication';
 import { useSetting } from '../../../state/hooks/settings';
+import { t } from '../../../i18n';
 
 type MentionAutoCompleteHandler = (roomAliasOrId: string, name: string) => void;
 
@@ -108,7 +109,7 @@ export function RoomMentionAutocomplete({
     useCallback(
       (rId) => {
         const name = getRoomName(rId);
-        if (!name) return 'Unknown Room';
+        if (!name) return t('Unknown Room');
         const alias = ct.roomToAlias.read.get(rId);
         if (alias) return [name, alias];
         return name;
@@ -156,7 +157,10 @@ export function RoomMentionAutocomplete({
   });
 
   return (
-    <AutocompleteMenu headerContent={<Text size="L400">Rooms</Text>} requestClose={requestClose}>
+    <AutocompleteMenu
+      headerContent={<Text size="L400">{t('Rooms')}</Text>}
+      requestClose={requestClose}
+    >
       {autoCompleteRoomIds.length === 0 ? (
         <UnknownRoomMentionItem query={query} handleAutocomplete={handleAutocomplete} />
       ) : (

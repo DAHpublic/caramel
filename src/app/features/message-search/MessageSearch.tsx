@@ -35,6 +35,7 @@ import { useObservableValue } from '../../hooks/useObservableValue';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useGetRoomAvatar } from '../../hooks/storage/useGetRoomAvatar';
+import { t } from '../../i18n';
 
 const useSearchPathSearchParams = (searchParams: URLSearchParams): _SearchPathSearchParams =>
   useMemo(
@@ -214,7 +215,7 @@ export function MessageSearch({
           radii="Pill"
           outlined
           size="300"
-          aria-label="Scroll to Top"
+          aria-label={t('Scroll to Top')}
         >
           <Icon src={Icons.ChevronTop} size="300" />
         </IconButton>
@@ -246,7 +247,7 @@ export function MessageSearch({
           <PageHeroSection>
             <PageHero
               icon={<Icon size="600" src={Icons.Message} />}
-              title="Search Messages"
+              title={t('Search Messages')}
               subTitle="Find helpful messages in your community by searching with related keywords."
             />
           </PageHeroSection>

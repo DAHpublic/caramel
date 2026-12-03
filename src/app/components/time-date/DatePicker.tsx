@@ -13,6 +13,7 @@ import dayjs from 'dayjs';
 import * as css from './styles.css';
 import { PickerColumn } from './PickerColumn';
 import { dateFor, daysInMonth, daysToMs } from '../../utils/time';
+import { t } from '../../i18n';
 
 type DatePickerProps = {
   min: number;
@@ -68,7 +69,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     return (
       <Menu className={css.PickerMenu} ref={ref}>
         <Box direction="Row" gap="200" className={css.PickerContainer}>
-          <PickerColumn title="Day">
+          <PickerColumn title={t('Day')}>
             {Array.from(Array(daysInMonth(selectedMonth, selectedYear)).keys())
               .map((i) => i + 1)
               .map((day) => (
@@ -89,7 +90,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
                 </Chip>
               ))}
           </PickerColumn>
-          <PickerColumn title="Month">
+          <PickerColumn title={t('Month')}>
             {Array.from(Array(12).keys())
               .map((i) => i + 1)
               .map((month) => (
@@ -114,7 +115,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
                 </Chip>
               ))}
           </PickerColumn>
-          <PickerColumn title="Year">
+          <PickerColumn title={t('Year')}>
             {Array.from(Array(yearsRange).keys())
               .map((i) => minYear + i)
               .map((year) => (

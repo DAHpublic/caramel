@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import React, { CSSProperties } from 'react';
 import { Badge, Box, Text } from 'folds';
 import { EmojiBoardTab } from '../types';
+import { t } from '../../../i18n';
 
 const styles: CSSProperties = {
   cursor: 'pointer',
@@ -33,7 +34,7 @@ export function EmojiBoardTabs({
         onClick={() => onTabChange(EmojiBoardTab.Sticker)}
       >
         <Text as="span" size="L400">
-          Sticker
+          {t('Sticker')}
         </Text>
       </Badge>
       <Badge
@@ -45,7 +46,7 @@ export function EmojiBoardTabs({
         onClick={() => onTabChange(EmojiBoardTab.Emoji)}
       >
         <Text as="span" size="L400">
-          Emoji
+          {t('Emoji')}
         </Text>
       </Badge>
     </Box>

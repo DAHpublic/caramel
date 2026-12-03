@@ -29,6 +29,7 @@ import { deleteClientCryptoStorage } from '../../../client/crypto';
 import { useSession } from '../../hooks/useSessions';
 import { clearUserLocalStorage } from '../../../client/localStorage';
 import { removeSession } from '../../../client/sessions';
+import { t } from '../../i18n';
 
 export function ClientRootOptions({ ct }: { ct?: ClientContext }) {
   const session = useSession();
@@ -109,7 +110,7 @@ export function ClientRootOptions({ ct }: { ct?: ClientContext }) {
                   fill="None"
                 >
                   <Text as="span" size="T300" truncate>
-                    Logout
+                    {t('Logout')}
                   </Text>
                 </MenuItem>
               </Box>

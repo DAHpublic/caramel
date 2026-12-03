@@ -137,7 +137,7 @@ export function About({ requestClose }: AboutProps) {
                   <SettingTile
                     title={t('Privacy Policy')}
                     description={t(
-                      'What data is collected, where it is stored and what rights you have.'
+                      t('What data is collected, where it is stored and what rights you have.')
                     )}
                     after={
                       <Button

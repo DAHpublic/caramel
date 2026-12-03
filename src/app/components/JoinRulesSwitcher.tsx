@@ -26,6 +26,7 @@ import FocusTrap from 'focus-trap-react';
 import { stopPropagation } from '../utils/keyboard';
 import { getRoomIconSrc } from '../utils/room';
 import { JoinRule } from '../../types/matrix/room';
+import { t } from '../i18n';
 
 export type ExtraJoinRules = 'knock_restricted';
 
@@ -48,12 +49,12 @@ type JoinRuleLabels = Record<JoinRule, string>;
 export const useRoomJoinRuleLabel = (): JoinRuleLabels =>
   useMemo(
     () => ({
-      invite: 'Invite Only',
+      invite: t('Invite Only'),
       knock: 'Knock & Invite',
-      knock_restricted: 'Space Members or Knock',
-      restricted: 'Space Members',
+      knock_restricted: t('Space Members or Knock'),
+      restricted: t('Space Members'),
       public: 'Public',
-      private: 'Invite Only',
+      private: t('Invite Only'),
     }),
     []
   );

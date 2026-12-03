@@ -35,13 +35,14 @@ import { stopPropagation } from '../../../utils/keyboard';
 import { RoomPermissionsAPI } from '../../../hooks/useRoomPermissions';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
+import { t } from '../../../i18n';
 
 const useVisibilityStr = (): Record<HistoryVisibility, string> =>
   useMemo(
     () => ({
-      invited: 'After Invite',
-      joined: 'After Join',
-      shared: 'All Messages',
+      invited: t('After Invite'),
+      joined: t('After Join'),
+      shared: t('All Messages'),
       world_readable: 'All Messages (Guests)',
     }),
     []
@@ -104,8 +105,10 @@ export function RoomHistoryVisibility({ permissions }: RoomHistoryVisibilityProp
       gap="400"
     >
       <SettingTile
-        title="Message History Visibility"
-        description="Changes to history visibility will only apply to future messages. The visibility of existing history will have no effect."
+        title={t('Message History Visibility')}
+        description={t(
+          'Changes to history visibility will only apply to future messages. The visibility of existing history will have no effect.'
+        )}
         after={
           <PopOut
             anchor={menuAnchor}
@@ -164,7 +167,7 @@ export function RoomHistoryVisibility({ permissions }: RoomHistoryVisibilityProp
       >
         {submitState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {submitState.error instanceof Error ? submitState.error.message : 'Unknown Error'}
+            {submitState.error instanceof Error ? submitState.error.message : t('Unknown Error')}
           </Text>
         )}
       </SettingTile>

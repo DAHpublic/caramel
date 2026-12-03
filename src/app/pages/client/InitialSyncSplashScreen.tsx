@@ -18,6 +18,7 @@ import { bytesToSize } from '../../utils/common';
 import { SyncContext, SyncProgress } from '../../../client/sync';
 import { ClientRootOptions } from './ClientRootOptions';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 function InitialSyncProgressScreen({
   sync,
@@ -112,7 +113,7 @@ function InitialSyncProgressScreen({
               </Text>
               <Button variant="Critical" onClick={() => sync.controller.recover()}>
                 <Text as="span" size="B400">
-                  Retry
+                  {t('Retry')}
                 </Text>
               </Button>
             </Box>

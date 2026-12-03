@@ -63,6 +63,7 @@ import { useMessageParserOptions } from '../../hooks/useMessageParserOptions';
 import { MessageContent } from '../../components/MessageContent';
 import { rContent } from '../../../client/reader';
 import { redacted } from '../../../client/room/relations';
+import { t } from '../../i18n';
 
 type SearchGroupMessagesProps = {
   roomId: string;
@@ -194,7 +195,7 @@ export function SearchGroupMessages({
                     variant="Secondary"
                     radii="400"
                   >
-                    <Text size="T200">Open</Text>
+                    <Text size="T200">{t('Open')}</Text>
                   </Chip>
                 </Box>
               </Box>

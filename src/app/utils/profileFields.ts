@@ -8,6 +8,7 @@ wir diese, damit z. B. Cinny die Angaben ebenfalls anzeigt.
 */
 
 import { MatrixEndpointStruct } from 'neurone/lib/api/MatrixEndpoint';
+import { t } from '../i18n';
 
 export const ProfileFieldKey = {
   /** Zeitzone, seit Matrix v1.16 im Spec (MSC4175). */
@@ -68,7 +69,7 @@ export const isHexColor = (value: unknown): value is string =>
 
 /** Farbvorschläge passend zu den Caramel-Themes. */
 export const ACCENT_PRESETS: { name: string; color: string }[] = [
-  { name: 'Caramel brown', color: '#c8843a' },
+  { name: t('Caramel brown'), color: '#c8843a' },
   { name: 'Blurple', color: '#5865f2' },
   { name: 'Mint', color: '#23a55a' },
   { name: 'Raspberry', color: '#e0457b' },

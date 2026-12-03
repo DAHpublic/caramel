@@ -17,6 +17,7 @@ import { useAlive } from './useAlive';
 import { useClient } from './useClient';
 import { useObservableValue } from './useObservableValue';
 import { RoomCanonicalAliasContent, StateEventType } from '../../types/matrix/room';
+import { t } from '../i18n';
 
 export const usePublishedAliases = (roomId: string): [string | undefined, string[]] => {
   const ct = useClient();
@@ -165,7 +166,7 @@ export const useLocalAliases = (
       const [err] = await parseMatrixResp(resp);
       if (err) {
         if (err.status === 409) {
-          throw new Error('Address is already in use!');
+          throw new Error(t('Address is already in use!'));
         }
         throw new Error(err.data.error ?? err.data.errcode);
       }

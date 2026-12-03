@@ -15,6 +15,7 @@ import { ChatButton, ControlDivider, MicrophoneButton, SoundButton, VideoButton 
 import { useRoom } from '../../hooks/useRoom';
 import { useCallEmbed, useCallJoined, useCallStart } from '../../hooks/useCallEmbed';
 import { useCallPreferences } from '../../state/hooks/callPreferences';
+import { t } from '../../i18n';
 
 type PrescreenControlsProps = {
   canJoin?: boolean;
@@ -70,7 +71,7 @@ export function PrescreenControls({ canJoin }: PrescreenControlsProps) {
             )
           }
         >
-          <Text size="B400">Join</Text>
+          <Text size="B400">{t('Join')}</Text>
         </Button>
       </Box>
     </SequenceCard>

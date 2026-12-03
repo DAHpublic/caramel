@@ -40,6 +40,7 @@ import { UrlPreviewCard, UrlPreviewHolder } from '../url-preview';
 import { testMatrixTo } from '../../plugins/matrix-to';
 import { Code } from '../../styles/CustomHtml.css';
 import * as fileCardCss from './FileCard.css';
+import { t } from '../../i18n';
 
 type TextProps = {
   size?: 'T400' | 'T300' | 'T200';
@@ -55,9 +56,11 @@ export function RedactedContent({ size, reason, truncate }: RedactedContentProps
     <FallbackContent variant="Warning" iconSrc={Icons.Delete}>
       <Text size={size} truncate={truncate}>
         {reason ? (
-          <i>This message has been deleted. {reason}</i>
+          <i>
+            {t('This message has been deleted.')} {reason}
+          </i>
         ) : (
-          <i>This message has been deleted</i>
+          <i>{t('This message has been deleted')}</i>
         )}
       </Text>
     </FallbackContent>
@@ -80,7 +83,7 @@ export function UnsupportedContent({
             Sent <code className={Code}>{eventType}</code> event
           </>
         ) : (
-          <i>Unsupported message</i>
+          <i>{t('Unsupported message')}</i>
         )}
       </Text>
     </FallbackContent>
@@ -91,7 +94,7 @@ export function FailedToLoadContent({ size, truncate }: TextProps) {
   return (
     <FallbackContent variant="Critical" iconSrc={Icons.Warning}>
       <Text size={size} truncate={truncate}>
-        <i>Failed to load message</i>
+        <i>{t('Failed to load message')}</i>
       </Text>
     </FallbackContent>
   );
@@ -101,7 +104,7 @@ export function BrokenContent({ size, truncate }: TextProps) {
   return (
     <FallbackContent variant="Critical" iconSrc={Icons.Warning}>
       <Text size={size} truncate={truncate}>
-        <i>Broken message</i>
+        <i>{t('Broken message')}</i>
       </Text>
     </FallbackContent>
   );
@@ -111,7 +114,7 @@ export function EmptyContent({ size, truncate }: TextProps) {
   return (
     <FallbackContent variant="Critical" iconSrc={Icons.Warning}>
       <Text size={size} truncate={truncate}>
-        <i>Empty message</i>
+        <i>{t('Empty message')}</i>
       </Text>
     </FallbackContent>
   );
@@ -329,7 +332,7 @@ export function MFile({ content, outlined }: MFileProps) {
     return <BrokenContent />;
   }
 
-  const body = rContent.filename(content) ?? rContent.body(content) ?? 'Unnamed File';
+  const body = rContent.filename(content) ?? rContent.body(content) ?? t('Unnamed File');
   const mimeType = rInfo.mimetype(fileInfo) ?? FALLBACK_MIMETYPE;
 
   const encInfo = rContent.file(content);
@@ -498,7 +501,7 @@ export function MLocation({ content }: MLocationProps) {
         radii="Pill"
         before={<Icon src={Icons.External} size="50" />}
       >
-        <Text size="B300">Open Location</Text>
+        <Text size="B300">{t('Open Location')}</Text>
       </Chip>
     </Box>
   );

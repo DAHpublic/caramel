@@ -21,6 +21,7 @@ import {
 } from '../../state/room/roomInputDrafts';
 import { useObjectURL } from '../../hooks/useObjectURL';
 import { useMediaConfig } from '../../hooks/useMediaConfig';
+import { t } from '../../i18n';
 
 type PreviewImageProps = {
   fileItem: UploadItem;
@@ -100,7 +101,7 @@ function MediaPreview({ fileItem, onSpoiler, children }: MediaPreviewProps) {
           before={<Icon src={Icons.EyeBlind} size="50" />}
           onClick={() => onSpoiler(!metadata.markedAsSpoiler)}
         >
-          <Text size="B300">Spoiler</Text>
+          <Text size="B300">{t('Spoiler')}</Text>
         </Chip>
       </Box>
     </Box>
@@ -159,17 +160,17 @@ export function UploadCardRenderer({
             <Chip
               as="button"
               onClick={startUpload}
-              aria-label="Retry Upload"
+              aria-label={t('Retry Upload')}
               variant="Critical"
               radii="Pill"
               outlined
             >
-              <Text size="B300">Retry</Text>
+              <Text size="B300">{t('Retry')}</Text>
             </Chip>
           )}
           <IconButton
             onClick={removeUpload}
-            aria-label="Cancel Upload"
+            aria-label={t('Cancel Upload')}
             variant="SurfaceVariant"
             radii="Pill"
             size="300"
@@ -208,7 +209,7 @@ export function UploadCardRenderer({
           {upload.status === UploadStatus.Idle && fileSizeExceeded && (
             <UploadCardError>
               <Text size="T200">
-                The file size exceeds the limit. Maximum allowed size is{' '}
+                {t('The file size exceeds the limit. Maximum allowed size is')}{' '}
                 <b>{bytesToSize(allowSize)}</b>, but the uploaded file is{' '}
                 <b>{bytesToSize(file.size)}</b>.
               </Text>

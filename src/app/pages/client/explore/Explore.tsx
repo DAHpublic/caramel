@@ -49,6 +49,7 @@ import { PageNav, PageNavContent, PageNavHeader } from '../../../components/page
 import { stopPropagation } from '../../../utils/keyboard';
 import { useClient } from '../../../hooks/useClient';
 import { UserPanel } from '../../../features/user-panel';
+import { t } from '../../../i18n';
 
 export function AddServer() {
   const ct = useClient();
@@ -157,11 +158,11 @@ export function AddServer() {
                     }
                     aria-disabled={exploreState.status === AsyncStatus.Loading}
                   >
-                    <Text size="B400">Save</Text>
+                    <Text size="B400">{t('Save')}</Text>
                   </Button> */}
 
                   <Button type="submit" onClick={handleView} variant="Secondary" fill="Soft">
-                    <Text size="B400">View</Text>
+                    <Text size="B400">{t('View')}</Text>
                   </Button>
                 </Box>
               </Box>
@@ -202,7 +203,7 @@ export function Explore() {
         <Box grow="Yes" gap="300">
           <Box grow="Yes">
             <Text size="H4" truncate>
-              Explore Community
+              {t('Explore Community')}
             </Text>
           </Box>
         </Box>

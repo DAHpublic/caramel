@@ -22,6 +22,7 @@ import { useFilePicker } from '../../../hooks/useFilePicker';
 import { useClient } from '../../../hooks/useClient';
 import { getMxIdLocalPart, getMxIdServer } from '../../../utils/matrix';
 import { formatFileTimestamp } from '../../../utils/time';
+import { t } from '../../../i18n';
 
 function ExportKeys() {
   const ct = useClient();
@@ -83,7 +84,7 @@ function ExportKeys() {
             {(match, doMatch, passRef, confPassRef) => (
               <>
                 <Box grow="Yes" direction="Column" gap="100">
-                  <Text size="L400">New Password</Text>
+                  <Text size="L400">{t('New Password')}</Text>
                   <PasswordInput
                     ref={passRef}
                     name="passwordInput"
@@ -97,7 +98,7 @@ function ExportKeys() {
                   />
                 </Box>
                 <Box grow="Yes" direction="Column" gap="100">
-                  <Text size="L400">Confirm Password</Text>
+                  <Text size="L400">{t('Confirm Password')}</Text>
                   <PasswordInput
                     ref={confPassRef}
                     style={{ color: match ? undefined : color.Critical.Main }}
@@ -124,7 +125,7 @@ function ExportKeys() {
             before={exporting ? <Spinner size="200" variant="Secondary" fill="Soft" /> : undefined}
           >
             <Text as="span" size="B400">
-              Export
+              {t('Export')}
             </Text>
           </Button>
         </Box>
@@ -144,8 +145,10 @@ function ExportKeysTile() {
   return (
     <>
       <SettingTile
-        title="Export Messages Data"
-        description="Save password protected copy of encryption data on your device to decrypt messages later."
+        title={t('Export Messages Data')}
+        description={t(
+          'Save password protected copy of encryption data on your device to decrypt messages later.'
+        )}
         after={
           <Box>
             <Button
@@ -223,7 +226,7 @@ function ImportKeys({ file, onDone }: ImportKeysProps) {
       <Box as="form" onSubmit={handleSubmit} direction="Column" gap="100">
         <Box gap="200" alignItems="End">
           <Box grow="Yes" direction="Column" gap="100">
-            <Text size="L400">Password</Text>
+            <Text size="L400">{t('Password')}</Text>
             <PasswordInput
               name="passwordInput"
               size="400"
@@ -245,7 +248,7 @@ function ImportKeys({ file, onDone }: ImportKeysProps) {
             before={decrypting ? <Spinner size="200" variant="Secondary" fill="Soft" /> : undefined}
           >
             <Text as="span" size="B400">
-              Decrypt
+              {t('Decrypt')}
             </Text>
           </Button>
         </Box>
@@ -270,8 +273,10 @@ function ImportKeysTile() {
   return (
     <>
       <SettingTile
-        title="Import Messages Data"
-        description="Load password protected copy of encryption data from device to decrypt your messages."
+        title={t('Import Messages Data')}
+        description={t(
+          'Load password protected copy of encryption data from device to decrypt your messages.'
+        )}
         after={
           <Box>
             {file ? (
@@ -302,7 +307,7 @@ function ImportKeysTile() {
                 before={<Icon size="100" src={Icons.ArrowRight} />}
               >
                 <Text as="span" size="B300">
-                  Import
+                  {t('Import')}
                 </Text>
               </Button>
             )}
@@ -317,7 +322,7 @@ function ImportKeysTile() {
 export function LocalBackup() {
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Local Backup</Text>
+      <Text size="L400">{t('Local Backup')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"

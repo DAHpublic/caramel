@@ -101,7 +101,7 @@ export function Devices({ requestClose }: DevicesProps) {
                   <SettingTile
                     title={t('Device Verification')}
                     description={t(
-                      'To verify device identity and grant access to encrypted messages.'
+                      t('To verify device identity and grant access to encrypted messages.')
                     )}
                     after={
                       <Box gap="200" alignItems="Center">

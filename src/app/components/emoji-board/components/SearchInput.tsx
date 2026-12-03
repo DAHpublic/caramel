@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import React, { ChangeEventHandler, useRef } from 'react';
 import { Input, Chip, Icon, Icons, Text } from 'folds';
 import { mobileOrTablet } from '../../../utils/user-agent';
+import { t } from '../../../i18n';
 
 type SearchInputProps = {
   query?: string;
@@ -47,7 +48,7 @@ export function SearchInput({
             outlined
             onClick={handleReact}
           >
-            <Text size="L400">React</Text>
+            <Text size="L400">{t('React')}</Text>
           </Chip>
         ) : (
           <Icon src={Icons.Search} size="50" />

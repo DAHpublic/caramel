@@ -29,6 +29,7 @@ import { stopPropagation } from '../../utils/keyboard';
 import { isRoomAlias, isRoomId } from '../../utils/matrix';
 import { parseMatrixToRoom, parseMatrixToRoomEvent, testMatrixTo } from '../../plugins/matrix-to';
 import { tryDecodeURIComponent } from '../../utils/dom';
+import { t } from '../../i18n';
 
 type JoinAddressProps = {
   onOpen: (roomIdOrAlias: string, via?: string[], eventId?: string) => void;
@@ -89,7 +90,7 @@ export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Join with Address</Text>
+                <Text size="H4">{t('Join with Address')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -107,29 +108,29 @@ export function JoinAddressPrompt({ onOpen, onCancel }: JoinAddressProps) {
                   Enter public address to join the community. Addresses looks like:
                 </Text>
                 <Text as="ul" size="T200" priority="300" style={{ paddingLeft: config.space.S400 }}>
-                  <li>#community:server</li>
+                  <li>{t('#community:server')}</li>
                   <li>https://matrix.to/#/#community:server</li>
                   <li>https://matrix.to/#/!xYzAj?via=server</li>
                 </Text>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Address</Text>
+                <Text size="L400">{t('Address')}</Text>
                 <Input
                   size="500"
                   autoFocus
                   name="addressInput"
                   variant="Background"
-                  placeholder="#community:server"
+                  placeholder={t('#community:server')}
                   required
                 />
                 {invalid && (
                   <Text size="T200" style={{ color: color.Critical.Main }}>
-                    <b>Invalid Address</b>
+                    <b>{t('Invalid Address')}</b>
                   </Text>
                 )}
               </Box>
               <Button type="submit" variant="Primary">
-                <Text size="B400">Open</Text>
+                <Text size="B400">{t('Open')}</Text>
               </Button>
             </Box>
           </Dialog>

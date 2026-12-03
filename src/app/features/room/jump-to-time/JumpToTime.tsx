@@ -38,6 +38,7 @@ import { getToday, getYesterday, timeDayMonthYear, timeHourMinute } from '../../
 import { DatePicker, TimePicker } from '../../../components/time-date';
 import { useSetting } from '../../../state/hooks/settings';
 import { useClient } from '../../../hooks/useClient';
+import { t } from '../../../i18n';
 
 type JumpToTimeProps = {
   onCancel: () => void;
@@ -120,7 +121,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Jump to Time</Text>
+                <Text size="H4">{t('Jump to Time')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -130,7 +131,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
               <Box direction="Row" gap="300">
                 <Box direction="Column" gap="100">
                   <Text size="L400" priority="400">
-                    Time
+                    {t('Time')}
                   </Text>
                   <Box gap="100" alignItems="Center">
                     <Chip
@@ -171,7 +172,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 </Box>
                 <Box direction="Column" gap="100">
                   <Text size="L400" priority="400">
-                    Date
+                    {t('Date')}
                   </Text>
                   <Box gap="100" alignItems="Center">
                     <Chip
@@ -212,7 +213,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 </Box>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Preset</Text>
+                <Text size="L400">{t('Preset')}</Text>
                 <Box gap="200">
                   {createTs < todayTs && (
                     <Chip
@@ -221,7 +222,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                       aria-pressed={ts === todayTs}
                       onClick={handleToday}
                     >
-                      <Text size="B300">Today</Text>
+                      <Text size="B300">{t('Today')}</Text>
                     </Chip>
                   )}
                   {createTs < yesterdayTs && (
@@ -231,7 +232,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                       aria-pressed={ts === yesterdayTs}
                       onClick={handleYesterday}
                     >
-                      <Text size="B300">Yesterday</Text>
+                      <Text size="B300">{t('Yesterday')}</Text>
                     </Chip>
                   )}
                   <Chip
@@ -240,7 +241,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                     aria-pressed={ts === createTs}
                     onClick={handleBeginning}
                   >
-                    <Text size="B300">Beginning</Text>
+                    <Text size="B300">{t('Beginning')}</Text>
                   </Chip>
                 </Box>
               </Box>
@@ -248,7 +249,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 <Text style={{ color: color.Critical.Main }} size="T300">
                   {timestampState.error instanceof Error
                     ? timestampState.error.message
-                    : 'Unknown Error'}
+                    : t('Unknown Error')}
                 </Text>
               )}
               <Button
@@ -265,7 +266,7 @@ export function JumpToTime({ onCancel, onSubmit }: JumpToTimeProps) {
                 }
                 onClick={handleSubmit}
               >
-                <Text size="B400">Open Timeline</Text>
+                <Text size="B400">{t('Open Timeline')}</Text>
               </Button>
             </Box>
           </Dialog>

@@ -292,7 +292,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
           <Box grow="Yes" shrink="No" justifyContent="End">
             <Text as="span" size="T200" priority="400" align="Right">
               {passwordResetDisabled ? (
-                clientConfig.passwordResetHint ?? 'Passwort vergessen? Wende dich an den Admin.'
+                clientConfig.passwordResetHint ?? t('Forgot your password? Ask the admin.')
               ) : (
                 <Link to={getResetPasswordPath(server)}>{t('Forget Password?')}</Link>
               )}

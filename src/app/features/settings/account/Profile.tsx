@@ -350,7 +350,7 @@ export function Profile() {
         <ProfileDisplayName userId={userId} profile={profile} />
       </SequenceCard>
       <Text size="L400" style={{ marginTop: config.space.S400 }}>
-        Profil gestalten
+        {t('Customize profile')}
       </Text>
       {profileFieldsSupported ? (
         <SequenceCard

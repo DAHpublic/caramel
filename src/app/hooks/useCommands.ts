@@ -51,6 +51,7 @@ import {
 } from '../../client/storage/collections';
 import { AccountDataType } from '../../types/matrix/accountData';
 import { getIgnoredUsersContent, parseIgnoreUsersContent } from './useIgnoredUsers';
+import { t } from '../i18n';
 
 export const SHRUG = '¯\\_(ツ)_/¯';
 export const TABLEFLIP = '(╯°□°)╯︵ ┻━┻';
@@ -200,12 +201,12 @@ export const useCommands = (): CommandRecord => {
     () => ({
       [Command.Me]: {
         name: Command.Me,
-        description: 'Send action message',
+        description: t('Send action message'),
         exe: async () => undefined,
       },
       [Command.Notice]: {
         name: Command.Notice,
-        description: 'Send notice message',
+        description: t('Send notice message'),
         exe: async () => undefined,
       },
       [Command.Shrug]: {
@@ -273,7 +274,7 @@ export const useCommands = (): CommandRecord => {
       },
       [Command.Leave]: {
         name: Command.Leave,
-        description: 'Leave current room.',
+        description: t('Leave current room.'),
         exe: async (payload) => {
           if (payload.trim() === '') {
             ct.requestAuthJSON(postLeave({ pathParams: { roomId } }));
@@ -452,7 +453,7 @@ export const useCommands = (): CommandRecord => {
       },
       [Command.MyRoomNick]: {
         name: Command.MyRoomNick,
-        description: 'Change nick in current room.',
+        description: t('Change nick in current room.'),
         exe: async (payload) => {
           const nick = payload.trim();
           if (nick === '') return;
@@ -505,7 +506,7 @@ export const useCommands = (): CommandRecord => {
       },
       [Command.ConvertToDm]: {
         name: Command.ConvertToDm,
-        description: 'Convert room to direct message',
+        description: t('Convert room to direct message'),
         exe: async () => {
           const dmUserId = guessDmRoomUserId(
             membersAPI.memberEventsResult.value ?? [],
@@ -516,7 +517,7 @@ export const useCommands = (): CommandRecord => {
       },
       [Command.ConvertToRoom]: {
         name: Command.ConvertToRoom,
-        description: 'Convert direct message to room',
+        description: t('Convert direct message to room'),
         exe: async () => {
           await removeRoomIdFromMDirect(ct, roomId);
         },

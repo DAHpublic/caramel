@@ -35,6 +35,7 @@ import { useRoom } from '../../hooks/useRoom';
 import { Time } from '../message';
 import { useSettings } from '../../state/hooks/settings';
 import { useEventReceiptsAfterTs } from '../../hooks/useEventReceipts';
+import { t } from '../../i18n';
 
 export type EventReadersProps = {
   ts: number;
@@ -63,7 +64,7 @@ export const EventReaders = as<'div', EventReadersProps>(
       >
         <Header className={css.Header} variant="Surface" size="600">
           <Box grow="Yes">
-            <Text size="H3">Seen by</Text>
+            <Text size="H3">{t('Seen by')}</Text>
           </Box>
           <IconButton size="300" onClick={requestClose}>
             <Icon src={Icons.Cross} />

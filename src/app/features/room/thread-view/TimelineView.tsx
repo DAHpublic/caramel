@@ -88,6 +88,7 @@ import { MessageEditor } from '../message/MessageEditor';
 import { useSendReaction } from '../hooks/useSendReaction';
 import { useWindowFocus } from '../../../hooks/useWindowFocus';
 import { useMarkAsRead } from '../../../hooks/useMarkAsRead';
+import { t } from '../../../i18n';
 
 function ThreadBegins({ ts }: { ts: number }) {
   return (
@@ -109,7 +110,7 @@ function ThreadBegins({ ts }: { ts: number }) {
         gap="300"
       >
         <Text size="H1">✦</Text>
-        <Text size="L400">A Thread Begins</Text>
+        <Text size="L400">{t('A Thread Begins')}</Text>
       </Box>
       <Text size="T200" align="Center">
         <DividerTime ts={ts} />

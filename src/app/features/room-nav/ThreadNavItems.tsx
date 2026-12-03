@@ -36,6 +36,7 @@ import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
 import { getMxIdLocalPart } from '../../utils/matrix';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
+import { t } from '../../i18n';
 
 type ThreadNavItemProps = {
   thread: ThreadTimeline;
@@ -220,7 +221,7 @@ export function ThreadNavItems({
           onClick={() => setViewMore(!viewMore)}
         >
           <Text as="span" size="T200">
-            {viewMore ? 'View Less' : `View ${threadIds.length - slicedThreadIds.length} More`}
+            {viewMore ? t('View Less') : `View ${threadIds.length - slicedThreadIds.length} More`}
           </Text>
         </Chip>
       )}

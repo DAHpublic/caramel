@@ -11,6 +11,7 @@ import React, { useEffect, useCallback } from 'react';
 import { Dialog, Text, Box, Button, config } from 'folds';
 import { StageComponentProps } from './types';
 import { AuthType } from '../../utils/matrix-uia';
+import { t } from '../../i18n';
 
 function DummyErrorDialog({
   title,
@@ -32,12 +33,12 @@ function DummyErrorDialog({
         </Box>
         <Button variant="Critical" onClick={onRetry}>
           <Text as="span" size="B400">
-            Retry
+            {t('Retry')}
           </Text>
         </Button>
         <Button variant="Critical" fill="None" outlined onClick={onCancel}>
           <Text as="span" size="B400">
-            Cancel
+            {t('Cancel')}
           </Text>
         </Button>
       </Box>
@@ -63,7 +64,7 @@ export function AutoDummyStageDialog({ stageData, submitAuthDict, onCancel }: St
     return (
       <DummyErrorDialog
         title={errorCode}
-        message={error ?? 'Failed to register.'}
+        message={error ?? t('Failed to register.')}
         onRetry={handleSubmit}
         onCancel={onCancel}
       />

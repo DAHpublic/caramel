@@ -27,6 +27,7 @@ import { getRoomPermissionsAPI } from '../../hooks/useRoomPermissions';
 import { useClient } from '../../hooks/useClient';
 import { rError } from '../../../client/reader';
 import { ErrorCode } from '../../cs-errorcode';
+import { t } from '../../i18n';
 
 type SpaceHierarchyProps = {
   summary: SpaceHierarchyRoomChunk | undefined;
@@ -217,10 +218,10 @@ export const SpaceHierarchy = forwardRef<HTMLDivElement, SpaceHierarchyProps>(
                 gap="100"
               >
                 <Text size="H5" align="Center">
-                  No Channels
+                  {t('No Channels')}
                 </Text>
                 <Text align="Center" size="T300" priority="300">
-                  This space does not contain channels yet.
+                  {t('This space does not contain channels yet.')}
                 </Text>
               </Box>
             </SequenceCard>

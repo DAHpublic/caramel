@@ -20,6 +20,7 @@ import { CallMember } from '../../../client/call';
 import { useClient } from '../../hooks/useClient';
 import { useRoomMembersAPI } from '../../hooks/useRoomMembers';
 import { mxcToHttp } from '../../../client/mxcToHttp';
+import { t } from '../../i18n';
 
 type CallMemberCardProps = {
   member: CallMember;
@@ -99,7 +100,7 @@ export function CallMemberRenderer({ members, max = 4 }: { members: CallMember[]
           <Box grow="Yes" gap="300" alignItems="Center">
             {viewMore ? (
               <Text size="L400" truncate>
-                Collapse
+                {t('Collapse')}
               </Text>
             ) : (
               <Text size="L400" truncate>

@@ -65,6 +65,7 @@ import { ThreadTimeline } from '../../../../client/room/ThreadTimeline';
 import { getTotalCount, useRoomNotifications } from '../../../state/hooks/roomNotifications';
 import { roomToNotificationsAtom } from '../../../state/room/roomToNotifications';
 import { UnreadBadge } from '../../../components/unread-badge';
+import { t } from '../../../i18n';
 
 function NoThreads() {
   return (
@@ -84,10 +85,10 @@ function NoThreads() {
       <Icon src={Icons.Thread} size="600" />
       <Box style={{ maxWidth: '300px' }} direction="Column" gap="200" alignItems="Center">
         <Text size="H4" align="Center">
-          No Threads Yet
+          {t('No Threads Yet')}
         </Text>
         <Text size="T400" align="Center">
-          Threads will appear here.
+          {t('Threads will appear here.')}
         </Text>
       </Box>
     </Box>
@@ -177,7 +178,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
       <Box grow="Yes" direction="Column">
         <Header className={css.ThreadsMenuHeader} size="500">
           <Box grow="Yes" gap="200">
-            <Text size="H5">Threads</Text>
+            <Text size="H5">{t('Threads')}</Text>
           </Box>
 
           <Box shrink="No" alignItems="Center" gap="200">
@@ -189,7 +190,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
               onClick={() => setOnlyMy(!onlyMy)}
               before={<Icon src={Icons.Filter} size="50" />}
             >
-              <Text size="L400">Only My</Text>
+              <Text size="L400">{t('Only My')}</Text>
             </Chip>
             <IconButton size="300" onClick={requestClose} radii="300">
               <Icon src={Icons.Cross} size="400" />
@@ -269,7 +270,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                                 {/* https://forgejo.ellis.link/continuwuation/continuwuity/issues/2167 */}
                                 {latestReplyEvent && latestReplyEvent.sender ? (
                                   <>
-                                    <span>Last reply by </span>
+                                    <span>{t('Last reply by')} </span>
                                     <b>{membersAPI.getName(latestReplyEvent.sender)}</b>
                                     <span> at </span>
                                     <Time
@@ -279,7 +280,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                                     />
                                   </>
                                 ) : (
-                                  <span>View Thread</span>
+                                  <span>{t('View Thread')}</span>
                                 )}
                               </Text>
                             </Box>
@@ -300,7 +301,7 @@ export const ThreadsMenu = forwardRef<HTMLDivElement, ThreadsMenuProps>(({ reque
                                 variant="Secondary"
                                 radii="Pill"
                               >
-                                <Text size="T200">Open</Text>
+                                <Text size="T200">{t('Open')}</Text>
                               </Chip>
                             </Box>
                           </Box>

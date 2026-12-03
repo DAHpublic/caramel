@@ -341,7 +341,7 @@ function Appearance() {
         gap="400"
       >
         <SettingTile
-          title="Theme"
+          title={t('Theme')}
           description={
             systemTheme
               ? t('Turn off System Theme to pick a theme here.')
@@ -794,7 +794,7 @@ function Editor() {
         <SettingTile
           title={t('Hide Typing & Read Receipts')}
           description={t(
-            'Turn off both typing status and read receipts to keep your activity private.'
+            t('Turn off both typing status and read receipts to keep your activity private.')
           )}
           after={<Switch variant="Primary" value={hideActivity} onChange={setHideActivity} />}
         />

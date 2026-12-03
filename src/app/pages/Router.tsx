@@ -69,6 +69,7 @@ import { SearchModalRenderer } from '../features/search';
 import { CallStatusRenderer } from '../features/call-status';
 import { CallEmbedProvider } from '../components/CallEmbedProvider';
 import { AccountSelector, ClientAccountSelector } from './AccountSelector';
+import { t } from '../i18n';
 
 export const createRouter = (clientConfig: ClientConfig, screenSize: ScreenSize) => {
   const { hashRouter } = clientConfig;
@@ -260,7 +261,7 @@ export const createRouter = (clientConfig: ClientConfig, screenSize: ScreenSize)
           </Route>
         </Route>
       </Route>
-      <Route path="/*" element={<p>Page not found</p>} />
+      <Route path="/*" element={<p>{t('Page not found')}</p>} />
     </Route>
   );
 

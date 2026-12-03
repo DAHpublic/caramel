@@ -51,6 +51,7 @@ import { LocalEventOutbox } from '../../../client/room/local-event/LocalEventOut
 import { MessageBatch } from '../../../client/room/messages';
 import { ComboDivider } from './components';
 import { GetMemberPowerTag } from '../../hooks/useMemberPowerTag';
+import { t } from '../../i18n';
 
 function MessageSendingError({
   sender,
@@ -64,18 +65,18 @@ function MessageSendingError({
   return (
     <InfoCard
       variant="Critical"
-      title="Failed to send message."
+      title={t('Failed to send message.')}
       description={
         senderError.error
           ? senderError.error.data.error ?? printMatrixError(senderError.error)
-          : (senderError.cause instanceof Error && senderError.cause.message) ?? 'Unknown Error'
+          : (senderError.cause instanceof Error && senderError.cause.message) ?? t('Unknown Error')
       }
       after={
         <Box gap="200">
           <TooltipProvider
             tooltip={
               <Tooltip>
-                <Text size="T300">Retry</Text>
+                <Text size="T300">{t('Retry')}</Text>
               </Tooltip>
             }
           >
@@ -95,7 +96,7 @@ function MessageSendingError({
           <TooltipProvider
             tooltip={
               <Tooltip>
-                <Text size="T300">Delete</Text>
+                <Text size="T300">{t('Delete')}</Text>
               </Tooltip>
             }
           >
