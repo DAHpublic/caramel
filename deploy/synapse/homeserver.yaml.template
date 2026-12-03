@@ -78,3 +78,10 @@ rc_delayed_event_mgmt:
 
 app_service_config_files:
   - /config/lk-jwt-registration.yaml
+
+# Transport für Element Call (MSC4143 /rtc/transports). Ohne diesen Eintrag
+# meldet Element Call MISSING_MATRIX_RTC_TRANSPORT.
+matrix_rtc:
+  transports:
+    - type: livekit
+      livekit_service_url: https://rtc.zuckermafia.org/livekit/jwt
