@@ -44,6 +44,7 @@ import { isMacOS } from '../../utils/user-agent';
 import { KeySymbol } from '../../utils/key-symbol';
 import { useSetting } from '../../state/hooks/settings';
 import { stopPropagation } from '../../utils/keyboard';
+import { t } from '../../i18n';
 
 function BtnTooltip({ text, shortCode }: { text: string; shortCode?: string }) {
   return (
@@ -347,7 +348,9 @@ export function Toolbar() {
           <Box className={css.MarkdownBtnBox} shrink="No" grow="Yes" justifyContent="End">
             <TooltipProvider
               align="End"
-              tooltip={<BtnTooltip text={isMarkdown ? 'Disable Markdown' : 'Enable Markdown'} />}
+              tooltip={
+                <BtnTooltip text={isMarkdown ? t('Disable Markdown') : t('Enable Markdown')} />
+              }
               delay={500}
             >
               {(triggerRef) => (

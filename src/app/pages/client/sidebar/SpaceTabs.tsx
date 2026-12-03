@@ -193,7 +193,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             aria-disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('Mark as Read')}
             </Text>
           </MenuItem>
           {onUnpin && (
@@ -204,7 +204,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
               after={<Icon size="100" src={Icons.Pin} />}
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Unpin
+                {t('Unpin')}
               </Text>
             </MenuItem>
           )}
@@ -222,7 +222,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             disabled={!canInvite}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Invite
+              {t('Invite')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -232,7 +232,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Copy Link
+              {t('Copy Link')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -242,7 +242,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Server Settings
+              {t('Server Settings')}
             </Text>
           </MenuItem>
         </Box>

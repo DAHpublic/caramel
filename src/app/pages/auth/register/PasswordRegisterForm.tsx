@@ -49,6 +49,7 @@ import { UIAFlowOverlay } from '../../../components/UIAFlowOverlay';
 import { RequestEmailTokenCallback, RequestEmailTokenResult } from '../../../hooks/types';
 import { generateClientSecret } from '../../../utils/randomString';
 import { getInitialDeviceDisplayName } from '../../../utils/user-agent';
+import { t } from '../../../i18n';
 
 export const SUPPORTED_REGISTER_STAGES = [
   AuthType.RegistrationToken,
@@ -279,7 +280,7 @@ export function PasswordRegisterForm({
       <Box as="form" onSubmit={handleSubmit} direction="Inherit" gap="400">
         <Box direction="Column" gap="100">
           <Text as="label" size="L400" priority="300">
-            Username
+            {t('Username')}
           </Text>
           <Input
             variant="Background"
@@ -304,7 +305,7 @@ export function PasswordRegisterForm({
             <>
               <Box direction="Column" gap="100">
                 <Text as="label" size="L400" priority="300">
-                  Password
+                  {t('Password')}
                 </Text>
                 <PasswordInput
                   ref={passRef}
@@ -319,7 +320,9 @@ export function PasswordRegisterForm({
                   <FieldError
                     message={
                       registerError.message ??
-                      'Weak Password. Password rejected by server please choosing more strong Password.'
+                      t(
+                        'Weak Password. Password rejected by server please choosing more strong Password.'
+                      )
                     }
                   />
                 )}
@@ -327,14 +330,16 @@ export function PasswordRegisterForm({
                   <FieldError
                     message={
                       registerError.message ??
-                      'Short Password. Password rejected by server please choosing more long Password.'
+                      t(
+                        'Short Password. Password rejected by server please choosing more long Password.'
+                      )
                     }
                   />
                 )}
               </Box>
               <Box direction="Column" gap="100">
                 <Text as="label" size="L400" priority="300">
-                  Confirm Password
+                  {t('Confirm Password')}
                 </Text>
                 <PasswordInput
                   ref={confPassRef}
@@ -354,7 +359,7 @@ export function PasswordRegisterForm({
           <Box direction="Column" gap="100">
             <Text as="label" size="L400" priority="300">
               {requiredStageInFlows(uiaFlows, AuthType.RegistrationToken)
-                ? 'Registration Token'
+                ? t('Registration Token')
                 : 'Registration Token (Optional)'}
             </Text>
             <Input
@@ -388,9 +393,9 @@ export function PasswordRegisterForm({
           <Box alignItems="Center" gap="200">
             <Checkbox name="termsInput" size="300" variant="Primary" required />
             <Text size="T300">
-              I accept server{' '}
+              {t('I accept server')}{' '}
               <a href={termUrl} target="_blank" rel="noreferrer">
-                Terms and Conditions
+                {t('Terms and Conditions')}
               </a>
               .
             </Text>
@@ -406,17 +411,17 @@ export function PasswordRegisterForm({
           <FieldError message="Failed to register. Invalid request." />
         )}
         {registerError?.error === RegisterError.Unknown && (
-          <FieldError message={registerError.message ?? 'Failed to register. Unknown Reason.'} />
+          <FieldError message={registerError.message ?? t('Failed to register. Unknown Reason.')} />
         )}
         {registerRequestError && (
           <FieldError
-            message={registerRequestError.message ?? 'Failed to register. Unknown Reason.'}
+            message={registerRequestError.message ?? t('Failed to register. Unknown Reason.')}
           />
         )}
         <span data-spacing-node />
         <Button variant="Primary" size="500" type="submit">
           <Text as="span" size="B500">
-            Register
+            {t('Register')}
           </Text>
         </Button>
       </Box>

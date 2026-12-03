@@ -97,6 +97,7 @@ import { millify } from '../../plugins/millify';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 import { useRoomUnread } from '../../state/hooks/unread';
 import { unreadRoomsAtom } from '../../state/room/roomToUnread';
+import { t } from '../../i18n';
 
 type RoomMenuProps = {
   requestClose: () => void;
@@ -178,7 +179,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('Mark as Read')}
           </Text>
         </MenuItem>
         <RoomNotificationModeSwitcher roomId={roomId} value={notificationMode}>
@@ -197,7 +198,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
               onClick={handleOpen}
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Notifications
+                {t('Notifications')}
               </Text>
             </MenuItem>
           )}
@@ -216,7 +217,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           disabled={!canInvite}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Invite
+            {t('Invite')}
           </Text>
         </MenuItem>
         {!encryptedRooms.has(roomId) && (
@@ -227,7 +228,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Search
+              {t('Search')}
             </Text>
           </MenuItem>
         )}
@@ -238,7 +239,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Copy Link
+            {t('Copy Link')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -248,7 +249,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Room Settings
+            {t('Room Settings')}
           </Text>
         </MenuItem>
         <UseStateProvider initial={false}>
@@ -262,7 +263,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
                 aria-pressed={promptJump}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Jump to Time
+                  {t('Jump to Time')}
                 </Text>
               </MenuItem>
               {promptJump && (
@@ -294,7 +295,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
                 aria-pressed={promptLeave}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Leave Room
+                  {t('Leave Room')}
                 </Text>
               </MenuItem>
               {promptLeave && (
@@ -331,7 +332,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
     return (
       <Menu ref={ref} style={{ padding: config.space.S200, minWidth: toRem(150) }}>
         <Box direction="Column" gap="200">
-          <Text size="L400">Start Call</Text>
+          <Text size="L400">{t('Start Call')}</Text>
           <Box direction="Column" gap="200">
             <Button
               size="300"
@@ -342,7 +343,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
               before={<Icon size="100" src={Icons.Phone} filled />}
               onClick={handleVoice}
             >
-              <Text size="B300">Voice</Text>
+              <Text size="B300">{t('Voice')}</Text>
             </Button>
             <Button
               size="300"
@@ -351,7 +352,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
               before={<Icon size="100" src={Icons.VideoCamera} filled />}
               onClick={handleVideo}
             >
-              <Text size="B300">Video</Text>
+              <Text size="B300">{t('Video')}</Text>
             </Button>
           </Box>
         </Box>
@@ -420,13 +421,13 @@ function DirectCallButtons() {
   return (
     <>
       <HeaderCallButton
-        label={inAnotherCall ? busy : 'Start Voice Call'}
+        label={inAnotherCall ? busy : t('Start Voice Call')}
         icon={Icons.Phone}
         disabled={inAnotherCall || callStarted}
         onClick={() => startCall(roomId, { microphone: true, video: false, sound: true })}
       />
       <HeaderCallButton
-        label={inAnotherCall ? busy : 'Start Video Call'}
+        label={inAnotherCall ? busy : t('Start Video Call')}
         icon={Icons.VideoCamera}
         disabled={inAnotherCall || callStarted}
         onClick={() => startCall(roomId, { microphone: true, video: true, sound: true })}
@@ -456,9 +457,11 @@ function CallButton() {
         tooltip={
           <Tooltip>
             {inAnotherCall ? (
-              <Text size="L400">Already in another call — End the current call to join!</Text>
+              <Text size="L400">
+                {t('Already in another call — End the current call to join!')}
+              </Text>
             ) : (
-              <Text>Call</Text>
+              <Text>{t('Call')}</Text>
             )}
           </Tooltip>
         }
@@ -673,7 +676,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Pinned Messages</Text>
+                <Text>{t('Pinned Messages')}</Text>
               </Tooltip>
             }
           >
@@ -712,7 +715,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Threads</Text>
+                <Text>{t('Threads')}</Text>
               </Tooltip>
             }
           >
@@ -800,9 +803,9 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
               tooltip={
                 <Tooltip>
                   {callView ? (
-                    <Text>Members</Text>
+                    <Text>{t('Members')}</Text>
                   ) : (
-                    <Text>{peopleDrawer ? 'Hide Members' : 'Show Members'}</Text>
+                    <Text>{peopleDrawer ? t('Hide Members') : t('Show Members')}</Text>
                   )}
                 </Tooltip>
               }
@@ -821,7 +824,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>More Options</Text>
+                <Text>{t('More Options')}</Text>
               </Tooltip>
             }
           >

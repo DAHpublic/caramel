@@ -19,6 +19,7 @@ import {
   toRem,
 } from 'folds';
 import React from 'react';
+import { t } from '../../i18n';
 
 export function FileDropDialog({ visible }: { visible: boolean }) {
   return (
@@ -36,7 +37,9 @@ export function FileDropDialog({ visible }: { visible: boolean }) {
             <Text size="H4" align="Center">
               {`Drop Files"`}
             </Text>
-            <Text align="Center">Drag and drop files here or click for selection dialog</Text>
+            <Text align="Center">
+              {t('Drag and drop files here or click for selection dialog')}
+            </Text>
           </Box>
         </Dialog>
       </OverlayCenter>

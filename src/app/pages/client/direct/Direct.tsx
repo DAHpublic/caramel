@@ -69,6 +69,7 @@ import { useRoomsUnread } from '../../../state/hooks/unread';
 import { useRoomsLatestEvent } from '../../../hooks/useRoomsLatestEvent';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 import { UserPanel } from '../../../features/user-panel';
+import { t } from '../../../i18n';
 
 type DirectMenuProps = {
   requestClose: () => void;
@@ -100,7 +101,7 @@ const DirectMenu = forwardRef<HTMLDivElement, DirectMenuProps>(({ requestClose }
           aria-disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('Mark as Read')}
           </Text>
         </MenuItem>
       </Box>
@@ -125,7 +126,7 @@ function DirectHeader() {
         <Box alignItems="Center" grow="Yes" gap="300">
           <Box grow="Yes">
             <Text size="H4" truncate>
-              Direct Messages
+              {t('Direct Messages')}
             </Text>
           </Box>
           <Box>
@@ -169,18 +170,18 @@ function DirectEmpty() {
         icon={<Icon size="600" src={Icons.Mention} />}
         title={
           <Text size="H5" align="Center">
-            No Direct Messages
+            {t('No Direct Messages')}
           </Text>
         }
         content={
           <Text size="T300" align="Center">
-            You do not have any direct messages yet.
+            {t('You do not have any direct messages yet.')}
           </Text>
         }
         options={
           <Button variant="Secondary" size="300" onClick={() => navigate(getDirectCreatePath())}>
             <Text size="B300" truncate>
-              Direct Message
+              {t('Direct Message')}
             </Text>
           </Button>
         }
@@ -269,7 +270,7 @@ export function Direct() {
                       </Avatar>
                       <Box as="span" grow="Yes">
                         <Text as="span" size="Inherit" truncate>
-                          Create Chat
+                          {t('Create Chat')}
                         </Text>
                       </Box>
                     </Box>
@@ -284,7 +285,7 @@ export function Direct() {
                   data-category-id={DEFAULT_CATEGORY_ID}
                   onClick={handleCategoryClick}
                 >
-                  Chats
+                  {t('Chats')}
                 </RoomNavCategoryButton>
               </NavCategoryHeader>
               <div

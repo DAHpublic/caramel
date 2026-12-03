@@ -14,6 +14,7 @@ import { SequenceCardStyle } from '../styles.css';
 import { SettingTile } from '../../../components/setting-tile';
 import { copyToClipboard } from '../../../utils/dom';
 import { useClient } from '../../../hooks/useClient';
+import { t } from '../../../i18n';
 
 export function MatrixId() {
   const ct = useClient();
@@ -21,7 +22,7 @@ export function MatrixId() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Matrix ID</Text>
+      <Text size="L400">{t('Matrix ID')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"
@@ -32,7 +33,7 @@ export function MatrixId() {
           title={userId}
           after={
             <Chip variant="Secondary" radii="Pill" onClick={() => copyToClipboard(userId)}>
-              <Text size="T200">Copy</Text>
+              <Text size="T200">{t('Copy')}</Text>
             </Chip>
           }
         />

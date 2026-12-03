@@ -26,6 +26,7 @@ import { useCrossSigning } from '../../../hooks/useCrossSigning';
 import { Modal500 } from '../../../components/Modal500';
 import { Settings, SettingsPages } from '../../../features/settings';
 import { useClient } from '../../../hooks/useClient';
+import { t } from '../../../i18n';
 
 function UnverifiedIndicator() {
   const ct = useClient();
@@ -49,7 +50,9 @@ function UnverifiedIndicator() {
     <>
       {hasUnverified && (
         <SidebarItem active={settings} className={css.UnverifiedTab}>
-          <SidebarItemTooltip tooltip={unverified ? 'Unverified Device' : 'Unverified Devices'}>
+          <SidebarItemTooltip
+            tooltip={unverified ? t('Unverified Device') : t('Unverified Devices')}
+          >
             {(triggerRef) => (
               <SidebarAvatar
                 className={unverified ? css.UnverifiedAvatar : css.UnverifiedOtherAvatar}

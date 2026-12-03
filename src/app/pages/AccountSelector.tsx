@@ -50,6 +50,7 @@ import { useDocumentFocusChange } from '../hooks/useDocumentFocusChange';
 import { useSingleSessionTab } from '../hooks/useSingleSessionTab';
 import { BRAND } from '../brand';
 import { getLastRoomPath } from './client/LastRoomTracker';
+import { t } from '../i18n';
 
 function AccountCard({ session }: { session: Session }) {
   const { userId } = session;
@@ -115,7 +116,7 @@ function AccountCard({ session }: { session: Session }) {
             {lastUserId === userId && (
               <Badge variant="Primary" fill="Soft" outlined radii="300">
                 <Text as="span" size="L400">
-                  Last used
+                  {t('Last used')}
                 </Text>
               </Badge>
             )}
@@ -178,17 +179,17 @@ export function AccountSelector() {
           <AuthLogo large />
           <Box direction="Column" gap="100" alignItems="Center">
             <Text size="H3" priority="400" align="Center">
-              Welcome to {BRAND.name}
+              {t('Welcome to')} {BRAND.name}
             </Text>
             <Text size="T300" priority="400" align="Center">
-              Choose an account to continue.
+              {t('Choose an account to continue.')}
             </Text>
           </Box>
         </Box>
         <span data-spacing-node />
         <Box direction="Column" gap="100">
           <Text size="L400" priority="400">
-            Accounts
+            {t('Accounts')}
           </Text>
           {sessions.map((session) => (
             <AccountCard key={session.userId} session={session} />
@@ -204,13 +205,13 @@ export function AccountSelector() {
             onClick={() => navigate(getLoginPath())}
           >
             <Text as="span" size="B500">
-              Add Account
+              {t('Add Account')}
             </Text>
           </Button>
         </Box>
         <span data-spacing-node />
         <Text size="T300" align="Center">
-          Do not have an account? <Link to={getRegisterPath()}>Register</Link>
+          {t('Do not have an account?')} <Link to={getRegisterPath()}>{t('Register')}</Link>
         </Text>
       </Box>
     </AuthLayout>

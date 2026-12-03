@@ -24,6 +24,7 @@ import { useOpenCreateSpaceModal } from '../../../state/hooks/createSpaceModal';
 import { useOpenSpaceSettings } from '../../../state/hooks/spaceSettings';
 import { CreateRoomType } from '../../../components/create-room/types';
 import { stopPropagation } from '../../../utils/keyboard';
+import { t } from '../../../i18n';
 
 type CategoryMenuProps = {
   rootSpaceId: string;
@@ -70,7 +71,7 @@ function CategoryMenu({
           after={<Icon size="100" src={Icons.Hash} />}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Create Text Channel
+            {t('Create Text Channel')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -83,7 +84,7 @@ function CategoryMenu({
           after={<Icon size="100" src={Icons.VolumeHigh} />}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Create Voice Channel
+            {t('Create Voice Channel')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -95,7 +96,7 @@ function CategoryMenu({
           after={<Icon size="100" src={Icons.Category} />}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Create Category
+            {t('Create Category')}
           </Text>
         </MenuItem>
       </Box>
@@ -111,7 +112,7 @@ function CategoryMenu({
               after={<Icon size="100" src={Icons.Setting} />}
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Edit Category
+                {t('Edit Category')}
               </Text>
             </MenuItem>
           </Box>
@@ -164,7 +165,7 @@ export function SpaceCategoryHeader({
           offset={4}
           tooltip={
             <Tooltip>
-              <Text size="T200">Create Channel</Text>
+              <Text size="T200">{t('Create Channel')}</Text>
             </Tooltip>
           }
         >

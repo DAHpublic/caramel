@@ -59,6 +59,7 @@ import {
   usePowerLevelTagsState,
 } from '../../hooks/usePowerLevelTags';
 import { useUserProfile } from '../../hooks/useUserProfile';
+import { t } from '../../i18n';
 
 type UserRoomProfileProps = {
   userId: string;
@@ -225,7 +226,7 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
                   before={<Icon size="50" src={Icons.Message} />}
                   onClick={handleMessage}
                 >
-                  <Text size="B300">Message</Text>
+                  <Text size="B300">{t('Message')}</Text>
                 </Button>
                 {canCall && (
                   <Button
@@ -236,9 +237,9 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
                     before={<Icon size="50" src={Icons.Phone} filled />}
                     onClick={() => handleCall(false)}
                     disabled={!!callEmbed}
-                    title={callEmbed ? 'End your current call first' : 'Start a voice call'}
+                    title={callEmbed ? t('End your current call first') : t('Start a voice call')}
                   >
-                    <Text size="B300">Call</Text>
+                    <Text size="B300">{t('Call')}</Text>
                   </Button>
                 )}
               </Box>

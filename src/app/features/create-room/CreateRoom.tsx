@@ -52,6 +52,7 @@ import { rError } from '../../../client/reader';
 import { JoinRule, RoomType } from '../../../types/matrix/room';
 import { CreateRoomTypeSelector } from '../../components/create-room/CreateRoomTypeSelector';
 import { getRoomIconSrc } from '../../utils/room';
+import { t } from '../../i18n';
 
 const getCreateRoomAccessToIcon = (access: CreateRoomAccess, type?: CreateRoomType) => {
   const isVoiceRoom = type === CreateRoomType.VoiceRoom;
@@ -201,7 +202,7 @@ export function CreateRoomForm({
   return (
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
       <Box direction="Column" gap="100">
-        <Text size="L400">{simple ? 'Channel Type' : 'Type'}</Text>
+        <Text size="L400">{simple ? t('Channel Type') : 'Type'}</Text>
         <CreateRoomTypeSelector
           value={type}
           onSelect={setType}
@@ -211,7 +212,7 @@ export function CreateRoomForm({
       </Box>
       {showMore && (
         <Box direction="Column" gap="100">
-          <Text size="L400">Access</Text>
+          <Text size="L400">{t('Access')}</Text>
           <CreateRoomAccessSelector
             value={access}
             onSelect={setAccess}
@@ -222,7 +223,7 @@ export function CreateRoomForm({
         </Box>
       )}
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">{simple ? 'Channel Name' : 'Name'}</Text>
+        <Text size="L400">{simple ? t('Channel Name') : 'Name'}</Text>
         <Input
           required
           placeholder={namePlaceholder}
@@ -245,8 +246,10 @@ export function CreateRoomForm({
         >
           <SettingTile
             before={<Icon size="200" src={Icons.Lock} />}
-            title="Private Channel"
-            description="Only invited people can see and join. Otherwise every server member can."
+            title={t('Private Channel')}
+            description={t(
+              'Only invited people can see and join. Otherwise every server member can.'
+            )}
             after={
               <Switch
                 variant="Primary"
@@ -269,8 +272,10 @@ export function CreateRoomForm({
         >
           <SettingTile
             before={<Icon size="200" src={Icons.ShieldLock} />}
-            title="Encrypted Channel"
-            description="New members and new devices can't read older messages. Can't be turned off later."
+            title={t('Encrypted Channel')}
+            description={t(
+              "New members and new devices can't read older messages. Can't be turned off later."
+            )}
             after={
               <Switch
                 variant="Primary"
@@ -284,7 +289,7 @@ export function CreateRoomForm({
       )}
       {showMore && (
         <Box shrink="No" direction="Column" gap="100">
-          <Text size="L400">Topic (Optional)</Text>
+          <Text size="L400">{t('Topic (Optional)')}</Text>
           <TextArea
             name="topicTextAria"
             size="500"
@@ -307,7 +312,7 @@ export function CreateRoomForm({
               onClick={() => setAdvance(!advance)}
               type="button"
             >
-              <Text size="T200">Advanced Options</Text>
+              <Text size="T200">{t('Advanced Options')}</Text>
             </Chip>
           </Box>
         </Box>
@@ -334,8 +339,10 @@ export function CreateRoomForm({
               gap="500"
             >
               <SettingTile
-                title="End-to-End Encryption"
-                description="Once this feature is enabled, it can't be disabled after the room is created."
+                title={t('End-to-End Encryption')}
+                description={t(
+                  "Once this feature is enabled, it can't be disabled after the room is created."
+                )}
                 after={
                   <Switch
                     variant="Primary"
@@ -354,8 +361,8 @@ export function CreateRoomForm({
                 gap="500"
               >
                 <SettingTile
-                  title="Knock to Join"
-                  description="Anyone can send request to join this room."
+                  title={t('Knock to Join')}
+                  description={t('Anyone can send request to join this room.')}
                   after={
                     <Switch
                       variant="Primary"
@@ -378,8 +385,8 @@ export function CreateRoomForm({
             gap="500"
           >
             <SettingTile
-              title="Allow Federation"
-              description="Users from other servers can join."
+              title={t('Allow Federation')}
+              description={t('Users from other servers can join.')}
               after={
                 <Switch
                   variant="Primary"
@@ -442,7 +449,7 @@ export function CreateRoomForm({
           disabled={disabled || pending}
           before={(loading || pending) && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">{simple ? 'Create Channel' : 'Create'}</Text>
+          <Text size="B500">{simple ? t('Create Channel') : 'Create'}</Text>
         </Button>
       </Box>
     </Box>

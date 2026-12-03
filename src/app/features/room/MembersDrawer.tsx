@@ -100,7 +100,7 @@ function MemberDrawerHeader({ memberCount }: MemberDrawerHeaderProps) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Close</Text>
+                <Text>{t('Close')}</Text>
               </Tooltip>
             }
           >

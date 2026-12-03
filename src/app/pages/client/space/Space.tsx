@@ -105,6 +105,7 @@ import {
 import { useOpenCreateRoomModal } from '../../../state/hooks/createRoomModal';
 import { useOpenCreateSpaceModal } from '../../../state/hooks/createSpaceModal';
 import { CreateRoomType } from '../../../components/create-room/types';
+import { t } from '../../../i18n';
 
 type SpaceMenuProps = {
   requestClose: () => void;
@@ -205,7 +206,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('Mark as Read')}
           </Text>
         </MenuItem>
       </Box>
@@ -222,7 +223,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           disabled={!canInvite}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Invite
+            {t('Invite')}
           </Text>
         </MenuItem>
         {canManageChildren && (
@@ -234,7 +235,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
               radii="300"
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Create Channel
+                {t('Create Channel')}
               </Text>
             </MenuItem>
             <MenuItem
@@ -244,7 +245,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
               radii="300"
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Create Category
+                {t('Create Category')}
               </Text>
             </MenuItem>
           </>
@@ -256,7 +257,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Search Messages
+            {t('Search Messages')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -266,7 +267,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Server Overview
+            {t('Server Overview')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -276,7 +277,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Copy Link
+            {t('Copy Link')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -286,7 +287,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Server Settings
+            {t('Server Settings')}
           </Text>
         </MenuItem>
       </Box>
@@ -305,7 +306,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
                 aria-pressed={promptLeave}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Leave Server
+                  {t('Leave Server')}
                 </Text>
               </MenuItem>
               {promptLeave && (
@@ -431,18 +432,18 @@ export function SpaceTombstone({ roomId, replacementRoomId }: SpaceTombstoneProp
       gap="300"
     >
       <Box direction="Column" grow="Yes" gap="100">
-        <Text size="L400">Space Upgraded</Text>
-        <Text size="T200">This space has been replaced and is no longer active.</Text>
+        <Text size="L400">{t('Space Upgraded')}</Text>
+        <Text size="T200">{t('This space has been replaced and is no longer active.')}</Text>
         {joinState.status === AsyncStatus.Error && (
           <Text className={BreakWord} style={{ color: color.Critical.Main }} size="T200">
-            {(joinState.error as any)?.message ?? 'Failed to join replacement space!'}
+            {(joinState.error as any)?.message ?? t('Failed to join replacement space!')}
           </Text>
         )}
       </Box>
       <Box direction="Column" shrink="No">
         {allJoinedRooms.has(replacementRoomId) || joinState.status === AsyncStatus.Success ? (
           <Button onClick={handleOpen} size="300" variant="Success" fill="Solid" radii="300">
-            <Text size="B300">Open New Space</Text>
+            <Text size="B300">{t('Open New Space')}</Text>
           </Button>
         ) : (
           <Button
@@ -458,7 +459,7 @@ export function SpaceTombstone({ roomId, replacementRoomId }: SpaceTombstoneProp
             }
             disabled={joinState.status === AsyncStatus.Loading}
           >
-            <Text size="B300">Join New Space</Text>
+            <Text size="B300">{t('Join New Space')}</Text>
           </Button>
         )}
       </Box>

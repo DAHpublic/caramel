@@ -14,6 +14,7 @@ import { MatrixId } from './MatrixId';
 import { Profile } from './Profile';
 import { ContactInformation } from './ContactInfo';
 import { IgnoredUserList } from './IgnoredUserList';
+import { t } from '../../../i18n';
 
 type AccountProps = {
   requestClose: () => void;
@@ -25,7 +26,7 @@ export function Account({ requestClose }: AccountProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Account
+              {t('Account')}
             </Text>
           </Box>
           <Box shrink="No">

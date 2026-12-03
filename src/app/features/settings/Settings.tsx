@@ -43,6 +43,7 @@ import { stopPropagation } from '../../utils/keyboard';
 import { LogoutDialog } from '../../components/LogoutDialog';
 import { useClient } from '../../hooks/useClient';
 import { mxcToHttp } from '../../../client/mxcToHttp';
+import { t } from '../../i18n';
 
 export enum SettingsPages {
   GeneralPage,
@@ -90,7 +91,7 @@ const useSettingsMenuItems = (): SettingsMenuItem[] =>
       },
       {
         page: SettingsPages.DeveloperToolsPage,
-        name: 'Developer Tools',
+        name: t('Developer Tools'),
         icon: Icons.Terminal,
       },
       {
@@ -148,7 +149,7 @@ function LogoutButton() {
             before={<Icon src={Icons.Power} size="100" />}
             onClick={() => setLogout(true)}
           >
-            <Text size="B400">Logout</Text>
+            <Text size="B400">{t('Logout')}</Text>
           </Button>
           {logout && (
             <Overlay open backdrop={<OverlayBackdrop />}>
@@ -221,7 +222,7 @@ export function Settings({ initialPage, requestClose }: SettingsProps) {
                   />
                 </Avatar>
                 <Text size="H4" truncate>
-                  Settings
+                  {t('Settings')}
                 </Text>
               </Box>
               <Box shrink="No">

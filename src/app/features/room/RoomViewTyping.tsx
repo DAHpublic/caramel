@@ -18,6 +18,7 @@ import { useRoomTypingMember } from '../../hooks/useRoomTypingMembers';
 import { useRoom } from '../../hooks/useRoom';
 import { useRoomMembersAPI } from '../../hooks/useRoomMembers';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
   const ct = useClient();
@@ -51,7 +52,7 @@ export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
       >
         <TypingIndicator />
         <Text className={css.TypingText} size="T300" truncate>
-          {/* {typingNames.length === 0 && <b>No one is typing...</b>} */}
+          {/* {typingNames.length === 0 && <b>{t('No one is typing...')}</b>} */}
           {typingNames.length === 1 && (
             <>
               <b>{typingNames[0]}</b>
@@ -110,7 +111,7 @@ export const RoomViewTyping = as<'div'>(({ className, ...props }, ref) => {
           )}
         </Text>
         <IconButton
-          title="Drop Typing Status"
+          title={t('Drop Typing Status')}
           size="300"
           fill="None"
           radii="Pill"
