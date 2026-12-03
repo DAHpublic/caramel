@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { ReactNode } from 'react';
 import { Box } from 'folds';
+import { NotificationPermissionBanner } from '../../features/onboarding/NotificationPermissionBanner';
 
 type ClientLayoutProps = {
   nav: ReactNode;
@@ -16,9 +17,12 @@ type ClientLayoutProps = {
 };
 export function ClientLayout({ nav, children }: ClientLayoutProps) {
   return (
-    <Box grow="Yes">
-      <Box shrink="No">{nav}</Box>
-      <Box grow="Yes">{children}</Box>
+    <Box grow="Yes" direction="Column">
+      <NotificationPermissionBanner />
+      <Box grow="Yes" style={{ minHeight: 0 }}>
+        <Box shrink="No">{nav}</Box>
+        <Box grow="Yes">{children}</Box>
+      </Box>
     </Box>
   );
 }

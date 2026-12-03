@@ -12,6 +12,7 @@ import { Presence } from 'neurone/lib/api/types';
 import { useClient } from './useClient';
 import { useObservableValuePromise } from './useObservableValue';
 import { PresenceObject } from '../../client/storage/collections';
+import { t } from '../i18n';
 
 export type UserPresence = {
   presence: Presence;
@@ -42,9 +43,9 @@ export const useUserPresence = (userId: string): UserPresence | undefined => {
 export const usePresenceLabel = (): Record<Presence, string> =>
   useMemo(
     () => ({
-      online: 'Active',
-      unavailable: 'Busy',
-      offline: 'Away',
+      online: t('Active'),
+      unavailable: t('Busy'),
+      offline: t('Away'),
     }),
     []
   );

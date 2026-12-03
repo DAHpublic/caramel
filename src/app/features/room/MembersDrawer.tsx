@@ -43,7 +43,8 @@ import { UseAsyncSearchOptions, useAsyncSearch } from '../../hooks/useAsyncSearc
 import { useDebounce } from '../../hooks/useDebounce';
 import { TypingIndicator } from '../../components/typing-indicator';
 import { getMemberSearchStr } from '../../utils/room';
-import { useSetSetting, useSetting } from '../../state/hooks/settings';
+import { useSetting } from '../../state/hooks/settings';
+import { usePeopleDrawer } from '../../state/hooks/peopleDrawer';
 import { millify } from '../../plugins/millify';
 import { ScrollTopContainer } from '../../components/scroll-top-container';
 import { UserAvatar } from '../../components/user-avatar';
@@ -77,7 +78,8 @@ type MemberDrawerHeaderProps = {
   memberCount: number;
 };
 function MemberDrawerHeader({ memberCount }: MemberDrawerHeaderProps) {
-  const setPeopleDrawer = useSetSetting('isPeopleDrawer');
+  const roomId = useRoom();
+  const [, setPeopleDrawer] = usePeopleDrawer(roomId);
 
   return (
     <Header className={css.MembersDrawerHeader} variant="Background" size="600">

@@ -14,7 +14,7 @@ import { useAtomValue } from 'jotai';
 import { RoomView } from './RoomView';
 import { MembersDrawer } from './MembersDrawer';
 import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
-import { useSetting } from '../../state/hooks/settings';
+import { usePeopleDrawer } from '../../state/hooks/peopleDrawer';
 import {
   PowerLevelsContextProvider,
   usePowerLevels,
@@ -58,7 +58,7 @@ export function Room() {
   const callEmbed = useCallEmbed();
   const chat = useAtomValue(callChatAtom);
 
-  const [isDrawer] = useSetting('isPeopleDrawer');
+  const [isDrawer] = usePeopleDrawer(roomId);
   const screenSize = useScreenSizeContext();
   const powerLevelStateResult = usePowerLevelsState(roomId);
   const powerLevels = usePowerLevels(powerLevelStateResult.value);

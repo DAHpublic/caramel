@@ -39,7 +39,7 @@ import { RoomAvatar, RoomIcon } from '../../components/room-avatar';
 import { UseStateProvider } from '../../components/UseStateProvider';
 import { RoomTopicViewer } from '../../components/room-topic-viewer';
 import { useRoom } from '../../hooks/useRoom';
-import { useSetting } from '../../state/hooks/settings';
+import { usePeopleDrawer } from '../../state/hooks/peopleDrawer';
 import { useSpaceOptionally } from '../../hooks/useSpace';
 import { getHomeSearchPath, getSpaceSearchPath, withSearchParam } from '../../pages/pathUtils';
 import { _SearchPathSearchParams } from '../../pages/paths';
@@ -69,6 +69,9 @@ import { useRoomPermissions } from '../../hooks/useRoomPermissions';
 import { InviteUserPrompt } from '../../components/invite-user-prompt';
 import { useClient } from '../../hooks/useClient';
 import { useObservableValue } from '../../hooks/useObservableValue';
+import { usePresenceLabel, useUserPresence } from '../../hooks/useUserPresence';
+import { PresenceBadge } from '../../components/presence';
+import { nameInitials } from '../../utils/common';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useGetRoomAvatar } from '../../hooks/storage/useGetRoomAvatar';
@@ -390,6 +393,21 @@ function HeaderCallButton({ label, icon, disabled, onClick }: HeaderCallButtonPr
   );
 }
 
+/** Caramel: in a DM the header shows whether the other person is around. */
+function DirectPresenceLine({ userId }: { userId: string }) {
+  const presence = useUserPresence(userId);
+  const label = usePresenceLabel();
+  if (!presence) return null;
+  return (
+    <Box alignItems="Center" gap="100">
+      <PresenceBadge presence={presence.presence} size="200" />
+      <Text size="T200" priority="300" truncate>
+        {presence.status || label[presence.presence]}
+      </Text>
+    </Box>
+  );
+}
+
 /** Caramel: direct messages get Discord-style voice and video call buttons. */
 function DirectCallButtons() {
   const roomId = useRoom();
@@ -517,6 +535,8 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
   const livekitSupported = useLivekitSupport();
   const rtcSupported = webRTCSupported();
   const directs = useAtomValue(mDirectAtom);
+  const isDirect = directs.has(roomId);
+  const directUserId = useObservableValue(ct.directRoomToUser).get(roomId);
 
   const pinnedEvents = useRoomPinnedEvents(roomId);
 
@@ -535,7 +555,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
       })
     : undefined;
 
-  const [peopleDrawer, setPeopleDrawer] = useSetting('isPeopleDrawer');
+  const [peopleDrawer, setPeopleDrawer] = usePeopleDrawer(roomId);
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setMenuAnchor(evt.currentTarget.getBoundingClientRect());
@@ -582,24 +602,31 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
                 roomId={roomId}
                 src={avatarUrl}
                 alt={name}
-                renderFallback={() => (
-                  <RoomIcon
-                    size="200"
-                    joinRule={roomToJoinRule.get(roomId)}
-                    roomType={ct.roomToType.read.get(roomId)}
-                    filled
-                  />
-                )}
+                renderFallback={() =>
+                  isDirect ? (
+                    <Text as="span" size="H6">
+                      {nameInitials(name)}
+                    </Text>
+                  ) : (
+                    <RoomIcon
+                      size="200"
+                      joinRule={roomToJoinRule.get(roomId)}
+                      roomType={ct.roomToType.read.get(roomId)}
+                      filled
+                    />
+                  )
+                }
               />
             </Avatar>
           )}
           <Box direction="Column">
             <Box grow="Yes" alignItems="Center" gap="200">
-              <Text size={topic ? 'H5' : 'H3'} truncate>
+              <Text size={topic || directUserId ? 'H5' : 'H3'} truncate>
                 {name}
               </Text>
-              <RoomAccessIndicator roomId={roomId} />
+              {!isDirect && <RoomAccessIndicator roomId={roomId} />}
             </Box>
+            {!topic && isDirect && directUserId && <DirectPresenceLine userId={directUserId} />}
             {topic && (
               <UseStateProvider initial={false}>
                 {(viewTopic, setViewTopic) => (
