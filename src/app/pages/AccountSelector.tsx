@@ -49,6 +49,7 @@ import { useDocumentVisibilityChange } from '../hooks/useDocumentVisibilityChang
 import { useDocumentFocusChange } from '../hooks/useDocumentFocusChange';
 import { useSingleSessionTab } from '../hooks/useSingleSessionTab';
 import { BRAND } from '../brand';
+import { getLastRoomPath } from './client/LastRoomTracker';
 
 function AccountCard({ session }: { session: Session }) {
   const { userId } = session;
@@ -81,7 +82,7 @@ function AccountCard({ session }: { session: Session }) {
     }
     const path = getAfterLoginRedirectPath();
     if (path) deleteAfterLoginRedirectPath();
-    navigate(path ?? getHomePath());
+    navigate(path ?? getLastRoomPath(userId) ?? getHomePath());
   };
 
   return (
@@ -166,7 +167,7 @@ export function AccountSelector() {
     if (sessionUserId !== continueAs.userId) return null;
     const path = getAfterLoginRedirectPath();
     if (path) deleteAfterLoginRedirectPath();
-    return <Navigate to={path ?? getHomePath()} replace />;
+    return <Navigate to={path ?? getLastRoomPath(continueAs.userId) ?? getHomePath()} replace />;
   }
 
   return (

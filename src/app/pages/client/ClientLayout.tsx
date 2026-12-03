@@ -10,6 +10,9 @@ Please see LICENSE file in root of repository for full details.
 import React, { ReactNode } from 'react';
 import { Box } from 'folds';
 import { NotificationPermissionBanner } from '../../features/onboarding/NotificationPermissionBanner';
+import { LastRoomTracker } from './LastRoomTracker';
+import { EdgeSwipeBack } from '../../features/mobile/EdgeSwipeBack';
+import { InstallAppHint } from '../../features/mobile/InstallAppHint';
 
 type ClientLayoutProps = {
   nav: ReactNode;
@@ -18,7 +21,10 @@ type ClientLayoutProps = {
 export function ClientLayout({ nav, children }: ClientLayoutProps) {
   return (
     <Box grow="Yes" direction="Column">
+      <LastRoomTracker />
+      <EdgeSwipeBack />
       <NotificationPermissionBanner />
+      <InstallAppHint />
       <Box grow="Yes" style={{ minHeight: 0 }}>
         <Box shrink="No">{nav}</Box>
         <Box grow="Yes">{children}</Box>
