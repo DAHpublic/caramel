@@ -31,6 +31,7 @@ import { useAlive } from '../../hooks/useAlive';
 import { getDirectRoomPath } from '../../pages/pathUtils';
 import { useClient } from '../../hooks/useClient';
 import { rError } from '../../../client/reader';
+import { t } from '../../i18n';
 
 type CreateChatProps = {
   defaultUserId?: string;
@@ -107,10 +108,10 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
   return (
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
       <Box direction="Column" gap="100">
-        <Text size="L400">User ID</Text>
+        <Text size="L400">{t('User ID')}</Text>
         <Input
           defaultValue={defaultUserId}
-          placeholder="@username:server"
+          placeholder={t('@username:server')}
           name="userIdInput"
           variant="SurfaceVariant"
           size="500"
@@ -124,13 +125,13 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
           <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="100">
             <Icon src={Icons.Warning} filled size="50" />
             <Text size="T200" style={{ color: color.Critical.Main }}>
-              <b>Please enter a valid User ID.</b>
+              <b>{t('Please enter a valid User ID.')}</b>
             </Text>
           </Box>
         )}
       </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Options</Text>
+        <Text size="L400">{t('Options')}</Text>
         <SequenceCard
           style={{ padding: config.space.S300 }}
           variant="SurfaceVariant"
@@ -138,8 +139,10 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
           gap="500"
         >
           <SettingTile
-            title="End-to-End Encryption"
-            description="Once this feature is enabled, it can't be disabled after the room is created."
+            title={t('End-to-End Encryption')}
+            description={t(
+              "Once this feature is enabled, it can't be disabled after the room is created."
+            )}
             after={
               <Switch
                 variant="Primary"
@@ -177,7 +180,7 @@ export function CreateChat({ defaultUserId }: CreateChatProps) {
           disabled={disabled}
           before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">Create</Text>
+          <Text size="B500">{t('Create')}</Text>
         </Button>
       </Box>
     </Box>

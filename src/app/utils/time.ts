@@ -33,7 +33,8 @@ export const timeHourMinute = (ts: number, hour24Clock: boolean): string =>
 export const timeDayMonYear = (ts: number, dateFormatString: string): string =>
   dayjs(ts).format(dateFormatString);
 
-export const timeDayMonthYear = (ts: number): string => dayjs(ts).format('D MMMM YYYY');
+export const timeDayMonthYear = (ts: number): string =>
+  dayjs(ts).format(dayjs.locale() === 'de' ? 'D. MMMM YYYY' : 'D MMMM YYYY');
 
 export const daysInMonth = (month: number, year: number): number =>
   dayjs(`${year}-${month}-1`).daysInMonth();

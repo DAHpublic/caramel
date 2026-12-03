@@ -12,6 +12,7 @@ import { Box, Button, Icon, Icons, Text, config, toRem } from 'folds';
 import { Page, PageHero, PageHeroSection } from '../../components/page';
 import CaramelSVG from '../../../../public/res/svg/caramel.svg';
 import { BRAND } from '../../brand';
+import { t } from '../../i18n';
 
 export function WelcomePage() {
   return (
@@ -25,10 +26,10 @@ export function WelcomePage() {
         <PageHeroSection>
           <PageHero
             icon={<img width="70" height="70" src={CaramelSVG} alt="Caramel Logo" />}
-            title={`Welcome to ${BRAND.name}`}
+            title={t('Welcome to {{name}}', { name: BRAND.name })}
             subTitle={
               <span>
-                {BRAND.tagline}{' '}
+                {t(BRAND.tagline)}{' '}
                 <a href={BRAND.releasesUrl} target="_blank" rel="noreferrer noopener">
                   v{BRAND.version}
                 </a>
@@ -45,7 +46,7 @@ export function WelcomePage() {
                   before={<Icon size="200" src={Icons.Code} />}
                 >
                   <Text as="span" size="B400" truncate>
-                    Source Code
+                    {t('Source Code')}
                   </Text>
                 </Button>
                 <Button
@@ -57,7 +58,7 @@ export function WelcomePage() {
                   before={<Icon size="200" src={Icons.Heart} />}
                 >
                   <Text as="span" size="B400" truncate>
-                    Based on {BRAND.upstreamName}
+                    {t('Based on')} {BRAND.upstreamName}
                   </Text>
                 </Button>
               </Box>

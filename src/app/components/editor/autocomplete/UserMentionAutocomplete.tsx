@@ -26,6 +26,7 @@ import { useClient } from '../../../hooks/useClient';
 import { JoinRoomMemberObject } from '../../../../client/storage/collections';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { nameInitials } from '../../../utils/common';
+import { t } from '../../../i18n';
 
 type MentionAutoCompleteHandler = (userId: string, name: string) => void;
 
@@ -145,7 +146,10 @@ export function UserMentionAutocomplete({
   });
 
   return (
-    <AutocompleteMenu headerContent={<Text size="L400">Mentions</Text>} requestClose={requestClose}>
+    <AutocompleteMenu
+      headerContent={<Text size="L400">{t('Mentions')}</Text>}
+      requestClose={requestClose}
+    >
       {query.text === 'room' && (
         <UnknownMentionItem
           userId={roomAliasOrId}

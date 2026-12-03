@@ -33,6 +33,7 @@ import { ElementCallSetting, useElementCallSetting } from '../../plugins/call/me
 import { MicrophoneStatus } from '../../plugins/call/microphoneMonitor';
 import { MicLevelMeter } from './MicLevelMeter';
 import * as css from './AudioSettings.css';
+import { t } from '../../i18n';
 
 type DeviceSelectProps = {
   label: string;
@@ -44,7 +45,7 @@ type DeviceSelectProps = {
 function DeviceSelect({ label, icon, devices, value, onChange }: DeviceSelectProps) {
   const [anchor, setAnchor] = useState<RectCords>();
   const selected = devices.find((d) => d.deviceId === value);
-  const current = selected?.label ?? 'System default';
+  const current = selected?.label ?? t('System default');
 
   const handleOpen: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setAnchor(evt.currentTarget.getBoundingClientRect());
@@ -82,7 +83,7 @@ function DeviceSelect({ label, icon, devices, value, onChange }: DeviceSelectPro
                   onClick={() => choose(undefined)}
                 >
                   <Text size="T300" truncate>
-                    System default
+                    {t('System default')}
                   </Text>
                 </MenuItem>
                 {devices
@@ -154,11 +155,12 @@ function ToggleRow({
 
 const STATUS_HINT: Record<Exclude<MicrophoneStatus, 'ready'>, string> = {
   loading: 'Starting microphone…',
-  denied:
-    'Microphone access is blocked. Allow it via the lock icon in the address bar and try again.',
-  'not-found': 'No microphone found. Plug one in or choose another device.',
-  'in-use': 'The microphone is used by another app.',
-  error: 'Unable to access the microphone.',
+  denied: t(
+    'Microphone access is blocked. Allow it via the lock icon in the address bar and try again.'
+  ),
+  'not-found': t('No microphone found. Plug one in or choose another device.'),
+  'in-use': t('The microphone is used by another app.'),
+  error: t('Unable to access the microphone.'),
 };
 
 function MicHint({
@@ -173,7 +175,7 @@ function MicHint({
   if (muted) {
     return (
       <Text size="T200" className={css.HintWarn}>
-        You are muted. Unmute to let others hear you.
+        {t('You are muted. Unmute to let others hear you.')}
       </Text>
     );
   }
@@ -187,11 +189,11 @@ function MicHint({
   }
   return speaking ? (
     <Text size="T200" className={css.HintOk}>
-      Sounds good, your microphone works.
+      {t('Sounds good, your microphone works.')}
     </Text>
   ) : (
     <Text size="T200" priority="300">
-      Say something, the bar should move while you talk.
+      {t('Say something, the bar should move while you talk.')}
     </Text>
   );
 }
@@ -249,7 +251,7 @@ export function AudioSettingsCard({ inCall, microphone = true }: AudioSettingsCa
     <SequenceCard className={css.AudioCard} variant="SurfaceVariant" direction="Column" gap="400">
       <Box direction="Column" gap="200">
         <DeviceSelect
-          label="Microphone"
+          label={t('Microphone')}
           icon={Icons.Mic}
           devices={inputs}
           value={audioInput}
@@ -272,7 +274,7 @@ export function AudioSettingsCard({ inCall, microphone = true }: AudioSettingsCa
               fill={testing ? 'Soft' : 'Solid'}
               onClick={() => setTesting(!testing)}
             >
-              <Text size="B300">{testing ? 'Stop' : 'Check mic'}</Text>
+              <Text size="B300">{testing ? 'Stop' : t('Check mic')}</Text>
             </Button>
           )}
         </Box>
@@ -281,7 +283,7 @@ export function AudioSettingsCard({ inCall, microphone = true }: AudioSettingsCa
 
       {audioOutputSelectionSupported() && outputs.length > 0 && (
         <DeviceSelect
-          label="Speaker"
+          label={t('Speaker')}
           icon={Icons.VolumeHigh}
           devices={outputs}
           value={audioOutput}
@@ -298,27 +300,27 @@ export function AudioSettingsCard({ inCall, microphone = true }: AudioSettingsCa
           after={<Icon size="50" src={Icons.ChevronBottom} />}
           onClick={() => setAdvanced(true)}
         >
-          <Text size="B300">Voice processing</Text>
+          <Text size="B300">{t('Voice processing')}</Text>
         </Button>
       )}
 
       {advanced && (
         <Box direction="Column" gap="300">
           <ToggleRow
-            title="Noise suppression"
-            description="Filters out background noise like keyboards and fans."
+            title={t('Noise suppression')}
+            description={t('Filters out background noise like keyboards and fans.')}
             value={noiseSuppression}
             onChange={setNoiseSuppression}
           />
           <ToggleRow
-            title="Echo cancellation"
-            description="Stops others from hearing themselves through your speakers."
+            title={t('Echo cancellation')}
+            description={t('Stops others from hearing themselves through your speakers.')}
             value={echoCancellation}
             onChange={setEchoCancellation}
           />
           <ToggleRow
-            title="Automatic gain"
-            description="Keeps your voice at an even volume."
+            title={t('Automatic gain')}
+            description={t('Keeps your voice at an even volume.')}
             value={autoGain}
             onChange={setAutoGain}
           />
@@ -339,7 +341,7 @@ export function AudioSettingsCard({ inCall, microphone = true }: AudioSettingsCa
             before={<Icon size="100" src={Icons.Setting} />}
             onClick={inCall.openCallSettings}
           >
-            <Text size="B300">Open call settings</Text>
+            <Text size="B300">{t('Open call settings')}</Text>
           </Button>
         </Box>
       )}

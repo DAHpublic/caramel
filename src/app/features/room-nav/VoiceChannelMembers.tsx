@@ -22,6 +22,7 @@ import { useCallEmbed } from '../../hooks/useCallEmbed';
 import { useCallSpeakers } from '../../hooks/useCallSpeakers';
 import { CallEmbed } from '../../plugins/call';
 import * as css from './VoiceChannelMembers.css';
+import { t } from '../../i18n';
 
 const NO_SPEAKERS = new Set<string>();
 
@@ -37,7 +38,7 @@ function MemberList({ roomId, users, speakers }: MemberListProps) {
   const membersAPI = useRoomMembers(roomId, users);
 
   return (
-    <Box as="ul" direction="Column" className={css.VoiceMemberList} aria-label="In voice">
+    <Box as="ul" direction="Column" className={css.VoiceMemberList} aria-label={t('In voice')}>
       {users.map((userId) => {
         const name = membersAPI.getName(userId);
         const avatarMxc = membersAPI.getAvatar(userId);

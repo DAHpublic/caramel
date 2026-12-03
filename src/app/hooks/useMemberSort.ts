@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import { useCallback, useMemo } from 'react';
 import { JoinRoomMemberObject } from '../../client/storage/collections';
 import { GetRoomMemberNameCallback } from './useRoomMembers';
+import { t } from '../i18n';
 
 export const getMemberSort = (getName: GetRoomMemberNameCallback) => ({
   Ascending: (a: JoinRoomMemberObject, b: JoinRoomMemberObject) =>
@@ -35,19 +36,19 @@ export const useMemberSortMenu = (getName: GetRoomMemberNameCallback): MemberSor
   return useMemo(
     () => [
       {
-        name: 'A to Z',
+        name: t('A to Z'),
         sortFn: sortFun.Ascending,
       },
       {
-        name: 'Z to A',
+        name: t('Z to A'),
         sortFn: sortFun.Descending,
       },
       {
-        name: 'Newest',
+        name: t('Newest'),
         sortFn: sortFun.NewestFirst,
       },
       {
-        name: 'Oldest',
+        name: t('Oldest'),
         sortFn: sortFun.Oldest,
       },
     ],

@@ -18,18 +18,19 @@ import {
   EventDecryptionSuccess,
 } from '../../../client/decryption';
 import { useObservableValue } from '../../hooks/useObservableValue';
+import { t } from '../../i18n';
 
 export const MessageDecryptionIdle = as<'div', { children?: never }>(({ ...props }, ref) => (
   <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
     <Icon size="50" src={Icons.ShieldLock} />
-    <i>Decrypt message event to view.</i>
+    <i>{t('Decrypt message event to view.')}</i>
   </Box>
 ));
 
 export const MessageDecryptionPending = as<'div', { children?: never }>(({ ...props }, ref) => (
   <Box as="span" alignItems="Center" gap="100" {...props} ref={ref}>
     <Icon size="50" src={Icons.Clock} />
-    <i>Waiting for message to be decrypted...</i>
+    <i>{t('Waiting for message to be decrypted...')}</i>
   </Box>
 ));
 
@@ -59,17 +60,21 @@ export const getDecryptionErrorMessage = (error: MegolmDecryptionError): string 
     case 'missing-room-key':
     case 'unknown-message-index':
       if (error.withheldCode === 'm.unverified') {
-        return 'Nicht lesbar: Der Absender teilt Schlüssel nur mit bestätigten Geräten. Bestätige dieses Gerät unter Settings → Devices.';
+        return t(
+          'Unreadable: the sender only shares keys with verified devices. Verify this device under Settings → Devices.'
+        );
       }
-      return 'Nicht lesbar: Diese Nachricht wurde verschlüsselt, bevor dieses Gerät Zugriff hatte. Mit der Geräte-Bestätigung unter Settings → Devices lassen sich ältere Nachrichten freischalten.';
+      return t(
+        'Unreadable: this message was encrypted before this device had access. Verifying the device under Settings → Devices can unlock older messages.'
+      );
     case 'unknown-sender-device':
     case 'unsigned-sender-device':
     case 'sender-identity-verification-violation':
     case 'mismatched-identity-keys':
     case 'mismatched-sender':
-      return 'Nicht lesbar: Das Gerät des Absenders konnte nicht überprüft werden.';
+      return t("Unreadable: the sender's device could not be verified.");
     default:
-      return 'Nicht lesbar: Die Nachricht konnte nicht entschlüsselt werden.';
+      return t('Unreadable: the message could not be decrypted.');
   }
 };
 
@@ -133,7 +138,7 @@ export function EncryptedMessageEvent({
           message={
             cause instanceof Error
               ? cause.message
-              : 'Unknown error occurs while decrypting message.'
+              : t('Unknown error occurs while decrypting message.')
           }
         />
       </Text>

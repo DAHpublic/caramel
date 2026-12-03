@@ -23,6 +23,7 @@ import { useOpenSpaceSettings } from '../../state/hooks/spaceSettings';
 import { SpaceSettingsPage } from '../../state/spaceSettings';
 import { RoomSettingsPage } from '../../state/roomSettings';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 export function CreatorChip() {
   const ct = useClient();
@@ -75,7 +76,7 @@ export function CreatorChip() {
                   close();
                 }}
               >
-                <Text size="B300">Manage Powers</Text>
+                <Text size="B300">{t('Manage Powers')}</Text>
               </MenuItem>
             </div>
           </Menu>

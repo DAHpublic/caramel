@@ -25,6 +25,7 @@ import FocusTrap from 'focus-trap-react';
 import { SettingTile } from '../setting-tile';
 import { SequenceCard } from '../sequence-card';
 import { stopPropagation } from '../../utils/keyboard';
+import { t } from '../../i18n';
 
 export function RoomVersionSelector({
   versions,
@@ -56,7 +57,7 @@ export function RoomVersionSelector({
       gap="500"
     >
       <SettingTile
-        title="Version"
+        title={t('Version')}
         after={
           <PopOut
             anchor={menuCords}
@@ -82,7 +83,7 @@ export function RoomVersionSelector({
                     gap="200"
                     style={{ padding: config.space.S200, maxWidth: toRem(300) }}
                   >
-                    <Text size="L400">Versions</Text>
+                    <Text size="L400">{t('Versions')}</Text>
                     <Box wrap="Wrap" gap="100">
                       {versions.map((version) => (
                         <Chip

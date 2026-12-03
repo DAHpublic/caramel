@@ -26,6 +26,7 @@ import { PushRule } from 'neurone/lib/api/types';
 import { NotificationMode, useNotificationActionsMode } from '../../../hooks/useNotificationMode';
 import { stopPropagation } from '../../../utils/keyboard';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
+import { t } from '../../../i18n';
 
 export const useNotificationModes = (): NotificationMode[] =>
   useMemo(() => [NotificationMode.NotifyLoud, NotificationMode.Notify, NotificationMode.OFF], []);
@@ -34,8 +35,8 @@ const useNotificationModeStr = (): Record<NotificationMode, string> =>
   useMemo(
     () => ({
       [NotificationMode.OFF]: 'Disable',
-      [NotificationMode.Notify]: 'Notify Silent',
-      [NotificationMode.NotifyLoud]: 'Notify Loud',
+      [NotificationMode.Notify]: t('Notify Silent'),
+      [NotificationMode.NotifyLoud]: t('Notify Loud'),
     }),
     []
   );

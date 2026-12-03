@@ -23,6 +23,7 @@ import {
 import { MsgType } from '../../types/matrix/common';
 import { rContent } from '../../client/reader';
 import { MessageEvent } from '../../types/matrix/room';
+import { t } from '../i18n';
 
 type InlineTextSize = 'T300' | 'T200' | 'T400';
 
@@ -51,7 +52,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Sticker}>
         <Text size={size} priority="300" truncate>
-          <i>Sticker</i>
+          <i>{t('Sticker')}</i>
         </Text>
       </FallbackContent>
     );
@@ -107,7 +108,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Photo}>
         <Text size={size} priority="300" truncate>
-          <i>Image</i>
+          <i>{t('Image')}</i>
         </Text>
       </FallbackContent>
     );
@@ -117,7 +118,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Vlc}>
         <Text size={size} priority="300" truncate>
-          <i>Video</i>
+          <i>{t('Video')}</i>
         </Text>
       </FallbackContent>
     );
@@ -127,7 +128,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.Play}>
         <Text size={size} priority="300" truncate>
-          <i>Audio</i>
+          <i>{t('Audio')}</i>
         </Text>
       </FallbackContent>
     );
@@ -137,7 +138,7 @@ export function RenderInlineContent({
     return (
       <FallbackContent iconSrc={Icons.File}>
         <Text size={size} priority="300" truncate>
-          <i>File</i>
+          <i>{t('File')}</i>
         </Text>
       </FallbackContent>
     );

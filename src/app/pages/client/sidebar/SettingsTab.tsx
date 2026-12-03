@@ -42,6 +42,7 @@ import { useSession, useSessions } from '../../../hooks/useSessions';
 import { sessionUserIdAtom } from '../../../state/sessions';
 import { Session } from '../../../../client/sessions';
 import { getAuthJSONRequest } from '../../../../client/request';
+import { t } from '../../../i18n';
 
 type AccountTileProps = {
   session: Session;
@@ -168,7 +169,7 @@ export function AccountSwitcher({ cords, requestClose }: AccountSwitcherProps) {
                 onClick={handleManageAccounts}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Manage Accounts
+                  {t('Manage Accounts')}
                 </Text>
               </MenuItem>
             </Box>
@@ -266,7 +267,7 @@ export function SettingsTab() {
                   after={<Icon size="100" src={Icons.Setting} />}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    User Settings
+                    {t('User Settings')}
                   </Text>
                 </MenuItem>
                 <MenuItem
@@ -277,7 +278,7 @@ export function SettingsTab() {
                   aria-pressed={!!switcherAnchor}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Switch Accounts
+                    {t('Switch Accounts')}
                   </Text>
                 </MenuItem>
               </Box>

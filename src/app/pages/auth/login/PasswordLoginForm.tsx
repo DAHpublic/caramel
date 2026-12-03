@@ -43,6 +43,7 @@ import { stopPropagation } from '../../../utils/keyboard';
 import { getInitialDeviceDisplayName } from '../../../utils/user-agent';
 import { sessionUserIdAtom } from '../../../state/sessions';
 import { userHasSession } from '../../../../client/sessions';
+import { t } from '../../../i18n';
 
 function UsernameHint({ server }: { server: string }) {
   const [anchor, setAnchor] = useState<RectCords>();
@@ -66,7 +67,7 @@ function UsernameHint({ server }: { server: string }) {
         >
           <Menu>
             <Header size="300" style={{ padding: `0 ${config.space.S200}` }}>
-              <Text size="L400">Hint</Text>
+              <Text size="L400">{t('Hint')}</Text>
             </Header>
             <Box
               style={{ padding: config.space.S200, paddingTop: 0 }}
@@ -231,7 +232,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
     <Box as="form" onSubmit={handleSubmit} direction="Inherit" gap="400">
       <Box direction="Column" gap="100">
         <Text as="label" size="L400" priority="300">
-          Username
+          {t('Username')}
         </Text>
         <Input
           defaultValue={defaultUsername ?? defaultEmail}
@@ -256,7 +257,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
       </Box>
       <Box direction="Column" gap="100">
         <Text as="label" size="L400" priority="300">
-          Password
+          {t('Password')}
         </Text>
         <PasswordInput name="passwordInput" variant="Background" size="500" outlined required />
         <Box alignItems="Start" justifyContent="SpaceBetween" gap="200">
@@ -284,16 +285,16 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
               message={
                 loginState.error instanceof Error
                   ? loginState.error.message
-                  : 'Your request to login has been failed for unknown reasons.'
+                  : t('Your request to login has been failed for unknown reasons.')
               }
             />
           )}
           <Box grow="Yes" shrink="No" justifyContent="End">
             <Text as="span" size="T200" priority="400" align="Right">
               {passwordResetDisabled ? (
-                clientConfig.passwordResetHint ?? 'Passwort vergessen? Wende dich an den Admin.'
+                clientConfig.passwordResetHint ?? t('Forgot your password? Ask the admin.')
               ) : (
-                <Link to={getResetPasswordPath(server)}>Forget Password?</Link>
+                <Link to={getResetPasswordPath(server)}>{t('Forget Password?')}</Link>
               )}
             </Text>
           </Box>
@@ -301,7 +302,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
       </Box>
       <Button type="submit" variant="Primary" size="500">
         <Text as="span" size="B500">
-          Login
+          {t('Login')}
         </Text>
       </Button>
 

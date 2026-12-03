@@ -25,6 +25,7 @@ import {
 import { useCreateSelected } from '../../../hooks/router/useCreateSelected';
 import { JoinAddressPrompt } from '../../../components/join-address-prompt';
 import { _RoomSearchParams } from '../../paths';
+import { t } from '../../../i18n';
 
 export function CreateTab() {
   const createSelected = useCreateSelected();
@@ -82,9 +83,9 @@ export function CreateTab() {
                       onClick={handleCreateSpace}
                     >
                       <SettingTile before={<Icon size="400" src={Icons.Space} />}>
-                        <Text size="H6">Create Server</Text>
+                        <Text size="H6">{t('Create Server')}</Text>
                         <Text size="T300" priority="300">
-                          Build a space for your community.
+                          {t('Build a space for your community.')}
                         </Text>
                       </SettingTile>
                     </SequenceCard>
@@ -99,9 +100,9 @@ export function CreateTab() {
                       onClick={handleJoinWithAddress}
                     >
                       <SettingTile before={<Icon size="400" src={Icons.Link} />}>
-                        <Text size="H6">Join with Address</Text>
+                        <Text size="H6">{t('Join with Address')}</Text>
                         <Text size="T300" priority="300">
-                          Become a part of existing community.
+                          {t('Become a part of existing community.')}
                         </Text>
                       </SettingTile>
                     </SequenceCard>

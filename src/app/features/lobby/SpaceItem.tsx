@@ -56,6 +56,7 @@ import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { useGetRoomAvatar } from '../../hooks/storage/useGetRoomAvatar';
 import { mxcToHttp } from '../../../client/mxcToHttp';
+import { t } from '../../i18n';
 
 function SpaceProfileLoading() {
   return (
@@ -98,15 +99,15 @@ function InaccessibleSpaceProfile({ roomId, suggested }: InaccessibleSpaceProfil
     >
       <Box alignItems="Center" gap="200">
         <Text size="H4" truncate>
-          Unknown
+          {t('Unknown')}
         </Text>
 
         <Badge variant="Secondary" fill="Soft" radii="Pill" outlined>
-          <Text size="L400">Inaccessible</Text>
+          <Text size="L400">{t('Inaccessible')}</Text>
         </Badge>
         {suggested && (
           <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-            <Text size="L400">Suggested</Text>
+            <Text size="L400">{t('Suggested')}</Text>
           </Badge>
         )}
       </Box>
@@ -175,13 +176,13 @@ function UnjoinedSpaceProfile({
         </Text>
         {suggested && (
           <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-            <Text size="L400">Suggested</Text>
+            <Text size="L400">{t('Suggested')}</Text>
           </Badge>
         )}
         {joinState.status === AsyncStatus.Error && (
           <Badge variant="Critical" fill="Soft" radii="Pill" outlined>
             <Text size="L400" truncate>
-              Error
+              {t('Error')}
             </Text>
           </Badge>
         )}
@@ -244,7 +245,7 @@ function SpaceProfile({ roomId, suggested, closed, categoryId, handleClose }: Sp
         </Text>
         {suggested && (
           <Badge variant="Success" fill="Soft" radii="Pill" outlined>
-            <Text size="L400">Suggested</Text>
+            <Text size="L400">{t('Suggested')}</Text>
           </Badge>
         )}
       </Box>
@@ -269,7 +270,7 @@ function RootSpaceProfile({ closed, categoryId, handleClose }: RootSpaceProfileP
     >
       <Box alignItems="Center" gap="200">
         <Text size="H4" truncate>
-          Channels
+          {t('Channels')}
         </Text>
       </Box>
     </Chip>
@@ -319,7 +320,7 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
               fill="None"
               onClick={() => handleCreateRoom(CreateRoomType.TextRoom)}
             >
-              <Text size="T300">Text Channel</Text>
+              <Text size="T300">{t('Text Channel')}</Text>
             </MenuItem>
             <MenuItem
               size="300"
@@ -329,10 +330,10 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
               onClick={() => handleCreateRoom(CreateRoomType.VoiceRoom)}
               after={<BetaNoticeBadge />}
             >
-              <Text size="T300">Voice Channel</Text>
+              <Text size="T300">{t('Voice Channel')}</Text>
             </MenuItem>
             <MenuItem size="300" radii="300" fill="None" onClick={handleAddExisting}>
-              <Text size="T300">Existing Channel</Text>
+              <Text size="T300">{t('Existing Channel')}</Text>
             </MenuItem>
           </Menu>
         </FocusTrap>
@@ -345,7 +346,7 @@ function AddRoomButton({ item }: { item: HierarchyItem }) {
         onClick={handleAddRoom}
         aria-pressed={!!cords}
       >
-        <Text size="B300">Add Channel</Text>
+        <Text size="B300">{t('Add Channel')}</Text>
       </Chip>
       {addExisting && (
         <AddExistingModal parentId={item.roomId} requestClose={() => setAddExisting(false)} />
@@ -396,10 +397,10 @@ function AddSpaceButton({ item }: { item: HierarchyItem }) {
               fill="None"
               onClick={handleCreateSpace}
             >
-              <Text size="T300">New Category</Text>
+              <Text size="T300">{t('New Category')}</Text>
             </MenuItem>
             <MenuItem size="300" radii="300" fill="None" onClick={handleAddExisting}>
-              <Text size="T300">Existing Category</Text>
+              <Text size="T300">{t('Existing Category')}</Text>
             </MenuItem>
           </Menu>
         </FocusTrap>
@@ -412,7 +413,7 @@ function AddSpaceButton({ item }: { item: HierarchyItem }) {
         onClick={handleAddSpace}
         aria-pressed={!!cords}
       >
-        <Text size="B300">Add Category</Text>
+        <Text size="B300">{t('Add Category')}</Text>
       </Chip>
       {addExisting && (
         <AddExistingModal space parentId={item.roomId} requestClose={() => setAddExisting(false)} />

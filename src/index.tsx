@@ -19,11 +19,10 @@ enableMapSet();
 
 import './index.css';
 
+// i18n must initialise before any module that computes labels at import time
+import './app/i18n';
 import { trimTrailingSlash } from './app/utils/common';
 import App from './app/pages/App';
-
-// import i18n (needs to be bundled ;))
-import './app/i18n';
 import { ContainerColor } from './app/styles/ContainerColor.css';
 
 document.documentElement.classList.add(

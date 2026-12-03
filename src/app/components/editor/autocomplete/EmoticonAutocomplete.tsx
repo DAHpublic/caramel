@@ -24,6 +24,7 @@ import { ImageUsage, PackImageReader } from '../../../plugins/custom-emoji';
 import { getEmoticonSearchStr } from '../../../plugins/utils';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { useClient } from '../../../hooks/useClient';
+import { t } from '../../../i18n';
 
 type EmoticonCompleteHandler = (key: string, shortcode: string) => void;
 
@@ -93,7 +94,10 @@ export function EmoticonAutocomplete({
   });
 
   return autoCompleteEmoticon.length === 0 ? null : (
-    <AutocompleteMenu headerContent={<Text size="L400">Emojis</Text>} requestClose={requestClose}>
+    <AutocompleteMenu
+      headerContent={<Text size="L400">{t('Emojis')}</Text>}
+      requestClose={requestClose}
+    >
       {autoCompleteEmoticon.map((emoticon) => {
         const isCustomEmoji = 'url' in emoticon;
         const key = isCustomEmoji ? emoticon.url : emoticon.unicode;

@@ -31,6 +31,7 @@ import {
 } from '../../state/hooks/createSpaceModal';
 import { CreateSpaceModalState } from '../../state/createSpaceModal';
 import { stopPropagation } from '../../utils/keyboard';
+import { t } from '../../i18n';
 
 type CreateSpaceModalProps = {
   state: CreateSpaceModalState;
@@ -62,7 +63,7 @@ function CreateSpaceModal({ state }: CreateSpaceModalProps) {
                   }}
                 >
                   <Box grow="Yes">
-                    <Text size="H4">{spaceId ? 'Create Category' : 'New Server'}</Text>
+                    <Text size="H4">{spaceId ? t('Create Category') : t('New Server')}</Text>
                   </Box>
                   <Box shrink="No">
                     <IconButton size="300" radii="300" onClick={closeDialog}>

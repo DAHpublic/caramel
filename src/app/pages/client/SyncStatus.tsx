@@ -9,12 +9,14 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
 import { Box, config, ContainerColor as ContainerColorType, Line, Text } from 'folds';
+import type { GetSyncOK } from 'neurone/lib/api/matrix/client/v3/sync';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { SyncValue } from '../../../client/sync';
 import { useClient } from '../../hooks/useClient';
 import { getAttemptDelaySec, useRecoveryAttempt } from '../../hooks/useRecoveryAttempt';
 import { useSecondsCountdown } from '../../hooks/useSecondsCountdown';
 import { useNetworkOnlineCallback } from '../../hooks/useNetwork';
+import { t } from '../../i18n';
 
 type StatusBarProps = {
   variant: ContainerColorType;
@@ -40,7 +42,26 @@ function RecoverCountdownMessage({
 }) {
   const countdownSec = useSecondsCountdown(afterSeconds, onEnd);
 
-  return <span>Reconnecting after {countdownSec} seconds...</span>;
+  return <span>{t('Reconnecting in {{count}} seconds…', { count: countdownSec })}</span>;
+}
+
+/**
+ * Caramel: short sync hiccups are normal (tab in background, slow network).
+ * Only show the bar if the state lasts a few seconds, so it doesn't flash
+ * or look like an error while everything works.
+ */
+const STATUS_BAR_DELAY_MS = 4000;
+function useDelayedFlag(active: boolean, delayMs: number): boolean {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!active) {
+      setVisible(false);
+      return undefined;
+    }
+    const timeout = setTimeout(() => setVisible(true), delayMs);
+    return () => clearTimeout(timeout);
+  }, [active, delayMs]);
+  return visible;
 }
 
 // undefined | OK        | undefined | Error     | undefined | OK        | undefined | OK
@@ -53,9 +74,15 @@ type StateData = {
 export function SyncStatus() {
   const ct = useClient();
 
-  const [stateData, setStateData] = useState<StateData>({
-    current: ct.sync.observable.read,
-    previous: undefined,
+  // Caramel: this component only mounts after the initial sync finished, so a
+  // pending long-poll at mount time is not "connecting". Treat the unknown
+  // previous state as OK, otherwise the bar showed for up to 30 seconds.
+  const [stateData, setStateData] = useState<StateData>(() => {
+    const current = ct.sync.observable.read;
+    return {
+      current,
+      previous: current === undefined ? [undefined, {} as GetSyncOK] : undefined,
+    };
   });
 
   useEffect(() => {
@@ -86,12 +113,17 @@ export function SyncStatus() {
 
   useNetworkOnlineCallback(handleRecover);
 
+  const showConnecting = useDelayedFlag(connecting, STATUS_BAR_DELAY_MS);
+  const showRecovering = useDelayedFlag(!!recovering, STATUS_BAR_DELAY_MS);
+  const showError = useDelayedFlag(!!currentError, STATUS_BAR_DELAY_MS);
+
   if (connecting) {
+    if (!showConnecting) return null;
     return (
-      <StatusBar variant="Success">
+      <StatusBar variant="SurfaceVariant">
         <Box grow="Yes" alignItems="Center" justifyContent="Center">
-          <Text size="T200">
-            <b>Connecting...</b>
+          <Text size="T200" priority="300">
+            {t('Connecting to the server…')}
           </Text>
         </Box>
       </StatusBar>
@@ -99,11 +131,12 @@ export function SyncStatus() {
   }
 
   if (recovering) {
+    if (!showRecovering) return null;
     return (
       <StatusBar variant="Warning">
         <Box grow="Yes" alignItems="Center" justifyContent="Center">
           <Text size="T200">
-            <b>Connection Lost! Reconnecting...</b>
+            <b>{t('Connection lost. Reconnecting…')}</b>
           </Text>
         </Box>
       </StatusBar>
@@ -111,11 +144,12 @@ export function SyncStatus() {
   }
 
   if (currentError) {
+    if (!showError) return null;
     return (
       <StatusBar variant="Critical">
         <Box grow="Yes" alignItems="Center" justifyContent="Center" gap="400">
           <Text size="T200">
-            Connection Lost!{' '}
+            {t('Connection lost.')}{' '}
             <RecoverCountdownMessage
               afterSeconds={getAttemptDelaySec(recoverAttempt)}
               onEnd={handleRecover}
@@ -129,7 +163,7 @@ export function SyncStatus() {
             onClick={() => handleRecover()}
           >
             <Text as="a" size="B300">
-              Retry
+              {t('Retry now')}
             </Text>
           </Box>
         </Box>

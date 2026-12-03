@@ -81,6 +81,7 @@ import { useUploadItems } from './hooks/useUploadItems';
 import { useUploadsAtom } from './hooks/useUploadsAtom';
 import { useObservableValue } from '../../hooks/useObservableValue';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 interface RoomInputProps {
   editor: Editor;
@@ -323,7 +324,7 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
           editor={editor}
           initialValue={draft}
           placeholder={
-            encryptedRooms.has(roomId) ? 'Send an encrypted message...' : 'Send a message...'
+            encryptedRooms.has(roomId) ? t('Send an encrypted message...') : t('Send a message...')
           }
           onKeyDown={handleKeyDown}
           onKeyUp={handleKeyUp}
@@ -346,7 +347,7 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
                   </IconButton>
                   <Box grow="Yes" direction="Row" gap="200" alignItems="Center">
                     <Text size="T300" truncate>
-                      Reply{' '}
+                      {t('Reply')}{' '}
                       <strong style={{ color: replyUsernameColor }}>
                         @{memberAPI.getName(replyDraft.userId)}
                       </strong>
@@ -409,12 +410,12 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
                         onCustomEmojiSelect={handleEmoticonSelect}
                         onStickerSelect={sendSticker}
                         requestClose={() => {
-                          setEmojiBoardTab((t) => {
-                            if (t) {
+                          setEmojiBoardTab((tab) => {
+                            if (tab) {
                               if (!mobileOrTablet()) ReactEditor.focus(editor);
                               return undefined;
                             }
-                            return t;
+                            return tab;
                           });
                         }}
                       />

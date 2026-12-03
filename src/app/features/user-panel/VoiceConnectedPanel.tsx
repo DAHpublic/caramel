@@ -18,6 +18,7 @@ import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
 import { MicLevelMeter } from '../call/MicLevelMeter';
 import { ElementCallSetting, useElementCallSetting } from '../../plugins/call/mediaSettings';
 import * as css from './UserPanel.css';
+import { t } from '../../i18n';
 
 function ToolButton({
   label,
@@ -84,7 +85,7 @@ function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
           type="button"
           className={css.VoiceInfo}
           onClick={() => navigateRoom(roomId)}
-          title="Go to voice channel"
+          title={t('Go to voice channel')}
         >
           <Box alignItems="Center" gap="100">
             {joined ? (
@@ -93,7 +94,7 @@ function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
               <Spinner size="50" variant="Warning" />
             )}
             <Text as="span" size="L400" className={joined ? css.VoiceOk : css.VoiceWait} truncate>
-              {joined ? 'Voice Connected' : 'Connecting…'}
+              {joined ? t('Voice Connected') : t('Connecting…')}
             </Text>
           </Box>
           <Text as="span" size="T200" priority="300" truncate>
@@ -101,7 +102,7 @@ function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
           </Text>
         </button>
         <ToolButton
-          label="Disconnect"
+          label={t('Disconnect')}
           icon={Icons.PhoneDown}
           danger
           disabled={leaving}
@@ -109,7 +110,7 @@ function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
         />
       </Box>
       {joined && (
-        <Box alignItems="Center" gap="200" title="Your microphone level">
+        <Box alignItems="Center" gap="200" title={t('Your microphone level')}>
           <Icon
             className={microphone ? undefined : css.MutedIcon}
             size="50"
@@ -122,14 +123,14 @@ function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
       )}
       <Box gap="100">
         <ToolButton
-          label={video ? 'Turn Off Camera' : 'Turn On Camera'}
+          label={video ? t('Turn Off Camera') : t('Turn On Camera')}
           icon={video ? Icons.VideoCamera : Icons.VideoCameraMute}
           active={video}
           disabled={!joined}
           onClick={() => callEmbed.control.toggleVideo()}
         />
         <ToolButton
-          label={screenshare ? 'Stop Sharing' : 'Share Your Screen'}
+          label={screenshare ? t('Stop Sharing') : t('Share Your Screen')}
           icon={Icons.ScreenShare}
           active={screenshare}
           disabled={!joined}

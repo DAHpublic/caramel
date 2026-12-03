@@ -44,6 +44,7 @@ import { useCallPreferences } from '../../state/hooks/callPreferences';
 import { AccountSwitcher } from '../../pages/client/sidebar/SettingsTab';
 import { VoiceConnectedPanel } from './VoiceConnectedPanel';
 import * as css from './UserPanel.css';
+import { t } from '../../i18n';
 
 type PanelButtonProps = {
   label: string;
@@ -171,7 +172,7 @@ export function UserPanel() {
           className={css.UserButton}
           onClick={handleOpenMenu}
           aria-pressed={!!menuAnchor}
-          aria-label="User menu"
+          aria-label={t('User menu')}
         >
           <AvatarPresence
             variant="Background"
@@ -198,7 +199,7 @@ export function UserPanel() {
         <Box shrink="No" alignItems="Center">
           {callEmbed ? <CallAudioButtons callEmbed={callEmbed} /> : <PreferenceAudioButtons />}
           <PanelButton
-            label="User Settings"
+            label={t('User Settings')}
             icon={Icons.Setting}
             onClick={openSettings}
             pressed={settings}
@@ -231,7 +232,7 @@ export function UserPanel() {
                     after={<Icon size="100" src={Icons.Setting} />}
                   >
                     <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                      User Settings
+                      {t('User Settings')}
                     </Text>
                   </MenuItem>
                   <MenuItem
@@ -245,7 +246,7 @@ export function UserPanel() {
                     aria-pressed={!!switcherAnchor}
                   >
                     <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                      Switch Accounts
+                      {t('Switch Accounts')}
                     </Text>
                   </MenuItem>
                 </Box>

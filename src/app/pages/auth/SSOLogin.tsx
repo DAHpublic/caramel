@@ -12,6 +12,7 @@ import { IdentityProvider } from 'neurone/lib/api/types';
 import React from 'react';
 import { useAutoDiscoveryInfo } from '../../hooks/useAutoDiscoveryInfo';
 import { mxcToHttp } from '../../../client/mxcToHttp';
+import { t } from '../../i18n';
 
 const UNSTABLE_ACTION_PARAM = 'org.matrix.msc3824.action';
 type SSOAction = 'login' | 'register';
@@ -125,7 +126,7 @@ export function SSOLogin({ providers, redirectUrl, action, saveScreenSpace }: SS
           outlined
         >
           <Text align="Center" size="B500" truncate>
-            Continue with SSO
+            {t('Continue with SSO')}
           </Text>
         </Button>
       )}

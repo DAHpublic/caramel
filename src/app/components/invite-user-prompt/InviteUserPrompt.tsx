@@ -50,6 +50,7 @@ import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
 import { BreakWord } from '../../styles/Text.css';
 import { useAlive } from '../../hooks/useAlive';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 const SEARCH_OPTIONS: UseAsyncSearchOptions = {
   limit: 1000,
@@ -179,7 +180,7 @@ export function InviteUserPrompt({ roomId, requestClose }: InviteUserProps) {
               >
                 <Box grow="Yes">
                   <Text size="H4" truncate>
-                    Invite
+                    {t('Invite')}
                   </Text>
                 </Box>
                 <Box shrink="No">
@@ -197,14 +198,14 @@ export function InviteUserPrompt({ roomId, requestClose }: InviteUserProps) {
                 gap="400"
               >
                 <Box direction="Column" gap="100">
-                  <Text size="L400">User ID</Text>
+                  <Text size="L400">{t('User ID')}</Text>
                   <div>
                     <Input
                       size="500"
                       ref={inputRef}
                       onChange={handleSearchChange}
                       onKeyDown={handleKeyDown}
-                      placeholder="@username:server"
+                      placeholder={t('@username:server')}
                       name="userIdInput"
                       variant="Background"
                       disabled={inviting}
@@ -270,7 +271,7 @@ export function InviteUserPrompt({ roomId, requestClose }: InviteUserProps) {
                   </div>
                 </Box>
                 <Box direction="Column" gap="100">
-                  <Text size="L400">Reason (Optional)</Text>
+                  <Text size="L400">{t('Reason (Optional)')}</Text>
                   <TextArea
                     size="500"
                     name="reasonInput"
@@ -289,7 +290,7 @@ export function InviteUserPrompt({ roomId, requestClose }: InviteUserProps) {
                   disabled={!validUserId || inviting}
                   before={inviting && <Spinner size="200" variant="Primary" fill="Solid" />}
                 >
-                  <Text size="B400">Invite</Text>
+                  <Text size="B400">{t('Invite')}</Text>
                 </Button>
               </Box>
             </Box>

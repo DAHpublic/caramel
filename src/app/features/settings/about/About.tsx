@@ -17,6 +17,7 @@ import CaramelSVG from '../../../../../public/res/svg/caramel.svg';
 import { clearNavToActivePathStore } from '../../../state/navToActivePath';
 import { useClient } from '../../../hooks/useClient';
 import { BRAND } from '../../../brand';
+import { t } from '../../../i18n';
 
 type AboutProps = {
   requestClose: () => void;
@@ -35,7 +36,7 @@ export function About({ requestClose }: AboutProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              About
+              {t('About')}
             </Text>
           </Box>
           <Box shrink="No">
@@ -65,7 +66,7 @@ export function About({ requestClose }: AboutProps) {
                     </Box>
                     <Text>{BRAND.tagline}</Text>
                     <Text size="T200" priority="300">
-                      Based on {BRAND.upstreamName} v{BRAND.upstreamVersion}
+                      {t('Based on')} {BRAND.upstreamName} v{BRAND.upstreamVersion}
                     </Text>
                   </Box>
 
@@ -81,7 +82,7 @@ export function About({ requestClose }: AboutProps) {
                       radii="300"
                       before={<Icon src={Icons.Code} size="100" filled />}
                     >
-                      <Text size="B300">Source Code</Text>
+                      <Text size="B300">{t('Source Code')}</Text>
                     </Button>
                     <Button
                       as="a"
@@ -100,7 +101,7 @@ export function About({ requestClose }: AboutProps) {
                 </Box>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Options</Text>
+                <Text size="L400">{t('Options')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -108,8 +109,8 @@ export function About({ requestClose }: AboutProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Clear Cache & Reload"
-                    description="Clear all your locally stored data and reload from server."
+                    title={t('Clear Cache & Reload')}
+                    description={t('Clear all your locally stored data and reload from server.')}
                     after={
                       <Button
                         onClick={handleClearCache}
@@ -119,14 +120,14 @@ export function About({ requestClose }: AboutProps) {
                         radii="300"
                         outlined
                       >
-                        <Text size="B300">Clear Cache</Text>
+                        <Text size="B300">{t('Clear Cache')}</Text>
                       </Button>
                     }
                   />
                 </SequenceCard>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Rechtliches</Text>
+                <Text size="L400">{t('Legal')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -134,8 +135,10 @@ export function About({ requestClose }: AboutProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Datenschutzerklärung"
-                    description="Welche Daten anfallen, wo sie liegen und welche Rechte du hast."
+                    title={t('Privacy Policy')}
+                    description={t(
+                      t('What data is collected, where it is stored and what rights you have.')
+                    )}
                     after={
                       <Button
                         as="a"
@@ -148,14 +151,14 @@ export function About({ requestClose }: AboutProps) {
                         radii="300"
                         outlined
                       >
-                        <Text size="B300">Öffnen</Text>
+                        <Text size="B300">{t('Open')}</Text>
                       </Button>
                     }
                   />
                 </SequenceCard>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Credits</Text>
+                <Text size="L400">{t('Credits')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -204,7 +207,7 @@ export function About({ requestClose }: AboutProps) {
                           target="_blank"
                           rel="noreferrer noopener"
                         >
-                          Twemoji
+                          {t('Twemoji')}
                         </a>{' '}
                         emoji art is ©{' '}
                         <a
@@ -233,7 +236,7 @@ export function About({ requestClose }: AboutProps) {
                           target="_blank"
                           rel="noreferrer noopener"
                         >
-                          Material sound resources
+                          {t('Material sound resources')}
                         </a>{' '}
                         are ©{' '}
                         <a href="https://google.com" target="_blank" rel="noreferrer noopener">

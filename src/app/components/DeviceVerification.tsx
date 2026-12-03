@@ -43,6 +43,7 @@ import { useVerificationRequestReceived } from '../hooks/useVerificationRequest'
 import { AsyncStatus, useAsyncCallback } from '../hooks/useAsyncCallback';
 import { ContainerColor } from '../styles/ContainerColor.css';
 import { useObservableValue } from '../hooks/useObservableValue';
+import { t } from '../i18n';
 
 const DialogHeaderStyles: CSSProperties = {
   padding: `0 ${config.space.S200} 0 ${config.space.S400}`,
@@ -67,7 +68,7 @@ function VerificationUnexpected({ message, onClose }: VerificationUnexpectedProp
     <Box direction="Column" gap="400">
       <Text>{message}</Text>
       <Button variant="Secondary" fill="Soft" onClick={onClose}>
-        <Text size="B400">Close</Text>
+        <Text size="B400">{t('Close')}</Text>
       </Button>
     </Box>
   );
@@ -76,7 +77,7 @@ function VerificationUnexpected({ message, onClose }: VerificationUnexpectedProp
 function VerificationWaitAccept() {
   return (
     <Box direction="Column" gap="400">
-      <Text>Please accept the request from other device.</Text>
+      <Text>{t('Please accept the request from other device.')}</Text>
       <WaitingMessage message="Waiting for request to be accepted..." />
     </Box>
   );
@@ -93,7 +94,7 @@ function VerificationAccept({ stage }: VerificationAcceptProps) {
   const accepting = acceptState.status === AsyncStatus.Loading;
   return (
     <Box direction="Column" gap="400">
-      <Text>Click accept to start the verification process.</Text>
+      <Text>{t('Click accept to start the verification process.')}</Text>
       <Button
         variant="Primary"
         fill="Solid"
@@ -101,7 +102,7 @@ function VerificationAccept({ stage }: VerificationAcceptProps) {
         before={accepting && <Spinner size="100" variant="Primary" fill="Solid" />}
         disabled={accepting}
       >
-        <Text size="B400">Accept</Text>
+        <Text size="B400">{t('Accept')}</Text>
       </Button>
     </Box>
   );
@@ -110,7 +111,7 @@ function VerificationAccept({ stage }: VerificationAcceptProps) {
 function VerificationWaitStart() {
   return (
     <Box direction="Column" gap="400">
-      <Text>Verification request has been accepted.</Text>
+      <Text>{t('Verification request has been accepted.')}</Text>
       <WaitingMessage message="Waiting for the response from other device..." />
     </Box>
   );
@@ -172,7 +173,7 @@ function CompareEmoji({ stage }: { stage: SasAcceptStage }) {
           disabled={confirming}
           before={confirming && <Spinner size="100" variant="Primary" />}
         >
-          <Text size="B400">They Match</Text>
+          <Text size="B400">{t('They Match')}</Text>
         </Button>
         <Button
           variant="Primary"
@@ -180,7 +181,7 @@ function CompareEmoji({ stage }: { stage: SasAcceptStage }) {
           onClick={() => stage.mismatch()}
           disabled={confirming}
         >
-          <Text size="B400">Do not Match</Text>
+          <Text size="B400">{t('Do not Match')}</Text>
         </Button>
       </Box>
     </Box>
@@ -221,10 +222,10 @@ function VerificationDone({ onExit }: VerificationDoneProps) {
   return (
     <Box direction="Column" gap="400">
       <div>
-        <Text>Your device is verified.</Text>
+        <Text>{t('Your device is verified.')}</Text>
       </div>
       <Button variant="Primary" fill="Solid" onClick={onExit}>
-        <Text size="B400">Okay</Text>
+        <Text size="B400">{t('Okay')}</Text>
       </Button>
     </Box>
   );
@@ -237,9 +238,11 @@ type VerificationCanceledProps = {
 function VerificationCanceled({ stage, onClose }: VerificationCanceledProps) {
   return (
     <Box direction="Column" gap="400">
-      <Text>Verification has been canceled. {stage.reason}</Text>
+      <Text>
+        {t('Verification has been canceled.')} {stage.reason}
+      </Text>
       <Button variant="Secondary" fill="Soft" onClick={onClose}>
-        <Text size="B400">Close</Text>
+        <Text size="B400">{t('Close')}</Text>
       </Button>
     </Box>
   );
@@ -272,7 +275,7 @@ export function DeviceVerification({ request, onExit }: DeviceVerificationProps)
           <Dialog variant="Surface">
             <Header style={DialogHeaderStyles} variant="Surface" size="500">
               <Box grow="Yes">
-                <Text size="H4">Device Verification</Text>
+                <Text size="H4">{t('Device Verification')}</Text>
               </Box>
               <IconButton size="300" radii="300" onClick={handleCancel}>
                 <Icon src={Icons.Cross} />

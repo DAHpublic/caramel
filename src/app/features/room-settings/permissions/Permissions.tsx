@@ -19,6 +19,7 @@ import { useRoomCreators } from '../../../hooks/useRoomCreators';
 import { useRoomPermissions } from '../../../hooks/useRoomPermissions';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
+import { t } from '../../../i18n';
 
 type PermissionsProps = {
   requestClose: () => void;
@@ -55,7 +56,7 @@ export function Permissions({ requestClose }: PermissionsProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Permissions
+              {t('Permissions')}
             </Text>
           </Box>
           <Box shrink="No">

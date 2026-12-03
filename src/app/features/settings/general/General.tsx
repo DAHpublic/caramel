@@ -61,6 +61,13 @@ import { useMessageSpacingItems } from '../../../hooks/useMessageSpacing';
 import { useDateFormatItems } from '../../../hooks/useDateFormat';
 import { SequenceCardStyle } from '../styles.css';
 import { ThemePreviewPicker } from '../../../components/theme-preview';
+import {
+  detectSystemLanguage,
+  getLanguagePreference,
+  LanguagePreference,
+  setLanguagePreference,
+  t,
+} from '../../../i18n';
 
 type ThemeSelectorProps = {
   themeNames: Record<string, string>;
@@ -87,6 +94,57 @@ const ThemeSelector = as<'div', ThemeSelectorProps>(
     </Menu>
   )
 );
+
+const LANGUAGE_OPTIONS: { value: LanguagePreference; label: () => string }[] = [
+  { value: 'auto', label: () => t('Automatic') },
+  { value: 'de', label: () => 'Deutsch' },
+  { value: 'en', label: () => 'English' },
+];
+
+function Language() {
+  const [preference, setPreference] = useState<LanguagePreference>(getLanguagePreference);
+  const systemLanguage = detectSystemLanguage() === 'de' ? 'Deutsch' : 'English';
+
+  const handleSelect = (value: LanguagePreference) => {
+    setPreference(value);
+    setLanguagePreference(value);
+  };
+
+  return (
+    <Box direction="Column" gap="100">
+      <Text size="L400">{t('Language')}</Text>
+      <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
+        <SettingTile
+          title={t('Display Language')}
+          description={t(
+            'Automatic follows your browser or system language: German if it is set to German, English otherwise. Currently detected: {{language}}.',
+            { language: systemLanguage }
+          )}
+        />
+        <Box gap="200" wrap="Wrap" role="radiogroup" aria-label={t('Display Language')}>
+          {LANGUAGE_OPTIONS.map((option) => {
+            const selected = option.value === preference;
+            return (
+              <Chip
+                key={option.value}
+                role="radio"
+                aria-checked={selected}
+                variant={selected ? 'Primary' : 'Secondary'}
+                outlined={selected}
+                radii="Pill"
+                size="500"
+                before={selected ? <Icon size="100" src={Icons.Check} /> : undefined}
+                onClick={() => handleSelect(option.value)}
+              >
+                <Text size="B300">{option.label()}</Text>
+              </Chip>
+            );
+          })}
+        </Box>
+      </SequenceCard>
+    </Box>
+  );
+}
 
 function SystemThemePreferences() {
   const themeKind = useSystemThemeKind();
@@ -124,7 +182,7 @@ function SystemThemePreferences() {
   return (
     <Box wrap="Wrap" gap="400">
       <SettingTile
-        title="Light Theme:"
+        title={t('Light Theme:')}
         after={
           <Chip
             variant={themeKind === ThemeKind.Light ? 'Primary' : 'Secondary'}
@@ -165,7 +223,7 @@ function SystemThemePreferences() {
         }
       />
       <SettingTile
-        title="Dark Theme:"
+        title={t('Dark Theme:')}
         after={
           <Chip
             variant={themeKind === ThemeKind.Dark ? 'Primary' : 'Secondary'}
@@ -261,7 +319,7 @@ function Appearance() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Appearance</Text>
+      <Text size="L400">{t('Appearance')}</Text>
       <SequenceCard
         className={SequenceCardStyle}
         variant="SurfaceVariant"
@@ -269,8 +327,8 @@ function Appearance() {
         gap="400"
       >
         <SettingTile
-          title="System Theme"
-          description="Choose between light and dark theme based on system preference."
+          title={t('System Theme')}
+          description={t('Choose between light and dark theme based on system preference.')}
           after={<Switch variant="Primary" value={systemTheme} onChange={setSystemTheme} />}
         />
         {systemTheme && <SystemThemePreferences />}
@@ -283,11 +341,11 @@ function Appearance() {
         gap="400"
       >
         <SettingTile
-          title="Theme"
+          title={t('Theme')}
           description={
             systemTheme
-              ? 'Turn off System Theme to pick a theme here.'
-              : 'Discord colors are the default, so switching over feels familiar.'
+              ? t('Turn off System Theme to pick a theme here.')
+              : t('Discord colors are the default, so switching over feels familiar.')
           }
         />
         <ThemePreviewPicker
@@ -299,20 +357,20 @@ function Appearance() {
 
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Monochrome Mode"
+          title={t('Monochrome Mode')}
           after={<Switch variant="Primary" value={monochromeMode} onChange={setMonochromeMode} />}
         />
       </SequenceCard>
 
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Twitter Emoji"
+          title={t('Twitter Emoji')}
           after={<Switch variant="Primary" value={twitterEmoji} onChange={setTwitterEmoji} />}
         />
       </SequenceCard>
 
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-        <SettingTile title="Page Zoom" after={<PageZoomInput />} />
+        <SettingTile title={t('Page Zoom')} after={<PageZoomInput />} />
       </SequenceCard>
     </Box>
   );
@@ -345,26 +403,27 @@ function DateHint({ hasChanges, handleReset }: DateHintProps) {
         >
           <Menu style={{ maxHeight: '85vh', overflowY: 'auto' }}>
             <Header size="300" style={{ padding: `0 ${config.space.S200}` }}>
-              <Text size="L400">Formatting</Text>
+              <Text size="L400">{t('Formatting')}</Text>
             </Header>
 
             <Box direction="Column">
               <Box style={categoryPadding} direction="Column">
                 <Header size="300">
-                  <Text size="L400">Year</Text>
+                  <Text size="L400">{t('Year')}</Text>
                 </Header>
                 <Box direction="Column" tabIndex={0} gap="100">
                   <Text size="T300">
                     YY
                     <Text as="span" size="Inherit" priority="300">
                       {': '}
-                      Two-digit year
+                      {t('Two-digit year')}
                     </Text>{' '}
                   </Text>
                   <Text size="T300">
                     YYYY
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Four-digit year
+                      {': '}
+                      {t('Four-digit year')}
                     </Text>
                   </Text>
                 </Box>
@@ -372,31 +431,35 @@ function DateHint({ hasChanges, handleReset }: DateHintProps) {
 
               <Box style={categoryPadding} direction="Column">
                 <Header size="300">
-                  <Text size="L400">Month</Text>
+                  <Text size="L400">{t('Month')}</Text>
                 </Header>
                 <Box direction="Column" tabIndex={0} gap="100">
                   <Text size="T300">
                     M
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}The month
+                      {': '}
+                      {t('The month')}
                     </Text>
                   </Text>
                   <Text size="T300">
                     MM
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Two-digit month
+                      {': '}
+                      {t('Two-digit month')}
                     </Text>{' '}
                   </Text>
                   <Text size="T300">
                     MMM
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Short month name
+                      {': '}
+                      {t('Short month name')}
                     </Text>
                   </Text>
                   <Text size="T300">
                     MMMM
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Full month name
+                      {': '}
+                      {t('Full month name')}
                     </Text>
                   </Text>
                 </Box>
@@ -404,50 +467,56 @@ function DateHint({ hasChanges, handleReset }: DateHintProps) {
 
               <Box style={categoryPadding} direction="Column">
                 <Header size="300">
-                  <Text size="L400">Day of the Month</Text>
+                  <Text size="L400">{t('Day of the Month')}</Text>
                 </Header>
                 <Box direction="Column" tabIndex={0} gap="100">
                   <Text size="T300">
                     D
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Day of the month
+                      {': '}
+                      {t('Day of the month')}
                     </Text>
                   </Text>
                   <Text size="T300">
                     DD
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Two-digit day of the month
+                      {': '}
+                      {t('Two-digit day of the month')}
                     </Text>
                   </Text>
                 </Box>
               </Box>
               <Box style={categoryPadding} direction="Column">
                 <Header size="300">
-                  <Text size="L400">Day of the Week</Text>
+                  <Text size="L400">{t('Day of the Week')}</Text>
                 </Header>
                 <Box direction="Column" tabIndex={0} gap="100">
                   <Text size="T300">
                     d
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Day of the week (Sunday = 0)
+                      {': '}
+                      {t('Day of the week (Sunday = 0)')}
                     </Text>
                   </Text>
                   <Text size="T300">
                     dd
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Two-letter day name
+                      {': '}
+                      {t('Two-letter day name')}
                     </Text>
                   </Text>
                   <Text size="T300">
                     ddd
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Short day name
+                      {': '}
+                      {t('Short day name')}
                     </Text>
                   </Text>
                   <Text size="T300">
                     dddd
                     <Text as="span" size="Inherit" priority="300">
-                      {': '}Full day name
+                      {': '}
+                      {t('Full day name')}
                     </Text>
                   </Text>
                 </Box>
@@ -543,7 +612,7 @@ function CustomDateFormat({ value, onChange }: CustomDateFormatProps) {
           disabled={!hasChanges}
           type="submit"
         >
-          <Text size="B400">Save</Text>
+          <Text size="B400">{t('Save')}</Text>
         </Button>
       </Box>
     </SettingTile>
@@ -559,7 +628,7 @@ function PresetDateFormat({ value, onChange }: PresetDateFormatProps) {
   const dateFormatItems = useDateFormatItems();
 
   const getDisplayDate = (format: string): string =>
-    format !== '' ? dayjs().format(format) : 'Custom';
+    format !== '' ? dayjs().format(format) : t('Custom');
 
   const handleMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setMenuCords(evt.currentTarget.getBoundingClientRect());
@@ -640,7 +709,7 @@ function SelectDateFormat() {
   return (
     <>
       <SettingTile
-        title="Date Format"
+        title={t('Date Format')}
         description={customDateFormat ? dayjs().format(dateFormatString) : ''}
         after={<PresetDateFormat value={selectedDateFormat} onChange={handlePresetChange} />}
       />
@@ -656,10 +725,10 @@ function DateAndTime() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Date & Time</Text>
+      <Text size="L400">{t('Date & Time')}</Text>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="24-Hour Time Format"
+          title={t('24-Hour Time Format')}
           after={<Switch variant="Primary" value={hour24Clock} onChange={setHour24Clock} />}
         />
       </SequenceCard>
@@ -677,10 +746,10 @@ function RoomList() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Room List</Text>
+      <Text size="L400">{t('Room List')}</Text>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Room Avatars"
+          title={t('Room Avatars')}
           after={
             <Switch variant="Primary" value={roomListShowAvatar} onChange={setRoomListShowAvatar} />
           }
@@ -688,7 +757,7 @@ function RoomList() {
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Sort by Activity"
+          title={t('Sort by Activity')}
           after={
             <Switch variant="Primary" value={roomListByActivity} onChange={setRoomListByActivity} />
           }
@@ -705,26 +774,28 @@ function Editor() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Editor</Text>
+      <Text size="L400">{t('Editor')}</Text>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="ENTER for Newline"
-          description={`Use ${
-            isMacOS() ? KeySymbol.Command : 'Ctrl'
-          } + ENTER to send message and ENTER for newline.`}
+          title={t('ENTER for Newline')}
+          description={t('Use {{key}} + ENTER to send message and ENTER for newline.', {
+            key: isMacOS() ? KeySymbol.Command : t('Ctrl'),
+          })}
           after={<Switch variant="Primary" value={enterForNewline} onChange={setEnterForNewline} />}
         />
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Markdown Formatting"
+          title={t('Markdown Formatting')}
           after={<Switch variant="Primary" value={isMarkdown} onChange={setIsMarkdown} />}
         />
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Hide Typing & Read Receipts"
-          description="Turn off both typing status and read receipts to keep your activity private."
+          title={t('Hide Typing & Read Receipts')}
+          description={t(
+            t('Turn off both typing status and read receipts to keep your activity private.')
+          )}
           after={<Switch variant="Primary" value={hideActivity} onChange={setHideActivity} />}
         />
       </SequenceCard>
@@ -881,15 +952,15 @@ function Messages() {
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Messages</Text>
+      <Text size="L400">{t('Messages')}</Text>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-        <SettingTile title="Message Layout" after={<SelectMessageLayout />} />
+        <SettingTile title={t('Message Layout')} after={<SelectMessageLayout />} />
       </SequenceCard>
       {messageLayout === MessageLayout.Bubble && (
         <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
           <SettingTile
-            title="Align Own Messages Right"
-            description="Show your own messages on the right side, in a different shade."
+            title={t('Align Own Messages Right')}
+            description={t('Show your own messages on the right side, in a different shade.')}
             after={
               <Switch
                 variant="Primary"
@@ -901,11 +972,11 @@ function Messages() {
         </SequenceCard>
       )}
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
-        <SettingTile title="Message Spacing" after={<SelectMessageSpacing />} />
+        <SettingTile title={t('Message Spacing')} after={<SelectMessageSpacing />} />
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Legacy Username Color"
+          title={t('Legacy Username Color')}
           after={
             <Switch
               variant="Primary"
@@ -917,7 +988,7 @@ function Messages() {
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Disable Media Auto Load"
+          title={t('Disable Media Auto Load')}
           after={
             <Switch
               variant="Primary"
@@ -929,19 +1000,19 @@ function Messages() {
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Url Preview"
+          title={t('Url Preview')}
           after={<Switch variant="Primary" value={urlPreview} onChange={setUrlPreview} />}
         />
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Url Preview in Encrypted Room"
+          title={t('Url Preview in Encrypted Room')}
           after={<Switch variant="Primary" value={encUrlPreview} onChange={setEncUrlPreview} />}
         />
       </SequenceCard>
       <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
         <SettingTile
-          title="Show Hidden Events"
+          title={t('Show Hidden Events')}
           after={
             <Switch variant="Primary" value={showHiddenEvents} onChange={setShowHiddenEvents} />
           }
@@ -961,7 +1032,7 @@ export function General({ requestClose }: GeneralProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              General
+              {t('General')}
             </Text>
           </Box>
           <Box shrink="No">
@@ -975,6 +1046,7 @@ export function General({ requestClose }: GeneralProps) {
         <Scroll hideTrack visibility="Hover">
           <PageContent>
             <Box direction="Column" gap="700">
+              <Language />
               <Appearance />
               <DateAndTime />
               <RoomList />

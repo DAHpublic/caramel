@@ -12,6 +12,7 @@ import { Presence } from 'neurone/lib/api/types';
 import { useClient } from './useClient';
 import { useObservableValuePromise } from './useObservableValue';
 import { PresenceObject } from '../../client/storage/collections';
+import { t } from '../i18n';
 
 export type UserPresence = {
   presence: Presence;
@@ -42,9 +43,27 @@ export const useUserPresence = (userId: string): UserPresence | undefined => {
 export const usePresenceLabel = (): Record<Presence, string> =>
   useMemo(
     () => ({
-      online: 'Active',
-      unavailable: 'Busy',
-      offline: 'Away',
+      online: t('Active'),
+      unavailable: t('Busy'),
+      offline: t('Away'),
     }),
     []
   );
+
+/**
+ * Caramel: presence of every known user, for Discord-style "Online / Offline"
+ * grouping in the member list. Returns undefined while loading.
+ */
+export const useAllPresence = (): Map<string, Presence> | undefined => {
+  const ct = useClient();
+  const presencePromise = useMemo(() => ct.storage.presence.observableRead.getAll(), [ct]);
+  const result = useObservableValuePromise(presencePromise);
+  const entries = result.value;
+
+  return useMemo(() => {
+    if (!entries) return undefined;
+    const map = new Map<string, Presence>();
+    entries.forEach((entry) => map.set(entry.id, entry.presence ?? 'offline'));
+    return map;
+  }, [entries]);
+};

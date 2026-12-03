@@ -43,6 +43,7 @@ import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
 import { useLocalRoomSummary } from '../../hooks/useLocalRoomSummary';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 type GridColumnCount = '1' | '2' | '3';
 const getGridColumnCount = (gridWidth: number): GridColumnCount => {
@@ -130,7 +131,7 @@ function ErrorDialog({
                   </Text>
                 </Box>
                 <Button size="400" variant="Secondary" fill="Soft" onClick={closeError}>
-                  <Text size="B400">Cancel</Text>
+                  <Text size="B400">{t('Cancel')}</Text>
                 </Button>
               </Box>
             </Dialog>
@@ -230,7 +231,7 @@ export const RoomCard = as<'div', RoomCardProps>(
           </Avatar>
           {(roomType === RoomType.Space || localSummary.roomType === RoomType.Space) && (
             <Badge variant="Secondary" fill="Soft" outlined>
-              <Text size="L400">Space</Text>
+              <Text size="L400">{t('Space')}</Text>
             </Badge>
           )}
         </Box>
@@ -269,7 +270,7 @@ export const RoomCard = as<'div', RoomCardProps>(
             size="300"
           >
             <Text size="B300" truncate>
-              View
+              {t('View')}
             </Text>
           </Button>
         )}
@@ -296,12 +297,12 @@ export const RoomCard = as<'div', RoomCardProps>(
               size="300"
             >
               <Text size="B300" truncate>
-                Retry
+                {t('Retry')}
               </Text>
             </Button>
             <ErrorDialog
-              title="Join Error"
-              message={joinState.error.message || 'Failed to join. Unknown Error.'}
+              title={t('Join Error')}
+              message={joinState.error.message || t('Failed to join. Unknown Error.')}
             >
               {(openError) => (
                 <Button
@@ -313,7 +314,7 @@ export const RoomCard = as<'div', RoomCardProps>(
                   size="300"
                 >
                   <Text size="B300" truncate>
-                    View Error
+                    {t('View Error')}
                   </Text>
                 </Button>
               )}

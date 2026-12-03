@@ -26,6 +26,7 @@ import { FollowingMembersPlaceholder } from './components';
 import { useCanMessage } from './hooks/useCanMessage';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 import { useEscToReadRoom } from './hooks/useEscToRead';
+import { t } from '../../i18n';
 
 type RoomViewProps = {
   eventId?: string;
@@ -79,7 +80,7 @@ export function RoomView({ eventId, timeline, threadFocusRef }: RoomViewProps) {
                   alignItems="Center"
                   justifyContent="Center"
                 >
-                  <Text align="Center">You do not have permission to post in this room</Text>
+                  <Text align="Center">{t('You do not have permission to post in this room')}</Text>
                 </RoomInputPlaceholder>
               )}
             </>

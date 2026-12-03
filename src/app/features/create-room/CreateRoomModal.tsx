@@ -41,6 +41,7 @@ import { useClient } from '../../hooks/useClient';
 import { getSpaceRoomPath } from '../../pages/pathUtils';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
+import { t } from '../../i18n';
 
 // Caramel: how long we wait for the new channel to show up via sync before we
 // just close the dialog without opening it.
@@ -107,7 +108,7 @@ function CreateRoomModal({ state }: CreateRoomModalProps) {
                   }}
                 >
                   <Box grow="Yes" direction="Column">
-                    <Text size="H4">Create Channel</Text>
+                    <Text size="H4">{t('Create Channel')}</Text>
                     {parentName && (
                       <Text size="T200" priority="300" truncate>
                         in {parentName}

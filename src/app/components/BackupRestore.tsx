@@ -32,6 +32,7 @@ import { bytesToSize } from '../utils/common';
 import { useObservableValue } from '../hooks/useObservableValue';
 import { useClient } from '../hooks/useClient';
 import { AsyncStatus, useAsyncCallbackValue } from '../hooks/useAsyncCallback';
+import { t } from '../i18n';
 
 type BackupStatusProps = {
   active: boolean;
@@ -82,7 +83,7 @@ function BackupProgressFetching({
   return (
     <Box grow="Yes" gap="200" alignItems="Center">
       <Badge variant="Secondary" fill="Solid" radii="300">
-        <Text size="L400">Downloading</Text>
+        <Text size="L400">{t('Downloading')}</Text>
       </Badge>
       <Box grow="Yes" direction="Column">
         <ProgressBar
@@ -150,7 +151,7 @@ export function BackupRestoreTile() {
   return (
     <InfoCard
       variant="Surface"
-      title="Encryption Backup"
+      title={t('Encryption Backup')}
       after={
         <Box alignItems="Center" gap="200">
           {backupInfo && (
@@ -188,7 +189,7 @@ export function BackupRestoreTile() {
                         <Box direction="Column" gap="200">
                           <InfoCard
                             variant="SurfaceVariant"
-                            title="Backup Details"
+                            title={t('Backup Details')}
                             description={
                               <>
                                 <span>Version: {backupInfo.version}</span>
@@ -206,7 +207,7 @@ export function BackupRestoreTile() {
                           onClick={restoring ? undefined : handleRestore}
                           before={<Icon size="100" src={Icons.Download} />}
                         >
-                          <Text size="B300">Restore Backup</Text>
+                          <Text size="B300">{t('Restore Backup')}</Text>
                         </Button>
                       </Box>
                     </Menu>
@@ -220,13 +221,13 @@ export function BackupRestoreTile() {
     >
       {!backupInfo && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          <b>No key backup has been configured.</b>
+          <b>{t('No key backup has been configured.')}</b>
         </Text>
       )}
 
       {backupInfo && !keyBackup && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          <b>Cannot start key backup because the backup could not be verified.</b>
+          <b>{t('Cannot start key backup because the backup could not be verified.')}</b>
         </Text>
       )}
       {restoreState.type === 'download' && (

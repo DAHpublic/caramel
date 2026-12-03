@@ -36,6 +36,7 @@ import { useClient } from '../../../hooks/useClient';
 import { useRoomMembersAPI } from '../../../hooks/useRoomMembers';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { useRoom } from '../../../hooks/useRoom';
+import { t } from '../../../i18n';
 
 export type ReactionViewerProps = {
   initialKey?: string;
@@ -89,7 +90,7 @@ export const ReactionViewer = as<'div', ReactionViewerProps>(
                 }:`}</Text>
               ) : (
                 <Text size="H3" truncate>
-                  Reactions
+                  {t('Reactions')}
                 </Text>
               )}
             </Box>

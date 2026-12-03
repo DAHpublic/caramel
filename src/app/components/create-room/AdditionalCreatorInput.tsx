@@ -40,6 +40,7 @@ import { stopPropagation } from '../../utils/keyboard';
 import { useAsyncSearch, UseAsyncSearchOptions } from '../../hooks/useAsyncSearch';
 import { highlightText, makeHighlightRegex } from '../../plugins/react-custom-html-parser';
 import { useClient } from '../../hooks/useClient';
+import { t } from '../../i18n';
 
 export const useAdditionalCreators = (defaultCreators?: string[]) => {
   const ct = useClient();
@@ -159,7 +160,7 @@ export function AdditionalCreatorInput({
 
   return (
     <SettingTile
-      title="Founders"
+      title={t('Founders')}
       description="Special privileged users can be assigned during creation. These users have elevated control and can only be modified during a upgrade."
     >
       <Box shrink="No" direction="Column" gap="100">
@@ -210,7 +211,7 @@ export function AdditionalCreatorInput({
                           variant="Background"
                           radii="300"
                           outlined
-                          placeholder="@username:server"
+                          placeholder={t('@username:server')}
                           onChange={handleCreatorChange}
                           onKeyDown={handleCreatorKeyDown}
                         />
@@ -222,7 +223,7 @@ export function AdditionalCreatorInput({
                         onClick={handleEnterClick}
                         disabled={!validUserId}
                       >
-                        <Text size="B400">Enter</Text>
+                        <Text size="B400">{t('Enter')}</Text>
                       </Button>
                     </Box>
                     <Line size="300" />
@@ -272,10 +273,10 @@ export function AdditionalCreatorInput({
                           gap="100"
                         >
                           <Text size="H6" align="Center">
-                            No Suggestions
+                            {t('No Suggestions')}
                           </Text>
                           <Text size="T200" align="Center">
-                            Please provide the user ID and hit Enter.
+                            {t('Please provide the user ID and hit Enter.')}
                           </Text>
                         </Box>
                       )}

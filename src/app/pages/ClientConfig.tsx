@@ -10,9 +10,10 @@ Please see LICENSE file in root of repository for full details.
 import { Box, Button, Dialog, Text, color, config } from 'folds';
 import React from 'react';
 import { SplashScreen } from '../components/splash-screen';
+import { t } from '../i18n';
 
 export function ClientConfigLoading() {
-  return <SplashScreen footer={<Text>Loading Configurations</Text>} />;
+  return <SplashScreen footer={<Text>{t('Loading Configurations')}</Text>} />;
 }
 
 type ClientConfigErrorProps = {
@@ -27,7 +28,7 @@ export function ClientConfigError({ error, retry, ignore }: ClientConfigErrorPro
         <Dialog>
           <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
             <Box direction="Column" gap="100">
-              <Text>Failed to load client configuration file.</Text>
+              <Text>{t('Failed to load client configuration file.')}</Text>
               {typeof error === 'object' &&
                 error &&
                 'message' in error &&
@@ -39,12 +40,12 @@ export function ClientConfigError({ error, retry, ignore }: ClientConfigErrorPro
             </Box>
             <Button variant="Critical" onClick={retry}>
               <Text as="span" size="B400">
-                Retry
+                {t('Retry')}
               </Text>
             </Button>
             <Button variant="Critical" onClick={ignore} fill="Soft">
               <Text as="span" size="B400">
-                Continue
+                {t('Continue')}
               </Text>
             </Button>
           </Box>

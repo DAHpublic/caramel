@@ -32,6 +32,7 @@ import { stopPropagation } from '../../utils/keyboard';
 import { useClient } from '../../hooks/useClient';
 import { deleteJoinRooms } from '../../../client/syncWriter/utils';
 import { useAlive } from '../../hooks/useAlive';
+import { t } from '../../i18n';
 
 type LeaveSpacePromptProps = {
   roomId: string;
@@ -80,7 +81,7 @@ export function LeaveSpacePrompt({ roomId, onDone, onCancel }: LeaveSpacePromptP
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Leave Server</Text>
+                <Text size="H4">{t('Leave Server')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -88,10 +89,10 @@ export function LeaveSpacePrompt({ roomId, onDone, onCancel }: LeaveSpacePromptP
             </Header>
             <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
               <Box direction="Column" gap="200">
-                <Text priority="400">Are you sure you want to leave this space?</Text>
+                <Text priority="400">{t('Are you sure you want to leave this space?')}</Text>
                 {leaveState.status === AsyncStatus.Error && (
                   <Text style={{ color: color.Critical.Main }} size="T300">
-                    Failed to leave space! {leaveState.error.message}
+                    {t('Failed to leave space!')} {leaveState.error.message}
                   </Text>
                 )}
               </Box>

@@ -17,6 +17,7 @@ import { rEncryptedFile, rInfo, rThumbnailInfo } from '../../../../client/reader
 import { Image } from '../../media';
 import { useClient } from '../../../hooks/useClient';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
+import { t } from '../../../i18n';
 
 export type ThumbnailContentProps = {
   info: object;
@@ -33,7 +34,7 @@ export function ThumbnailContent({ info }: ThumbnailContentProps) {
       const mimeType = rThumbnailInfo.mimetype(thumbInfo);
 
       if (typeof thumbMxcUrl !== 'string' || typeof mimeType !== 'string') {
-        throw new Error('Failed to load thumbnail');
+        throw new Error(t('Failed to load thumbnail'));
       }
 
       const mediaUrl = mxcToHttp(ct.session.baseUrl, thumbMxcUrl, useAuthentication).url();
@@ -53,6 +54,6 @@ export function ThumbnailContent({ info }: ThumbnailContentProps) {
   }, [loadThumbSrc]);
 
   return thumbSrcState.status === AsyncStatus.Success ? (
-    <Image alt="Thumbnail" title="Thumbnail" src={thumbSrcState.data} loading="lazy" />
+    <Image alt={t('Thumbnail')} title={t('Thumbnail')} src={thumbSrcState.data} loading="lazy" />
   ) : null;
 }

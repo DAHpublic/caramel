@@ -42,6 +42,7 @@ import { useClient } from '../../hooks/useClient';
 import { getIgnoredUsersContent, useIgnoredUsers } from '../../hooks/useIgnoredUsers';
 import { AccountDataType } from '../../../types/matrix/accountData';
 import { stopPropagation } from '../../utils/keyboard';
+import { t } from '../../i18n';
 
 type UserKickAlertProps = {
   reason?: string;
@@ -60,7 +61,7 @@ export function UserKickAlert({ reason, kickedBy, ts }: UserKickAlertProps) {
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Kicked User</Text>
+            <Text size="L400">{t('Kicked User')}</Text>
             {time && date && (
               <Text size="T200">
                 {date} {time}
@@ -79,7 +80,7 @@ export function UserKickAlert({ reason, kickedBy, ts }: UserKickAlertProps) {
                   Reason: <b>{reason}</b>
                 </>
               ) : (
-                <i>No Reason Provided.</i>
+                <i>{t('No Reason Provided.')}</i>
               )}
             </Text>
           </Box>
@@ -116,7 +117,7 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
 
       const [err] = await parseMatrixResp(resp);
       if (err) {
-        throw new Error(err.data.error ?? 'Unknown error.');
+        throw new Error(err.data.error ?? t('Unknown error.'));
       }
     }, [ct, roomId, userId])
   );
@@ -128,7 +129,7 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Banned User</Text>
+            <Text size="L400">{t('Banned User')}</Text>
             {time && date && (
               <Text size="T200">
                 {date} {time}
@@ -147,7 +148,7 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
                   Reason: <b>{reason}</b>
                 </>
               ) : (
-                <i>No Reason Provided.</i>
+                <i>{t('No Reason Provided.')}</i>
               )}
             </Text>
           </Box>
@@ -165,7 +166,7 @@ export function UserBanAlert({ userId, reason, canUnban, bannedBy, ts }: UserBan
               before={banning && <Spinner size="100" variant="Critical" fill="Solid" />}
               disabled={banning}
             >
-              <Text size="B300">Unban</Text>
+              <Text size="B300">{t('Unban')}</Text>
             </Button>
           )}
         </Box>
@@ -210,7 +211,7 @@ export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: User
       <SettingTile>
         <Box direction="Column" gap="200">
           <Box gap="200" justifyContent="SpaceBetween">
-            <Text size="L400">Invited User</Text>
+            <Text size="L400">{t('Invited User')}</Text>
             {time && date && (
               <Text size="T200">
                 {date} {time}
@@ -229,7 +230,7 @@ export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: User
                   Reason: <b>{reason}</b>
                 </>
               ) : (
-                <i>No Reason Provided.</i>
+                <i>{t('No Reason Provided.')}</i>
               )}
             </Text>
           </Box>
@@ -249,7 +250,7 @@ export function UserInviteAlert({ userId, reason, canKick, invitedBy, ts }: User
               before={kicking && <Spinner size="100" variant="Success" fill="Soft" />}
               disabled={kicking}
             >
-              <Text size="B300">Cancel Invite</Text>
+              <Text size="B300">{t('Cancel Invite')}</Text>
             </Button>
           )}
         </Box>
@@ -326,10 +327,10 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
   return (
     <Box direction="Column" gap="100">
       <Box grow="Yes" direction="Column" gap="100" style={{ padding: config.space.S100 }}>
-        <Text size="L400">Moderation</Text>
+        <Text size="L400">{t('Moderation')}</Text>
         <Input
           ref={reasonInputRef}
-          placeholder="Reason (Optional)"
+          placeholder={t('Reason (Optional)')}
           size="300"
           variant="Background"
           outlined
@@ -371,7 +372,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
             disabled={disabled}
           >
             <Text style={{ flexGrow: 1 }} size="B300">
-              Invite to Room
+              {t('Invite to Room')}
             </Text>
           </MenuItem>
         )}
@@ -393,7 +394,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
             disabled={disabled}
           >
             <Text style={{ flexGrow: 1 }} size="B300">
-              Kick from Room
+              {t('Kick from Room')}
             </Text>
           </MenuItem>
         )}
@@ -415,7 +416,7 @@ export function UserModeration({ userId, canKick, canBan, canInvite }: UserModer
             disabled={disabled}
           >
             <Text style={{ flexGrow: 1 }} size="B300">
-              Ban from Room
+              {t('Ban from Room')}
             </Text>
           </MenuItem>
         )}
@@ -504,7 +505,7 @@ export function OptionsButton({ userId, canBan, canInvite, canKick }: UserModera
                   disabled={ignoring}
                 >
                   <Text style={{ flexGrow: 1 }} size="B300">
-                    {ignored ? 'Unblock User' : 'Block User'}
+                    {ignored ? t('Unblock User') : t('Block User')}
                   </Text>
                 </MenuItem>
               </Box>

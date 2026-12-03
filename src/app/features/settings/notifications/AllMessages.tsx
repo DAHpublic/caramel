@@ -25,6 +25,7 @@ import {
 } from '../../../hooks/useNotificationMode';
 import { useClient } from '../../../hooks/useClient';
 import { useAccountData } from '../../../hooks/storage/useAccountData';
+import { t } from '../../../i18n';
 
 const getAllMessageDefaultRule = (
   ruleId: PushRuleId,
@@ -101,7 +102,7 @@ export function AllMessagesNotifications() {
   return (
     <Box direction="Column" gap="100">
       <Box alignItems="Center" justifyContent="SpaceBetween" gap="200">
-        <Text size="L400">All Messages</Text>
+        <Text size="L400">{t('All Messages')}</Text>
         <Box gap="100">
           <Text size="T200">Badge: </Text>
           <Badge radii="300" variant="Secondary" fill="Solid">
@@ -116,7 +117,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="1-to-1 Chats"
+          title={t('1-to-1 Chats')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher pushRules={pushRules} ruleId={PushRuleId.DM} oneToOne />
@@ -131,7 +132,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="1-to-1 Chats (Encrypted)"
+          title={t('1-to-1 Chats (Encrypted)')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher
@@ -151,7 +152,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Rooms"
+          title={t('Rooms')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher pushRules={pushRules} ruleId={PushRuleId.Message} />
@@ -166,7 +167,7 @@ export function AllMessagesNotifications() {
         gap="400"
       >
         <SettingTile
-          title="Rooms (Encrypted)"
+          title={t('Rooms (Encrypted)')}
           after={
             pushRules && (
               <AllMessagesModeSwitcher

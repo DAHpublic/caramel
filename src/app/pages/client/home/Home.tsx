@@ -84,6 +84,7 @@ import { useRoomsUnread } from '../../../state/hooks/unread';
 import { useRoomsLatestEvent } from '../../../hooks/useRoomsLatestEvent';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 import { UserPanel } from '../../../features/user-panel';
+import { t } from '../../../i18n';
 
 type HomeMenuProps = {
   requestClose: () => void;
@@ -115,7 +116,7 @@ const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(({ requestClose }, re
           aria-disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('Mark as Read')}
           </Text>
         </MenuItem>
       </Box>
@@ -140,7 +141,7 @@ function HomeHeader() {
         <Box alignItems="Center" grow="Yes" gap="300">
           <Box grow="Yes">
             <Text size="H4" truncate>
-              Home
+              {t('Home')}
             </Text>
           </Box>
           <Box>
@@ -184,19 +185,19 @@ function HomeEmpty() {
         icon={<Icon size="600" src={Icons.Hash} />}
         title={
           <Text size="H5" align="Center">
-            No Rooms
+            {t('No Rooms')}
           </Text>
         }
         content={
           <Text size="T300" align="Center">
-            You do not have any rooms yet.
+            {t('You do not have any rooms yet.')}
           </Text>
         }
         options={
           <>
             <Button onClick={() => navigate(getHomeCreatePath())} variant="Secondary" size="300">
               <Text size="B300" truncate>
-                Create Room
+                {t('Create Room')}
               </Text>
             </Button>
             <Button
@@ -206,7 +207,7 @@ function HomeEmpty() {
               size="300"
             >
               <Text size="B300" truncate>
-                Explore Community Rooms
+                {t('Explore Community Rooms')}
               </Text>
             </Button>
           </>
@@ -302,7 +303,7 @@ export function Home() {
                       </Avatar>
                       <Box as="span" grow="Yes">
                         <Text as="span" size="Inherit" truncate>
-                          Create Room
+                          {t('Create Room')}
                         </Text>
                       </Box>
                     </Box>
@@ -321,7 +322,7 @@ export function Home() {
                             </Avatar>
                             <Box as="span" grow="Yes">
                               <Text as="span" size="Inherit" truncate>
-                                Join with Address
+                                {t('Join with Address')}
                               </Text>
                             </Box>
                           </Box>
@@ -356,7 +357,7 @@ export function Home() {
                       </Avatar>
                       <Box as="span" grow="Yes">
                         <Text as="span" size="Inherit" truncate>
-                          Message Search
+                          {t('Message Search')}
                         </Text>
                       </Box>
                     </Box>
@@ -371,7 +372,7 @@ export function Home() {
                   data-category-id={DEFAULT_CATEGORY_ID}
                   onClick={handleCategoryClick}
                 >
-                  Rooms
+                  {t('Rooms')}
                 </RoomNavCategoryButton>
               </NavCategoryHeader>
               <div

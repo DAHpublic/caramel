@@ -28,6 +28,7 @@ import { useSupportedUIAFlows, useUIACompleted, useUIAFlow } from '../hooks/useU
 import { UIAFlowOverlay } from './UIAFlowOverlay';
 import { OAuthStage, PasswordStage, SSOStage } from './uia-stages';
 import { useClient } from '../hooks/useClient';
+import { t } from '../i18n';
 
 export const SUPPORTED_IN_APP_UIA_STAGES = [AuthType.Password, AuthType.Sso, AuthType.OAuth];
 
@@ -106,7 +107,7 @@ function UIAFlowPicker({
               size="500"
             >
               <Box grow="Yes">
-                <Text size="H4">Authentication</Text>
+                <Text size="H4">{t('Authentication')}</Text>
               </Box>
               <IconButton size="300" onClick={onCancel} radii="300">
                 <Icon src={Icons.Cross} />
@@ -119,13 +120,15 @@ function UIAFlowPicker({
               gap="400"
             >
               <Box direction="Column" gap="400">
-                <Text size="T200">Choose an authentication method to perform this action.</Text>
+                <Text size="T200">
+                  {t('Choose an authentication method to perform this action.')}
+                </Text>
               </Box>
               <Box direction="Column" gap="200">
                 {passwordFlow && (
                   <Button variant="Primary" type="button" onClick={() => onSelect(passwordFlow)}>
                     <Text as="span" size="B400">
-                      Continue with Password
+                      {t('Continue with Password')}
                     </Text>
                   </Button>
                 )}
@@ -137,7 +140,7 @@ function UIAFlowPicker({
                     onClick={() => onSelect(ssoFlow)}
                   >
                     <Text as="span" size="B400">
-                      Continue with SSO
+                      {t('Continue with SSO')}
                     </Text>
                   </Button>
                 )}

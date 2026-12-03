@@ -93,13 +93,14 @@ import { useMediaAuthentication } from '../../../hooks/useMediaAuthentication';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { getMxIdLocalPart } from '../../../utils/matrix';
 import { getMemberSort } from '../../../hooks/useMemberSort';
+import { t } from '../../../i18n';
 
 const useTypeFilter = () => {
   const typeFilter: { label: string; types: string[] }[] = useMemo(
     () => [
       { label: 'Members', types: ['m.room.member'] },
       {
-        label: 'Room details',
+        label: t('Room details'),
         types: ['m.room.name', 'm.room.topic', 'm.room.avatar', 'm.room.canonical_alias'],
       },
       { label: 'Permissions', types: ['m.room.power_levels'] },
@@ -113,8 +114,8 @@ const useTypeFilter = () => {
           'm.room.server_acl',
         ],
       },
-      { label: 'Pinned messages', types: ['m.room.pinned_events'] },
-      { label: 'Removed messages', types: ['m.room.redaction'] },
+      { label: t('Pinned messages'), types: ['m.room.pinned_events'] },
+      { label: t('Removed messages'), types: ['m.room.redaction'] },
       { label: 'Spaces', types: ['m.space.child', 'm.space.parent'] },
       { label: 'Created & upgraded', types: ['m.room.create', 'm.room.tombstone'] },
     ],
@@ -171,7 +172,7 @@ function FilterChip({ title, icon, label, options, onClear }: FilterChipProps) {
                   {count > 0 && (
                     <Chip onClick={onClear} variant="Critical" radii="Pill" outlined>
                       <Text as="span" size="L400">
-                        Clear
+                        {t('Clear')}
                       </Text>
                     </Chip>
                   )}
@@ -315,7 +316,7 @@ function SenderFilterChip({
         }
       >
         <Text as="span" size="L400">
-          By User
+          {t('By User')}
         </Text>
       </Chip>
       {anchor && (
@@ -337,7 +338,7 @@ function SenderFilterChip({
             >
               <Menu>
                 <Box style={{ padding: config.space.S200 }} direction="Column" gap="100">
-                  <Text size="L400">Members</Text>
+                  <Text size="L400">{t('Members')}</Text>
                   <Box grow="Yes" direction="Column" gap="100">
                     <Input
                       before={<Icon size="50" src={Icons.Search} />}
@@ -345,7 +346,7 @@ function SenderFilterChip({
                       variant="Background"
                       radii="300"
                       outlined
-                      placeholder="Search"
+                      placeholder={t('Search')}
                       onChange={handleInputChange}
                       style={{ paddingRight: config.space.S200 }}
                       after={
@@ -383,7 +384,7 @@ function SenderFilterChip({
                     >
                       {vItems.length === 0 ? (
                         <Text style={{ padding: config.space.S400 }} size="L400" align="Center">
-                          No Members
+                          {t('No Members')}
                         </Text>
                       ) : (
                         vItems.map((vItem) => {
@@ -492,14 +493,14 @@ function ActivityFilter({ types, onTypesChange, senders, onSendersChange }: Acti
   const typeFilter = useTypeFilter();
 
   const typeOptions: FilterOption[] = typeFilter.map((group) => {
-    const selected = group.types.every((t) => types?.includes(t));
+    const selected = group.types.every((type) => types?.includes(type));
     return {
       id: group.label,
       label: group.label,
       selected,
       onToggle: () => {
         const next = new Set(types);
-        group.types.forEach((t) => (selected ? next.delete(t) : next.add(t)));
+        group.types.forEach((type) => (selected ? next.delete(type) : next.add(type)));
         onTypesChange(next.size > 0 ? Array.from(next) : undefined);
       },
     };
@@ -507,12 +508,12 @@ function ActivityFilter({ types, onTypesChange, senders, onSendersChange }: Acti
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Filter</Text>
+      <Text size="L400">{t('Filter')}</Text>
       <Box gap="200">
         <FilterChip
-          title="Activity Types"
+          title={t('Activity Types')}
           icon={Icons.Filter}
-          label="By Type"
+          label={t('By Type')}
           options={typeOptions}
           onClear={() => onTypesChange(undefined)}
         />
@@ -598,7 +599,7 @@ export function Activity({ initialSenders, requestClose }: ActivityProps) {
         <Box grow="Yes" gap="200">
           <Box grow="Yes" alignItems="Center" gap="200">
             <Text size="H3" truncate>
-              Activity
+              {t('Activity')}
             </Text>
           </Box>
           <Box shrink="No">

@@ -17,6 +17,7 @@ import {
   useSetRoomNotificationPreference,
 } from '../hooks/useRoomsNotificationPreferences';
 import { AsyncStatus } from '../hooks/useAsyncCallback';
+import { t } from '../i18n';
 
 const useRoomNotificationModes = (): RoomNotificationMode[] =>
   useMemo(
@@ -33,7 +34,7 @@ const useRoomNotificationModeStr = (): Record<RoomNotificationMode, string> =>
   useMemo(
     () => ({
       [RoomNotificationMode.Unset]: 'Default',
-      [RoomNotificationMode.AllMessages]: 'All Messages',
+      [RoomNotificationMode.AllMessages]: t('All Messages'),
       [RoomNotificationMode.SpecialMessages]: 'Mention & Keywords',
       [RoomNotificationMode.Mute]: 'Mute',
     }),

@@ -96,6 +96,7 @@ import { MemberChangeType, RoomMembersAPI } from '../../../hooks/useRoomMembers'
 import { useRoomCreators } from '../../../hooks/useRoomCreators';
 import { usePowerLevelsContext } from '../../../hooks/usePowerLevels';
 import { useCanMessage } from '../hooks/useCanMessage';
+import { t } from '../../../i18n';
 
 export type ReactionHandler = (keyOrMxc: string, shortcode: string) => void;
 
@@ -191,7 +192,7 @@ export const MessageAllReactionItem = as<
         aria-pressed={open}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          View Reactions
+          {t('View Reactions')}
         </Text>
       </MenuItem>
     </>
@@ -241,7 +242,7 @@ export const MessageReadReceiptItem = as<
         aria-pressed={open}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          Read Receipts
+          {t('Read Receipts')}
         </Text>
       </MenuItem>
     </>
@@ -329,7 +330,7 @@ export const MessageSourceCodeItem = as<
         aria-pressed={!!sourceText}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          View Source
+          {t('View Source')}
         </Text>
       </MenuItem>
     </>
@@ -366,7 +367,7 @@ export const MessageCopyLinkItem = as<
       ref={ref}
     >
       <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-        Copy Link
+        {t('Copy Link')}
       </Text>
     </MenuItem>
   );
@@ -410,7 +411,7 @@ export const MessagePinItem = as<
       ref={ref}
     >
       <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-        {isPinned ? 'Unpin Message' : 'Pin Message'}
+        {isPinned ? t('Unpin Message') : t('Pin Message')}
       </Text>
     </MenuItem>
   );
@@ -489,7 +490,7 @@ export const MessageDeleteItem = as<
                 size="500"
               >
                 <Box grow="Yes">
-                  <Text size="H4">Delete Message</Text>
+                  <Text size="H4">{t('Delete Message')}</Text>
                 </Box>
                 <IconButton size="300" onClick={handleClose} radii="300">
                   <Icon src={Icons.Cross} />
@@ -503,11 +504,15 @@ export const MessageDeleteItem = as<
                 gap="400"
               >
                 <Text priority="400">
-                  This action is irreversible! Are you sure that you want to delete this message?
+                  {t(
+                    t(
+                      'This action is irreversible! Are you sure that you want to delete this message?'
+                    )
+                  )}
                 </Text>
                 <Box direction="Column" gap="100">
                   <Text size="L400">
-                    Reason{' '}
+                    {t('Reason')}{' '}
                     <Text as="span" size="T200">
                       (optional)
                     </Text>
@@ -515,7 +520,7 @@ export const MessageDeleteItem = as<
                   <Input name="reasonInput" variant="Background" />
                   {deleteState.status === AsyncStatus.Error && (
                     <Text style={{ color: color.Critical.Main }} size="T300">
-                      Failed to delete message! Please try again.
+                      {t('Failed to delete message! Please try again.')}
                     </Text>
                   )}
                 </Box>
@@ -550,7 +555,7 @@ export const MessageDeleteItem = as<
         ref={ref}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          Delete
+          {t('Delete')}
         </Text>
       </Button>
     </>
@@ -601,7 +606,7 @@ export const MessageReportItem = as<
     const reasonInput = target?.reasonInput as HTMLInputElement | undefined;
     const reason = reasonInput && reasonInput.value.trim();
     if (reasonInput) reasonInput.value = '';
-    reportMessage(reason ? -100 : -50, reason || 'No reason provided');
+    reportMessage(reason ? -100 : -50, reason || t('No reason provided'));
   };
 
   const handleClose = () => {
@@ -631,7 +636,7 @@ export const MessageReportItem = as<
                 size="500"
               >
                 <Box grow="Yes">
-                  <Text size="H4">Report Message</Text>
+                  <Text size="H4">{t('Report Message')}</Text>
                 </Box>
                 <IconButton size="300" onClick={handleClose} radii="300">
                   <Icon src={Icons.Cross} />
@@ -645,20 +650,23 @@ export const MessageReportItem = as<
                 gap="400"
               >
                 <Text priority="400">
-                  Report this message to server, which may then notify the appropriate people to
-                  take action.
+                  {t(
+                    t(
+                      'Report this message to server, which may then notify the appropriate people to take action.'
+                    )
+                  )}
                 </Text>
                 <Box direction="Column" gap="100">
-                  <Text size="L400">Reason</Text>
+                  <Text size="L400">{t('Reason')}</Text>
                   <Input name="reasonInput" variant="Background" required />
                   {reportState.status === AsyncStatus.Error && (
                     <Text style={{ color: color.Critical.Main }} size="T300">
-                      Failed to report message! Please try again.
+                      {t('Failed to report message! Please try again.')}
                     </Text>
                   )}
                   {reportState.status === AsyncStatus.Success && (
                     <Text style={{ color: color.Success.Main }} size="T300">
-                      Message has been reported to server.
+                      {t('Message has been reported to server.')}
                     </Text>
                   )}
                 </Box>
@@ -696,7 +704,7 @@ export const MessageReportItem = as<
         ref={ref}
       >
         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-          Report
+          {t('Report')}
         </Text>
       </Button>
     </>
@@ -720,25 +728,25 @@ export function MemberChangeBadge({
 
   switch (memberChange) {
     case 'kick':
-      text = 'Kicked';
+      text = t('Kicked');
       iconSrc = Icons.ArrowLeft;
       variant = 'Warning';
       break;
 
     case 'leave':
-      text = 'Left';
+      text = t('Left');
       iconSrc = Icons.ArrowLeft;
       variant = 'Secondary';
       break;
 
     case 'ban':
-      text = 'Banned';
+      text = t('Banned');
       iconSrc = Icons.NoEntry;
       variant = 'Critical';
       break;
 
     case 'invite':
-      text = 'Invited';
+      text = t('Invited');
       iconSrc = Icons.Mail;
       variant = 'Success';
       break;
@@ -755,21 +763,21 @@ export function MemberChangeBadge({
       break;
     case 'nameChange':
       if (isNewChange) {
-        text = 'Name Changed';
+        text = t('Name Changed');
         iconSrc = Icons.Mention;
         variant = 'Primary';
       }
       break;
     case 'avatarChange':
       if (isNewChange) {
-        text = 'Avatar Changed';
+        text = t('Avatar Changed');
         iconSrc = Icons.Photo;
         variant = 'Primary';
       }
       break;
     case 'profileChange':
       if (isNewChange) {
-        text = 'Profile Changed';
+        text = t('Profile Changed');
         iconSrc = Icons.User;
         variant = 'Primary';
       }
@@ -1317,7 +1325,7 @@ export const Message = as<'div', MessageProps>(
                         onClick={handleAddReactions}
                       >
                         <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-                          Add Reaction
+                          {t('Add Reaction')}
                         </Text>
                       </MenuItem>
                     )}
@@ -1338,7 +1346,7 @@ export const Message = as<'div', MessageProps>(
                           }}
                         >
                           <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
-                            Reply
+                            {t('Reply')}
                           </Text>
                         </MenuItem>
                         {canThread && (
@@ -1358,7 +1366,7 @@ export const Message = as<'div', MessageProps>(
                               size="T300"
                               truncate
                             >
-                              Reply in Thread
+                              {t('Reply in Thread')}
                             </Text>
                           </MenuItem>
                         )}
@@ -1380,7 +1388,7 @@ export const Message = as<'div', MessageProps>(
                                 size="T300"
                                 truncate
                               >
-                                Edit Message
+                                {t('Edit Message')}
                               </Text>
                             </MenuItem>
                           </EditButtonHost>

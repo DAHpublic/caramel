@@ -14,6 +14,7 @@ import * as css from './styles.css';
 import { PickerColumn } from './PickerColumn';
 import { hour12to24, hour24to12, hoursToMs, inSameDay, minutesToMs } from '../../utils/time';
 import { useSetting } from '../../state/hooks/settings';
+import { t } from '../../i18n';
 
 type TimePickerProps = {
   min: number;
@@ -70,7 +71,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     return (
       <Menu className={css.PickerMenu} ref={ref}>
         <Box direction="Row" gap="200" className={css.PickerContainer}>
-          <PickerColumn title="Hour">
+          <PickerColumn title={t('Hour')}>
             {hour24Clock
               ? Array.from(Array(24).keys()).map((hour) => (
                   <Chip
@@ -109,7 +110,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     </Chip>
                   ))}
           </PickerColumn>
-          <PickerColumn title="Minutes">
+          <PickerColumn title={t('Minutes')}>
             {Array.from(Array(60).keys()).map((minute) => (
               <Chip
                 key={minute}
@@ -129,7 +130,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             ))}
           </PickerColumn>
           {!hour24Clock && (
-            <PickerColumn title="Period">
+            <PickerColumn title={t('Period')}>
               <Chip
                 size="500"
                 variant={!selectedPM ? 'Primary' : 'SurfaceVariant'}

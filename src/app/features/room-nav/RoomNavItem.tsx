@@ -68,6 +68,7 @@ import { getJoinRoomStateId } from '../../../client/storage/collections';
 import { isCallRoom } from '../../utils/room';
 import { VoiceChannelMembers } from './VoiceChannelMembers';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
+import { t } from '../../i18n';
 
 type RoomNavItemMenuProps = {
   roomId: string;
@@ -134,7 +135,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('Mark as Read')}
             </Text>
           </MenuItem>
           <RoomNotificationModeSwitcher roomId={roomId} value={notificationMode}>
@@ -153,7 +154,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
                 onClick={handleOpen}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Notifications
+                  {t('Notifications')}
                 </Text>
               </MenuItem>
             )}
@@ -172,7 +173,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             disabled={!canInvite}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Invite
+              {t('Invite')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -182,7 +183,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Copy Link
+              {t('Copy Link')}
             </Text>
           </MenuItem>
           <MenuItem
@@ -192,7 +193,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Room Settings
+              {t('Room Settings')}
             </Text>
           </MenuItem>
         </Box>
@@ -211,7 +212,7 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
                   aria-pressed={promptLeave}
                 >
                   <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                    Leave Room
+                    {t('Leave Room')}
                   </Text>
                 </MenuItem>
                 {promptLeave && (
@@ -237,7 +238,7 @@ function CallChatToggle() {
     <IconButton
       onClick={() => setChat(!chat)}
       aria-pressed={chat}
-      aria-label="Toggle Chat"
+      aria-label={t('Toggle Chat')}
       variant="Background"
       fill="None"
       size="300"
@@ -470,7 +471,7 @@ export function RoomNavItem({
                 onClick={handleOpenMenu}
                 aria-pressed={!!menuAnchor}
                 aria-controls={`menu-${roomId}`}
-                aria-label="More Options"
+                aria-label={t('More Options')}
                 variant="Background"
                 fill="None"
                 size="300"

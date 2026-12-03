@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { useMemo } from 'react';
 import { MessageSpacing } from '../state/settings';
+import { t } from '../i18n';
 
 export type MessageSpacingItem = {
   name: string;
@@ -20,27 +21,27 @@ export const useMessageSpacingItems = (): MessageSpacingItem[] =>
     () => [
       {
         spacing: '0',
-        name: 'None',
+        name: t('None'),
       },
       {
         spacing: '100',
-        name: 'Ultra Small',
+        name: t('Ultra Small'),
       },
       {
         spacing: '200',
-        name: 'Extra Small',
+        name: t('Extra Small'),
       },
       {
         spacing: '300',
-        name: 'Small',
+        name: t('Small'),
       },
       {
         spacing: '400',
-        name: 'Normal',
+        name: t('Normal'),
       },
       {
         spacing: '500',
-        name: 'Large',
+        name: t('Large'),
       },
     ],
     []

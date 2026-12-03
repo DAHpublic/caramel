@@ -43,12 +43,13 @@ import { useClient } from '../../../hooks/useClient';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
 import { TextViewer } from '../../text-viewer';
 import { PdfViewer } from '../../Pdf-viewer';
+import { t } from '../../../i18n';
 
 const renderErrorButton = (retry: () => void, text: string) => (
   <TooltipProvider
     tooltip={
       <Tooltip variant="Critical">
-        <Text>Failed to load file!</Text>
+        <Text>{t('Failed to load file!')}</Text>
       </Tooltip>
     }
     position="Top"
@@ -87,7 +88,7 @@ function PreviewIconButton({
       position="Top"
       tooltip={
         <Tooltip variant={error ? 'Critical' : undefined}>
-          <Text size="T200">{error ? 'Failed to load file! Retry' : 'Preview'}</Text>
+          <Text size="T200">{error ? t('Failed to load file! Retry') : t('Preview')}</Text>
         </Tooltip>
       }
     >
@@ -99,7 +100,7 @@ function PreviewIconButton({
           variant={error ? 'Critical' : 'SurfaceVariant'}
           disabled={loading}
           onClick={onClick}
-          aria-label="Preview"
+          aria-label={t('Preview')}
         >
           {loading ? (
             <Spinner size="100" variant="Secondary" />
@@ -184,11 +185,11 @@ export function ReadTextFile({ body, mimeType, url, encInfo, compact }: ReadText
       )}
       {!compact &&
         textState.status === AsyncStatus.Error &&
-        renderErrorButton(loadText, 'Open File')}
+        renderErrorButton(loadText, t('Open File'))}
       {!compact && textState.status !== AsyncStatus.Error && (
         <Button
           variant="Secondary"
-          fill="Solid"
+          fill="Soft"
           radii="300"
           size="400"
           onClick={() =>
@@ -197,14 +198,14 @@ export function ReadTextFile({ body, mimeType, url, encInfo, compact }: ReadText
           disabled={textState.status === AsyncStatus.Loading}
           before={
             textState.status === AsyncStatus.Loading ? (
-              <Spinner fill="Solid" size="100" variant="Secondary" />
+              <Spinner fill="Soft" size="100" variant="Secondary" />
             ) : (
               <Icon size="100" src={Icons.ArrowRight} filled />
             )
           }
         >
           <Text size="B400" truncate>
-            Open File
+            {t('Open File')}
           </Text>
         </Button>
       )}
@@ -272,25 +273,27 @@ export function ReadPdfFile({ body, mimeType, url, encInfo, compact }: ReadPdfFi
           onClick={() => (pdfState.status === AsyncStatus.Success ? setPdfViewer(true) : loadPdf())}
         />
       )}
-      {!compact && pdfState.status === AsyncStatus.Error && renderErrorButton(loadPdf, 'Open PDF')}
+      {!compact &&
+        pdfState.status === AsyncStatus.Error &&
+        renderErrorButton(loadPdf, t('Open PDF'))}
       {!compact && pdfState.status !== AsyncStatus.Error && (
         <Button
           variant="Secondary"
-          fill="Solid"
+          fill="Soft"
           radii="300"
           size="400"
           onClick={() => (pdfState.status === AsyncStatus.Success ? setPdfViewer(true) : loadPdf())}
           disabled={pdfState.status === AsyncStatus.Loading}
           before={
             pdfState.status === AsyncStatus.Loading ? (
-              <Spinner fill="Solid" size="100" variant="Secondary" />
+              <Spinner fill="Soft" size="100" variant="Secondary" />
             ) : (
               <Icon size="100" src={Icons.ArrowRight} filled />
             )
           }
         >
           <Text size="B400" truncate>
-            Open PDF
+            {t('Open PDF')}
           </Text>
         </Button>
       )}
@@ -325,7 +328,10 @@ export function DownloadFile({ body, mimeType, url, info, encInfo }: DownloadFil
   );
 
   return downloadState.status === AsyncStatus.Error ? (
-    renderErrorButton(download, `Retry Download (${bytesToSize(info.size ?? 0)})`)
+    renderErrorButton(
+      download,
+      t('Retry Download ({{size}})', { size: bytesToSize(info.size ?? 0) })
+    )
   ) : (
     <Button
       variant="Secondary"
@@ -346,7 +352,9 @@ export function DownloadFile({ body, mimeType, url, info, encInfo }: DownloadFil
         )
       }
     >
-      <Text size="B400" truncate>{`Download (${bytesToSize(info.size ?? 0)})`}</Text>
+      <Text size="B400" truncate>
+        {t('Download ({{size}})', { size: bytesToSize(info.size ?? 0) })}
+      </Text>
     </Button>
   );
 }

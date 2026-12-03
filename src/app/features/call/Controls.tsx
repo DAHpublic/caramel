@@ -13,6 +13,7 @@ import { useAtom } from 'jotai';
 import * as css from './styles.css';
 import { callChatAtom } from '../../state/callEmbed';
 import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
+import { t } from '../../i18n';
 
 export function ControlDivider() {
   return (
@@ -27,14 +28,14 @@ type MicrophoneButtonProps = {
 export function MicrophoneButton({ enabled, onToggle }: MicrophoneButtonProps) {
   const [micState, toggleMic] = useAsyncCallback(onToggle);
   const loading = micState.status === AsyncStatus.Loading;
-  
+
   return (
     <TooltipProvider
       position="Top"
       delay={500}
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Turn Off Microphone' : 'Turn On Microphone'}</Text>
+          <Text size="T200">{enabled ? t('Turn Off Microphone') : t('Turn On Microphone')}</Text>
         </Tooltip>
       }
     >
@@ -67,7 +68,7 @@ export function SoundButton({ enabled, onToggle }: SoundButtonProps) {
       delay={500}
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Turn Off Sound' : 'Turn On Sound'}</Text>
+          <Text size="T200">{enabled ? t('Turn Off Sound') : t('Turn On Sound')}</Text>
         </Tooltip>
       }
     >
@@ -106,7 +107,7 @@ export function VideoButton({ enabled, onToggle }: VideoButtonProps) {
       delay={500}
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Stop Camera' : 'Start Camera'}</Text>
+          <Text size="T200">{enabled ? t('Stop Camera') : t('Start Camera')}</Text>
         </Tooltip>
       }
     >
@@ -143,7 +144,7 @@ export function ScreenShareButton({ enabled, onToggle }: ScreenShareButtonProps)
       delay={500}
       tooltip={
         <Tooltip>
-          <Text size="T200">{enabled ? 'Stop Screenshare' : 'Start Screenshare'}</Text>
+          <Text size="T200">{enabled ? t('Stop Screenshare') : t('Start Screenshare')}</Text>
         </Tooltip>
       }
     >
@@ -173,7 +174,7 @@ export function ChatButton() {
       delay={500}
       tooltip={
         <Tooltip>
-          <Text size="T200">{chat ? 'Close Chat' : 'Open Chat'}</Text>
+          <Text size="T200">{chat ? t('Close Chat') : t('Open Chat')}</Text>
         </Tooltip>
       }
     >

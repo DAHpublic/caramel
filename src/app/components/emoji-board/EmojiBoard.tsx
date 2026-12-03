@@ -63,6 +63,7 @@ import { useClient } from '../../hooks/useClient';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { GetRoomNameCallback, useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { mxcToHttp } from '../../../client/mxcToHttp';
+import { t } from '../../i18n';
 
 const RECENT_GROUP_ID = 'recent_group';
 const SEARCH_GROUP_ID = 'search_group';
@@ -101,7 +102,7 @@ const useGroups = (
 
     imagePacks.forEach((pack) => {
       let label = pack.meta.name;
-      if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+      if (!label) label = isUserId(pack.id) ? t('Personal Pack') : getRoomName(pack.id);
 
       g.push({
         id: pack.id,
@@ -129,7 +130,7 @@ const useGroups = (
 
     imagePacks.forEach((pack) => {
       let label = pack.meta.name;
-      if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+      if (!label) label = isUserId(pack.id) ? t('Personal Pack') : getRoomName(pack.id);
 
       g.push({
         id: pack.id,
@@ -190,7 +191,7 @@ function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: 
         <GroupIcon
           active={activeGroupId === RECENT_GROUP_ID}
           id={RECENT_GROUP_ID}
-          label="Recent"
+          label={t('Recent')}
           icon={Icons.RecentClock}
           onClick={handleScrollToGroup}
         />
@@ -200,7 +201,7 @@ function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: 
           <SidebarDivider />
           {packs.map((pack) => {
             let label = pack.meta.name;
-            if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+            if (!label) label = isUserId(pack.id) ? t('Personal Pack') : getRoomName(pack.id);
 
             const avatarMxc = pack.getAvatarUrl(usage);
             const url = avatarMxc
@@ -212,7 +213,7 @@ function EmojiSidebar({ activeGroupAtom, packs, onScrollToGroup, getRoomName }: 
                 key={pack.id}
                 active={activeGroupId === pack.id}
                 id={pack.id}
-                label={label ?? 'Unknown Pack'}
+                label={label ?? t('Unknown Pack')}
                 url={url}
                 onClick={handleScrollToGroup}
               />
@@ -271,7 +272,7 @@ function StickerSidebar({
       <SidebarStack>
         {packs.map((pack) => {
           let label = pack.meta.name;
-          if (!label) label = isUserId(pack.id) ? 'Personal Pack' : getRoomName(pack.id);
+          if (!label) label = isUserId(pack.id) ? t('Personal Pack') : getRoomName(pack.id);
 
           const avatarMxc = pack.getAvatarUrl(usage);
           const url = avatarMxc
@@ -283,7 +284,7 @@ function StickerSidebar({
               key={pack.id}
               active={activeGroupId === pack.id}
               id={pack.id}
-              label={label ?? 'Unknown Pack'}
+              label={label ?? t('Unknown Pack')}
               url={url}
               onClick={handleScrollToGroup}
             />
@@ -557,7 +558,7 @@ export function EmojiBoard({
               {searchedItems && (
                 <EmojiGroup
                   id={SEARCH_GROUP_ID}
-                  label={searchedItems.length ? 'Search Results' : 'No Results found'}
+                  label={searchedItems.length ? t('Search Results') : t('No Results found')}
                 >
                   {searchedItems.map(renderItem)}
                 </EmojiGroup>

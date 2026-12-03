@@ -49,6 +49,7 @@ import { stopPropagation } from '../../utils/keyboard';
 import { GetRoomNameCallback } from '../../hooks/storage/useGetRoomName';
 import { useClient } from '../../hooks/useClient';
 import { RoomIcon } from '../../components/room-avatar';
+import { t } from '../../i18n';
 
 type OrderButtonProps = {
   order?: SearchEventOrder;
@@ -82,7 +83,7 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
         >
           <Menu variant="Surface">
             <Header size="300" variant="Surface" style={{ padding: `0 ${config.space.S300}` }}>
-              <Text size="L400">Sort by</Text>
+              <Text size="L400">{t('Sort by')}</Text>
             </Header>
             <Line variant="Surface" size="300" />
             <div style={{ padding: config.space.S100 }}>
@@ -93,7 +94,7 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
                 radii="300"
                 aria-pressed={!rankOrder}
               >
-                <Text size="T300">Recent</Text>
+                <Text size="T300">{t('Recent')}</Text>
               </MenuItem>
               <MenuItem
                 onClick={() => setOrder('rank')}
@@ -102,7 +103,7 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
                 radii="300"
                 aria-pressed={rankOrder}
               >
-                <Text size="T300">Relevance</Text>
+                <Text size="T300">{t('Relevance')}</Text>
               </MenuItem>
             </div>
           </Menu>
@@ -115,7 +116,11 @@ function OrderButton({ order, onChange }: OrderButtonProps) {
         after={<Icon size="50" src={Icons.Sort} />}
         onClick={handleOpenMenu}
       >
-        {rankOrder ? <Text size="T200">Relevance</Text> : <Text size="T200">Recent</Text>}
+        {rankOrder ? (
+          <Text size="T200">{t('Relevance')}</Text>
+        ) : (
+          <Text size="T200">{t('Recent')}</Text>
+        )}
       </Chip>
     </PopOut>
   );
@@ -231,7 +236,7 @@ function SelectRoomButton({
                 gap="100"
                 style={{ padding: config.space.S200, paddingBottom: 0 }}
               >
-                <Text size="L400">Search</Text>
+                <Text size="L400">{t('Search')}</Text>
                 <Input
                   onChange={handleSearchChange}
                   size="300"
@@ -254,11 +259,11 @@ function SelectRoomButton({
                     paddingRight: 0,
                   }}
                 >
-                  {!searchResult && <Text size="L400">Rooms</Text>}
+                  {!searchResult && <Text size="L400">{t('Rooms')}</Text>}
                   {searchResult && <Text size="L400">{`Rooms for "${searchResult.query}"`}</Text>}
                   {searchResult && searchResult.items.length === 0 && (
                     <Text style={{ padding: config.space.S400 }} size="T300" align="Center">
-                      No match found!
+                      {t('No match found!')}
                     </Text>
                   )}
                   <div
@@ -310,7 +315,7 @@ function SelectRoomButton({
                   {localSelected && localSelected.length > 0 ? (
                     <Text size="B300">Save ({localSelected.length})</Text>
                   ) : (
-                    <Text size="B300">Save</Text>
+                    <Text size="B300">{t('Save')}</Text>
                   )}
                 </Button>
                 <Button
@@ -321,7 +326,7 @@ function SelectRoomButton({
                   onClick={handleDeselectAll}
                   disabled={!localSelected || localSelected.length === 0}
                 >
-                  <Text size="B300">Deselect All</Text>
+                  <Text size="B300">{t('Deselect All')}</Text>
                 </Button>
               </Box>
             </Box>
@@ -335,7 +340,7 @@ function SelectRoomButton({
         radii="Pill"
         before={<Icon size="100" src={Icons.PlusCircle} />}
       >
-        <Text size="T200">Select Rooms</Text>
+        <Text size="T200">{t('Select Rooms')}</Text>
       </Chip>
     </PopOut>
   );
@@ -369,7 +374,7 @@ export function SearchFilters({
 
   return (
     <Box direction="Column" gap="100">
-      <Text size="L400">Filter</Text>
+      <Text size="L400">{t('Filter')}</Text>
       <Box gap="200" wrap="Wrap">
         <Chip
           variant={!global ? 'Success' : 'Surface'}
@@ -388,7 +393,7 @@ export function SearchFilters({
             outlined
             onClick={() => onGlobalChange(true)}
           >
-            <Text size="T200">Global</Text>
+            <Text size="T200">{t('Global')}</Text>
           </Chip>
         )}
         <Line

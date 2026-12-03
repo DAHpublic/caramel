@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import React from 'react';
 import { Box, toRem, config, Icons, Icon, Text } from 'folds';
+import { t } from '../../../i18n';
 
 export function NoStickerPacks() {
   return (
@@ -21,9 +22,9 @@ export function NoStickerPacks() {
     >
       <Icon size="600" src={Icons.Sticker} />
       <Box direction="Inherit">
-        <Text align="Center">No Sticker Packs!</Text>
+        <Text align="Center">{t('No Sticker Packs!')}</Text>
         <Text priority="300" align="Center" size="T200">
-          Add stickers from user, room or space settings.
+          {t('Add stickers from user, room or space settings.')}
         </Text>
       </Box>
     </Box>

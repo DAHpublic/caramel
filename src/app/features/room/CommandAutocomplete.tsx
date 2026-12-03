@@ -21,6 +21,7 @@ import {
 import { UseAsyncSearchOptions, useAsyncSearch } from '../../hooks/useAsyncSearch';
 import { useKeyDown } from '../../hooks/useKeyDown';
 import { onTabPress } from '../../utils/keyboard';
+import { t } from '../../i18n';
 
 type CommandAutoCompleteHandler = (commandName: string) => void;
 
@@ -79,7 +80,7 @@ export function CommandAutocomplete({
     <AutocompleteMenu
       headerContent={
         <Box grow="Yes" direction="Row" gap="200" justifyContent="SpaceBetween">
-          <Text size="L400">Commands</Text>
+          <Text size="L400">{t('Commands')}</Text>
         </Box>
       }
       requestClose={requestClose}

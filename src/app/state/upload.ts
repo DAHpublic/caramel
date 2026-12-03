@@ -16,6 +16,7 @@ import { useThrottle } from '../hooks/useThrottle';
 import { UploadContent } from '../utils/matrix';
 import { getAuthUploadRequest, UploadProgress } from '../../client/request';
 import { useClient } from '../hooks/useClient';
+import { t } from '../i18n';
 
 export enum UploadStatus {
   Idle = 'idle',
@@ -151,7 +152,7 @@ export const useBindUploadAtom = (uploadAtom: UploadAtom, hideFilename?: boolean
           setUpload({ error: anyError });
           return;
         }
-        setUpload({ error: new Error('Unknown Error') });
+        setUpload({ error: new Error(t('Unknown Error')) });
       });
 
     setUpload({ abortController });

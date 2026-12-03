@@ -14,6 +14,7 @@ import { MemberPowerTag, StateEventType } from '../../types/matrix/room';
 import { getJoinRoomStateId, JoinRoomStateObject } from '../../client/storage/collections';
 import { useClient } from './useClient';
 import { useObservableValuePromise } from './useObservableValue';
+import { t } from '../i18n';
 
 export type PowerLevelTags = Record<number, MemberPowerTag>;
 
@@ -62,27 +63,27 @@ const DEFAULT_TAGS: PowerLevelTags = {
     color: '#ff6a00',
   },
   150: {
-    name: 'Manager',
+    name: t('Manager'),
     color: '#ff6a7f',
   },
   101: {
-    name: 'Founder',
+    name: t('Founder'),
     color: '#0000ff',
   },
   100: {
-    name: 'Admin',
+    name: t('Admin'),
     color: '#0088ff',
   },
   50: {
-    name: 'Moderator',
+    name: t('Moderator'),
     color: '#1fd81f',
   },
   0: {
-    name: 'Member',
+    name: t('Member'),
     color: '#91cfdf',
   },
   [-1]: {
-    name: 'Muted',
+    name: t('Muted'),
     color: '#888888',
   },
 };

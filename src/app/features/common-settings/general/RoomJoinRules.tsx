@@ -44,6 +44,7 @@ import { RoomPermissionsAPI } from '../../../hooks/useRoomPermissions';
 import { useClient } from '../../../hooks/useClient';
 import { useObservableValue } from '../../../hooks/useObservableValue';
 import { getRoomStateEventsQuery } from '../../../hooks/storage/useRoomStateEvent';
+import { t } from '../../../i18n';
 
 type RoomJoinRulesProps = {
   permissions: RoomPermissionsAPI;
@@ -146,11 +147,11 @@ export function RoomJoinRules({ permissions }: RoomJoinRulesProps) {
       gap="400"
     >
       <SettingTile
-        title={ct.spaceRooms.read.has(roomId) ? 'Space Access' : 'Room Access'}
+        title={ct.spaceRooms.read.has(roomId) ? t('Space Access') : t('Room Access')}
         description={
           ct.spaceRooms.read.has(roomId)
-            ? 'Change how people can join the space.'
-            : 'Change how people can join the room.'
+            ? t('Change how people can join the space.')
+            : t('Change how people can join the room.')
         }
         after={
           <JoinRulesSwitcher
@@ -166,7 +167,7 @@ export function RoomJoinRules({ permissions }: RoomJoinRulesProps) {
       >
         {submitState.status === AsyncStatus.Error && (
           <Text style={{ color: color.Critical.Main }} size="T200">
-            {submitState.error instanceof Error ? submitState.error.message : 'Unknown Error'}
+            {submitState.error instanceof Error ? submitState.error.message : t('Unknown Error')}
           </Text>
         )}
       </SettingTile>

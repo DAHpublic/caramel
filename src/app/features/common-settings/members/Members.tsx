@@ -61,6 +61,7 @@ import { usePendingMembers } from '../../../hooks/usePendingMembers';
 import { JoinRoomMemberObject } from '../../../../client/storage/collections';
 import { useRoomMembersAPI } from '../../../hooks/useRoomMembers';
 import { getMemberSearchStr } from '../../../utils/room';
+import { t } from '../../../i18n';
 
 const SEARCH_OPTIONS: UseAsyncSearchOptions = {
   limit: 1000,
@@ -194,7 +195,7 @@ export function Members({ requestClose }: MembersProps) {
                   before={<Icon size="200" src={Icons.Search} />}
                   variant="SurfaceVariant"
                   size="500"
-                  placeholder="Search"
+                  placeholder={t('Search')}
                   outlined
                   after={
                     result && (
@@ -209,7 +210,7 @@ export function Members({ requestClose }: MembersProps) {
                       >
                         <Text size="B300">
                           {result.items.length === 0
-                            ? 'No Results'
+                            ? t('No Results')
                             : `${result.items.length} Results`}
                         </Text>
                       </Chip>
@@ -294,7 +295,7 @@ export function Members({ requestClose }: MembersProps) {
                   radii="Pill"
                   outlined
                   size="300"
-                  aria-label="Scroll to Top"
+                  aria-label={t('Scroll to Top')}
                 >
                   <Icon src={Icons.ChevronTop} size="300" />
                 </IconButton>

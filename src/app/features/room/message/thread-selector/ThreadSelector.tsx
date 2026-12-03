@@ -27,6 +27,7 @@ import { mxcToHttp } from '../../../../../client/mxcToHttp';
 import { useClient } from '../../../../hooks/useClient';
 import { composerToDraftAtom, getComposerId } from '../../../../state/room/roomInputDrafts';
 import { toPlainText } from '../../../../components/editor';
+import { t } from '../../../../i18n';
 
 type ThreadSelectorProps = {
   active?: boolean;
@@ -131,7 +132,7 @@ export function ThreadSelector({
             {/* https://forgejo.ellis.link/continuwuation/continuwuity/issues/2167 */}
             {latestReplyEvent.sender ? (
               <>
-                <span>Last reply by </span>
+                <span>{t('Last reply by')} </span>
 
                 <b>{getMemberName(latestReplyEvent.sender)}</b>
                 <span> at </span>
@@ -142,7 +143,7 @@ export function ThreadSelector({
                 />
               </>
             ) : (
-              <span>View Thread</span>
+              <span>{t('View Thread')}</span>
             )}
           </Text>
         )}

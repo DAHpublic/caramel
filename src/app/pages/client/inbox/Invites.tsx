@@ -65,6 +65,7 @@ import { useObservableValuePromise } from '../../../hooks/useObservableValue';
 import { Membership } from '../../../../types/matrix/room';
 import { AccountDataType } from '../../../../types/matrix/accountData';
 import { deleteInviteRooms } from '../../../../client/syncWriter/utils';
+import { t } from '../../../i18n';
 
 const COMPACT_CARD_WIDTH = 548;
 
@@ -150,14 +151,14 @@ function InviteCard({
           {invite.isDirect && (
             <Box shrink="No" alignItems="Center" justifyContent="Center">
               <Badge variant="Primary" fill="Solid" size="400" radii="300">
-                <Text size="L400">Direct Message</Text>
+                <Text size="L400">{t('Direct Message')}</Text>
               </Badge>
             </Box>
           )}
           {invite.isSpace && (
             <Box shrink="No" alignItems="Center" justifyContent="Center">
               <Badge variant="Secondary" fill="Soft" size="400" radii="300">
-                <Text size="L400">Space</Text>
+                <Text size="L400">{t('Space')}</Text>
               </Badge>
             </Box>
           )}
@@ -214,7 +215,7 @@ function InviteCard({
             </Box>
             {joinState.status === AsyncStatus.Error && (
               <Text size="T200" style={{ color: color.Critical.Main }}>
-                {joinState.error instanceof Error ? joinState.error.message : 'Unknown Error'}
+                {joinState.error instanceof Error ? joinState.error.message : t('Unknown Error')}
               </Text>
             )}
             {leaveState.status === AsyncStatus.Error && (
@@ -245,7 +246,7 @@ function InviteCard({
               disabled={joining || leaving}
               before={joining ? <Spinner variant="Success" fill="Soft" size="100" /> : undefined}
             >
-              <Text size="B300">Accept</Text>
+              <Text size="B300">{t('Accept')}</Text>
             </Button>
           </Box>
         </Box>
@@ -334,7 +335,7 @@ function InviteFilters({
           )
         }
       >
-        <Text size="T200">Public</Text>
+        <Text size="T200">{t('Public')}</Text>
       </Chip>
       <Chip
         variant={isSpam ? 'Critical' : 'Surface'}
@@ -436,7 +437,7 @@ function UnknownInvites({
   return (
     <Box direction="Column" gap="200">
       <Box gap="200" justifyContent="SpaceBetween" alignItems="Center">
-        <Text size="H4">Public</Text>
+        <Text size="H4">{t('Public')}</Text>
         <Box>
           {invites.length > 0 && (
             <Chip
@@ -758,7 +759,7 @@ export function Invites() {
               <Box ref={containerRef} direction="Column" gap="600">
                 <Box direction="Column" gap="100">
                   <span data-spacing-node />
-                  <Text size="L400">Filter</Text>
+                  <Text size="L400">{t('Filter')}</Text>
                   <InviteFilters
                     filter={filter}
                     onFilter={setFilter}

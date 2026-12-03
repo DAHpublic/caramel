@@ -13,6 +13,7 @@ import classNames from 'classnames';
 import { DividerTime, MessageBase } from '../../../components/message';
 import { MessageSpacing } from '../../../state/settings';
 import * as css from './styles.css';
+import { t } from '../../../i18n';
 
 export const TimelineDivider = as<
   'div',
@@ -68,7 +69,7 @@ export const ComboDivider = forwardRef<HTMLDivElement, ComboDividerProps>(
         after={
           unread && (
             <Badge as="span" size="500" variant="Critical" fill="Solid" radii="Pill">
-              <Text size="L400">New</Text>
+              <Text size="L400">{t('New')}</Text>
             </Badge>
           )
         }

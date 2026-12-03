@@ -73,6 +73,7 @@ import {
   usePowerLevelTags,
   usePowerLevelTagsState,
 } from '../../hooks/usePowerLevelTags';
+import { t } from '../../i18n';
 
 const useCanDropLobbyItem = (
   spaceId: string,
@@ -513,7 +514,7 @@ export function Lobby() {
                           radii="Pill"
                           outlined
                           size="300"
-                          aria-label="Scroll to Top"
+                          aria-label={t('Scroll to Top')}
                         >
                           <Icon src={Icons.ChevronTop} size="300" />
                         </IconButton>
@@ -587,7 +588,7 @@ export function Lobby() {
                             radii="Pill"
                             before={<Spinner variant="Secondary" fill="Soft" size="100" />}
                           >
-                            <Text size="L400">Reordering</Text>
+                            <Text size="L400">{t('Reordering')}</Text>
                           </Chip>
                         </Box>
                       )}

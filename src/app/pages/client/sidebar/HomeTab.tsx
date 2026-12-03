@@ -37,6 +37,7 @@ import {
 import { useRoomsUnread } from '../../../state/hooks/unread';
 import { unreadRoomsAtom } from '../../../state/room/roomToUnread';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
+import { t } from '../../../i18n';
 
 type HomeMenuProps = {
   homeRooms: string[];
@@ -67,7 +68,7 @@ const HomeMenu = forwardRef<HTMLDivElement, HomeMenuProps>(
             aria-disabled={!unreadOrNotification}
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Mark as Read
+              {t('Mark as Read')}
             </Text>
           </MenuItem>
         </Box>

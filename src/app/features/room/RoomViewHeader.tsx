@@ -39,7 +39,7 @@ import { RoomAvatar, RoomIcon } from '../../components/room-avatar';
 import { UseStateProvider } from '../../components/UseStateProvider';
 import { RoomTopicViewer } from '../../components/room-topic-viewer';
 import { useRoom } from '../../hooks/useRoom';
-import { useSetting } from '../../state/hooks/settings';
+import { usePeopleDrawer } from '../../state/hooks/peopleDrawer';
 import { useSpaceOptionally } from '../../hooks/useSpace';
 import { getHomeSearchPath, getSpaceSearchPath, withSearchParam } from '../../pages/pathUtils';
 import { _SearchPathSearchParams } from '../../pages/paths';
@@ -69,6 +69,9 @@ import { useRoomPermissions } from '../../hooks/useRoomPermissions';
 import { InviteUserPrompt } from '../../components/invite-user-prompt';
 import { useClient } from '../../hooks/useClient';
 import { useObservableValue } from '../../hooks/useObservableValue';
+import { usePresenceLabel, useUserPresence } from '../../hooks/useUserPresence';
+import { PresenceBadge } from '../../components/presence';
+import { nameInitials } from '../../utils/common';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useGetRoomAvatar } from '../../hooks/storage/useGetRoomAvatar';
@@ -94,6 +97,7 @@ import { millify } from '../../plugins/millify';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 import { useRoomUnread } from '../../state/hooks/unread';
 import { unreadRoomsAtom } from '../../state/room/roomToUnread';
+import { t } from '../../i18n';
 
 type RoomMenuProps = {
   requestClose: () => void;
@@ -175,7 +179,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           disabled={!unreadOrNotification}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Mark as Read
+            {t('Mark as Read')}
           </Text>
         </MenuItem>
         <RoomNotificationModeSwitcher roomId={roomId} value={notificationMode}>
@@ -194,7 +198,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
               onClick={handleOpen}
             >
               <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                Notifications
+                {t('Notifications')}
               </Text>
             </MenuItem>
           )}
@@ -213,7 +217,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           disabled={!canInvite}
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Invite
+            {t('Invite')}
           </Text>
         </MenuItem>
         {!encryptedRooms.has(roomId) && (
@@ -224,7 +228,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
             radii="300"
           >
             <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-              Search
+              {t('Search')}
             </Text>
           </MenuItem>
         )}
@@ -235,7 +239,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Copy Link
+            {t('Copy Link')}
           </Text>
         </MenuItem>
         <MenuItem
@@ -245,7 +249,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
           radii="300"
         >
           <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            Room Settings
+            {t('Room Settings')}
           </Text>
         </MenuItem>
         <UseStateProvider initial={false}>
@@ -259,7 +263,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
                 aria-pressed={promptJump}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Jump to Time
+                  {t('Jump to Time')}
                 </Text>
               </MenuItem>
               {promptJump && (
@@ -291,7 +295,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ requestClose }, re
                 aria-pressed={promptLeave}
               >
                 <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                  Leave Room
+                  {t('Leave Room')}
                 </Text>
               </MenuItem>
               {promptLeave && (
@@ -328,7 +332,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
     return (
       <Menu ref={ref} style={{ padding: config.space.S200, minWidth: toRem(150) }}>
         <Box direction="Column" gap="200">
-          <Text size="L400">Start Call</Text>
+          <Text size="L400">{t('Start Call')}</Text>
           <Box direction="Column" gap="200">
             <Button
               size="300"
@@ -339,7 +343,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
               before={<Icon size="100" src={Icons.Phone} filled />}
               onClick={handleVoice}
             >
-              <Text size="B300">Voice</Text>
+              <Text size="B300">{t('Voice')}</Text>
             </Button>
             <Button
               size="300"
@@ -348,7 +352,7 @@ const CallMenu = forwardRef<HTMLDivElement, CallMenuProps>(
               before={<Icon size="100" src={Icons.VideoCamera} filled />}
               onClick={handleVideo}
             >
-              <Text size="B300">Video</Text>
+              <Text size="B300">{t('Video')}</Text>
             </Button>
           </Box>
         </Box>
@@ -390,6 +394,21 @@ function HeaderCallButton({ label, icon, disabled, onClick }: HeaderCallButtonPr
   );
 }
 
+/** Caramel: in a DM the header shows whether the other person is around. */
+function DirectPresenceLine({ userId }: { userId: string }) {
+  const presence = useUserPresence(userId);
+  const label = usePresenceLabel();
+  if (!presence) return null;
+  return (
+    <Box alignItems="Center" gap="100">
+      <PresenceBadge presence={presence.presence} size="200" />
+      <Text size="T200" priority="300" truncate>
+        {presence.status || label[presence.presence]}
+      </Text>
+    </Box>
+  );
+}
+
 /** Caramel: direct messages get Discord-style voice and video call buttons. */
 function DirectCallButtons() {
   const roomId = useRoom();
@@ -402,13 +421,13 @@ function DirectCallButtons() {
   return (
     <>
       <HeaderCallButton
-        label={inAnotherCall ? busy : 'Start Voice Call'}
+        label={inAnotherCall ? busy : t('Start Voice Call')}
         icon={Icons.Phone}
         disabled={inAnotherCall || callStarted}
         onClick={() => startCall(roomId, { microphone: true, video: false, sound: true })}
       />
       <HeaderCallButton
-        label={inAnotherCall ? busy : 'Start Video Call'}
+        label={inAnotherCall ? busy : t('Start Video Call')}
         icon={Icons.VideoCamera}
         disabled={inAnotherCall || callStarted}
         onClick={() => startCall(roomId, { microphone: true, video: true, sound: true })}
@@ -438,9 +457,11 @@ function CallButton() {
         tooltip={
           <Tooltip>
             {inAnotherCall ? (
-              <Text size="L400">Already in another call — End the current call to join!</Text>
+              <Text size="L400">
+                {t('Already in another call — End the current call to join!')}
+              </Text>
             ) : (
-              <Text>Call</Text>
+              <Text>{t('Call')}</Text>
             )}
           </Tooltip>
         }
@@ -517,6 +538,8 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
   const livekitSupported = useLivekitSupport();
   const rtcSupported = webRTCSupported();
   const directs = useAtomValue(mDirectAtom);
+  const isDirect = directs.has(roomId);
+  const directUserId = useObservableValue(ct.directRoomToUser).get(roomId);
 
   const pinnedEvents = useRoomPinnedEvents(roomId);
 
@@ -535,7 +558,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
       })
     : undefined;
 
-  const [peopleDrawer, setPeopleDrawer] = useSetting('isPeopleDrawer');
+  const [peopleDrawer, setPeopleDrawer] = usePeopleDrawer(roomId);
 
   const handleOpenMenu: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setMenuAnchor(evt.currentTarget.getBoundingClientRect());
@@ -582,24 +605,31 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
                 roomId={roomId}
                 src={avatarUrl}
                 alt={name}
-                renderFallback={() => (
-                  <RoomIcon
-                    size="200"
-                    joinRule={roomToJoinRule.get(roomId)}
-                    roomType={ct.roomToType.read.get(roomId)}
-                    filled
-                  />
-                )}
+                renderFallback={() =>
+                  isDirect ? (
+                    <Text as="span" size="H6">
+                      {nameInitials(name)}
+                    </Text>
+                  ) : (
+                    <RoomIcon
+                      size="200"
+                      joinRule={roomToJoinRule.get(roomId)}
+                      roomType={ct.roomToType.read.get(roomId)}
+                      filled
+                    />
+                  )
+                }
               />
             </Avatar>
           )}
           <Box direction="Column">
             <Box grow="Yes" alignItems="Center" gap="200">
-              <Text size={topic ? 'H5' : 'H3'} truncate>
+              <Text size={topic || directUserId ? 'H5' : 'H3'} truncate>
                 {name}
               </Text>
-              <RoomAccessIndicator roomId={roomId} />
+              {!isDirect && <RoomAccessIndicator roomId={roomId} />}
             </Box>
+            {!topic && isDirect && directUserId && <DirectPresenceLine userId={directUserId} />}
             {topic && (
               <UseStateProvider initial={false}>
                 {(viewTopic, setViewTopic) => (
@@ -646,7 +676,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Pinned Messages</Text>
+                <Text>{t('Pinned Messages')}</Text>
               </Tooltip>
             }
           >
@@ -685,7 +715,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Threads</Text>
+                <Text>{t('Threads')}</Text>
               </Tooltip>
             }
           >
@@ -773,9 +803,9 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
               tooltip={
                 <Tooltip>
                   {callView ? (
-                    <Text>Members</Text>
+                    <Text>{t('Members')}</Text>
                   ) : (
-                    <Text>{peopleDrawer ? 'Hide Members' : 'Show Members'}</Text>
+                    <Text>{peopleDrawer ? t('Hide Members') : t('Show Members')}</Text>
                   )}
                 </Tooltip>
               }
@@ -794,7 +824,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>More Options</Text>
+                <Text>{t('More Options')}</Text>
               </Tooltip>
             }
           >

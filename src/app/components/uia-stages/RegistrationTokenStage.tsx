@@ -11,6 +11,7 @@ import React, { useEffect, useCallback, FormEventHandler } from 'react';
 import { Dialog, Text, Box, Button, config, Input } from 'folds';
 import { StageComponentProps } from './types';
 import { AuthType } from '../../utils/matrix-uia';
+import { t } from '../../i18n';
 
 function RegistrationTokenErrorDialog({
   title,
@@ -30,8 +31,8 @@ function RegistrationTokenErrorDialog({
     const { retryTokenInput } = evt.target as HTMLFormElement & {
       retryTokenInput: HTMLInputElement;
     };
-    const t = retryTokenInput.value;
-    onRetry(t);
+    const tokenValue = retryTokenInput.value;
+    onRetry(tokenValue);
   };
 
   return (
@@ -47,7 +48,7 @@ function RegistrationTokenErrorDialog({
           <Text size="H4">{title}</Text>
           <Text>{message}</Text>
           <Text as="label" size="L400" style={{ paddingTop: config.space.S400 }}>
-            Registration Token
+            {t('Registration Token')}
           </Text>
           <Input
             name="retryTokenInput"
@@ -60,12 +61,12 @@ function RegistrationTokenErrorDialog({
         </Box>
         <Button variant="Critical" type="submit">
           <Text as="span" size="B400">
-            Retry
+            {t('Retry')}
           </Text>
         </Button>
         <Button variant="Critical" fill="None" outlined type="button" onClick={onCancel}>
           <Text as="span" size="B400">
-            Cancel
+            {t('Cancel')}
           </Text>
         </Button>
       </Box>
@@ -84,10 +85,10 @@ export function RegistrationTokenStageDialog({
   const { errorCode, error, session } = stageData;
 
   const handleSubmit = useCallback(
-    (t: string) => {
+    (tokenValue: string) => {
       submitAuthDict({
         type: AuthType.RegistrationToken,
-        token: t,
+        token: tokenValue,
         session,
       });
     },
@@ -103,7 +104,7 @@ export function RegistrationTokenStageDialog({
       <RegistrationTokenErrorDialog
         defaultToken={token}
         title={errorCode}
-        message={error ?? 'Invalid registration token provided.'}
+        message={error ?? t('Invalid registration token provided.')}
         onRetry={handleSubmit}
         onCancel={onCancel}
       />
@@ -114,7 +115,7 @@ export function RegistrationTokenStageDialog({
     return (
       <RegistrationTokenErrorDialog
         defaultToken={token}
-        title="Registration Token"
+        title={t('Registration Token')}
         message="Please submit registration token provided by you homeserver admin."
         onRetry={handleSubmit}
         onCancel={onCancel}

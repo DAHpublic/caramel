@@ -39,6 +39,7 @@ import { usePendingMemberLoader, usePendingMembers } from '../../hooks/usePendin
 import { useObservableValue } from '../../hooks/useObservableValue';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 import { Activity } from '../common-settings/activity';
+import { t } from '../../i18n';
 
 type SpaceSettingsMenuItem = {
   page: SpaceSettingsPage;
@@ -76,7 +77,7 @@ const useSpaceSettingsMenuItems = (): SpaceSettingsMenuItem[] =>
       },
       {
         page: SpaceSettingsPage.DeveloperToolsPage,
-        name: 'Developer Tools',
+        name: t('Developer Tools'),
         icon: Icons.Terminal,
       },
     ],

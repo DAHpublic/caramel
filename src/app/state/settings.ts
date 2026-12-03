@@ -42,6 +42,8 @@ export interface Settings {
   roomListByActivity: boolean;
 
   isPeopleDrawer: boolean;
+  /** Caramel: member list in direct messages, closed by default like Discord. */
+  isPeopleDrawerDirect?: boolean;
   memberSortFilterIndex: number;
   enterForNewline: boolean;
   messageLayout: MessageLayout;
@@ -78,6 +80,7 @@ const defaultSettings: Settings = {
   roomListByActivity: false,
 
   isPeopleDrawer: true,
+  isPeopleDrawerDirect: false,
   memberSortFilterIndex: 0,
   enterForNewline: false,
   messageLayout: 0,

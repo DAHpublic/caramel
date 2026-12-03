@@ -7,6 +7,7 @@ import { NavButton, NavItem, NavItemContent } from '../../../components/nav';
 import { RoomIcon } from '../../../components/room-avatar';
 import { useClient } from '../../../hooks/useClient';
 import { JoinRule } from '../../../../types/matrix/room';
+import { t } from '../../../i18n';
 
 type UnjoinedChannelItemProps = {
   roomId: string;
@@ -25,7 +26,7 @@ export function UnjoinedChannelItem({ roomId, chunk, via, onJoined }: UnjoinedCh
   const [joining, setJoining] = useState(false);
   const [error, setError] = useState<string>();
 
-  const name = chunk?.name ?? chunk?.canonical_alias ?? 'Unnamed Channel';
+  const name = chunk?.name ?? chunk?.canonical_alias ?? t('Unnamed Channel');
 
   const handleJoin = async () => {
     if (joining) return;
@@ -47,7 +48,7 @@ export function UnjoinedChannelItem({ roomId, chunk, via, onJoined }: UnjoinedCh
       onJoined(roomId);
     } catch (e) {
       setJoining(false);
-      setError(e instanceof Error ? e.message : 'Failed to join channel.');
+      setError(e instanceof Error ? e.message : t('Failed to join channel.'));
     }
   };
 

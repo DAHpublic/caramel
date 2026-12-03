@@ -20,6 +20,7 @@ import { roomToParentsAtom } from '../../../state/room/roomToParents';
 import { ScreenSize, useScreenSizeContext } from '../../../hooks/useScreenSize';
 import { BackRouteHandler } from '../../../components/BackRouteHandler';
 import { useClient } from '../../../hooks/useClient';
+import { t } from '../../../i18n';
 
 export function SpaceSearch() {
   const ct = useClient();
@@ -53,7 +54,7 @@ export function SpaceSearch() {
           <Box justifyContent="Center" alignItems="Center" gap="200">
             {screenSize !== ScreenSize.Mobile && <Icon size="400" src={Icons.Search} />}
             <Text size="H3" truncate>
-              Message Search
+              {t('Message Search')}
             </Text>
           </Box>
           <Box grow="Yes" basis="No" />

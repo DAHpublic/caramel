@@ -8,7 +8,8 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { useState } from 'react';
-import { Avatar, Box, Button, Text, as } from 'folds';
+import { Avatar, Box, Button, Icon, Icons, Text, as } from 'folds';
+import { useAtomValue } from 'jotai';
 import { timeDayMonthYear, timeHourMinute } from '../../utils/time';
 import { useRoomNavigate } from '../../hooks/useRoomNavigate';
 import { RoomAvatar } from '../room-avatar';
@@ -23,6 +24,8 @@ import { useRoomTopic } from '../../hooks/storage/useRoomTopic';
 import { useRoomStateEvent } from '../../hooks/storage/useRoomStateEvent';
 import { StateEventType } from '../../../types/matrix/room';
 import { useRoomMembersAPI } from '../../hooks/useRoomMembers';
+import { mDirectAtom } from '../../state/mDirectList';
+import { t } from '../../i18n';
 
 export const RoomIntro = as<
   'div',
@@ -60,6 +63,15 @@ export const RoomIntro = as<
     event.content.predecessor.room_id;
 
   const [hour24Clock] = useSetting('hour24Clock');
+  const isDirect = useAtomValue(mDirectAtom).has(roomId);
+
+  let description: string;
+  if (typeof topic === 'string') description = topic;
+  else if (isDirect)
+    description = t('This is the beginning of your direct message history with {{name}}.', {
+      name,
+    });
+  else description = t('This is the beginning of this channel.');
 
   return (
     <Box direction="Column" grow="Yes" gap="500" {...props} ref={ref}>
@@ -79,20 +91,31 @@ export const RoomIntro = as<
             {name}
           </Text>
           <Text size="T400" priority="400">
-            {typeof topic === 'string' ? topic : 'This is the beginning of conversation.'}
+            {description}
           </Text>
-          {creatorName && ts && (
+          {!isDirect && creatorName && ts && (
             <Text size="T200" priority="300">
-              {'Created by '}
-              <b>@{creatorName}</b>
-              {` on ${timeDayMonthYear(ts)} ${timeHourMinute(ts, hour24Clock)}`}
+              {t('Created by')} <b>@{creatorName}</b>{' '}
+              {t('on {{date}} at {{time}}', {
+                date: timeDayMonthYear(ts),
+                time: timeHourMinute(ts, hour24Clock),
+              })}
             </Text>
           )}
         </Box>
         <Box gap="200" wrap="Wrap">
-          <Button onClick={() => setInvitePrompt(true)} variant="Secondary" size="300" radii="300">
-            <Text size="B300">Invite Member</Text>
-          </Button>
+          {!isDirect && (
+            <Button
+              onClick={() => setInvitePrompt(true)}
+              variant="Secondary"
+              fill="Soft"
+              size="300"
+              radii="300"
+              before={<Icon size="100" src={Icons.UserPlus} />}
+            >
+              <Text size="B300">{t('Invite Friends')}</Text>
+            </Button>
+          )}
 
           {invitePrompt && (
             <InviteUserPrompt roomId={roomId} requestClose={() => setInvitePrompt(false)} />
@@ -105,7 +128,7 @@ export const RoomIntro = as<
               fill="Soft"
               radii="300"
             >
-              <Text size="B300">Open Old Room</Text>
+              <Text size="B300">{t('Open Old Room')}</Text>
             </Button>
           )}
         </Box>

@@ -39,6 +39,7 @@ import { useUnauthThemeManager } from '../ThemeManager';
 import { useSessions } from '../../hooks/useSessions';
 import { getRootPath } from '../pathUtils';
 import { BRAND } from '../../brand';
+import { t } from '../../i18n';
 
 const currentAuthPath = (pathname: string): string => {
   if (matchPath(LOGIN_PATH, pathname)) {
@@ -149,7 +150,7 @@ export function AuthRoot() {
               before={<Icon src={Icons.ArrowUpDown} size="50" />}
               onClick={() => navigate(getRootPath())}
             >
-              <Text size="L400">Accounts</Text>
+              <Text size="L400">{t('Accounts')}</Text>
             </Chip>
           )}
         </Box>
@@ -157,7 +158,7 @@ export function AuthRoot() {
     >
       <Box direction="Column" gap="100">
         <Text as="label" size="L400" priority="300">
-          Homeserver
+          {t('Homeserver')}
         </Text>
         <ServerPicker
           server={server}

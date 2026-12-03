@@ -39,6 +39,7 @@ import {
   UserHeroName,
   UserTimezone,
 } from '../../../components/user-profile/UserHero';
+import { t } from '../../../i18n';
 
 /** Speichert (value !== undefined) oder entfernt (undefined) ein Profilfeld. */
 function useProfileFieldSaver(userId: string) {
@@ -70,7 +71,7 @@ function SaveError({ state }: { state: AsyncState<unknown, unknown> }) {
   const message = state.error instanceof Error ? state.error.message : String(state.error);
   return (
     <Text size="T200" style={{ color: color.Critical.Main }}>
-      Speichern fehlgeschlagen: {message}
+      {t('Saving failed: {{message}}', { message })}
     </Text>
   );
 }
@@ -118,10 +119,10 @@ export function ProfileBanner({ userId, profile }: FieldProps) {
     <SettingTile
       title={
         <Text as="span" size="L400">
-          Profilbanner
+          {t('Profile banner')}
         </Text>
       }
-      description="Wird oben in deiner Profilkarte angezeigt. Am besten ein breites Bild (ca. 3:1)."
+      description={t('Shown at the top of your profile card. A wide image works best (about 3:1).')}
     >
       <Box direction="Column" gap="200">
         <div
@@ -135,7 +136,7 @@ export function ProfileBanner({ userId, profile }: FieldProps) {
           {bannerUrl && (
             <img
               src={bannerUrl}
-              alt="Profilbanner"
+              alt={t('Profile banner')}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               draggable="false"
             />
@@ -158,7 +159,7 @@ export function ProfileBanner({ userId, profile }: FieldProps) {
               radii="300"
               disabled={saving}
             >
-              <Text size="B300">{bannerUrl ? 'Banner ändern' : 'Banner hochladen'}</Text>
+              <Text size="B300">{bannerUrl ? t('Change banner') : t('Upload banner')}</Text>
             </Button>
             {profile?.bannerUrl && (
               <Button
@@ -169,7 +170,7 @@ export function ProfileBanner({ userId, profile }: FieldProps) {
                 disabled={saving}
                 onClick={() => ignoreRejection(save(undefined))}
               >
-                <Text size="B300">Entfernen</Text>
+                <Text size="B300">{t('Remove')}</Text>
               </Button>
             )}
             {saving && <Spinner size="200" variant="Secondary" />}
@@ -228,15 +229,15 @@ export function ProfileAccentColor({ userId, profile }: FieldProps) {
     <SettingTile
       title={
         <Text as="span" size="L400">
-          Akzentfarbe
+          {t('Accent color')}
         </Text>
       }
-      description="Färbt deine Profilkarte ein, auch wenn du kein Banner hast."
+      description={t('Tints your profile card, even without a banner.')}
     >
       <Box direction="Column" gap="200">
         <Box gap="200" wrap="Wrap" alignItems="Center">
-          {ACCENT_PRESETS.map((p) => swatch(p.color, p.name))}
-          <Box as="label" gap="100" alignItems="Center" title="Eigene Farbe">
+          {ACCENT_PRESETS.map((p) => swatch(p.color, t(p.name)))}
+          <Box as="label" gap="100" alignItems="Center" title={t('Custom color')}>
             <input
               type="color"
               value={custom}
@@ -260,7 +261,7 @@ export function ProfileAccentColor({ userId, profile }: FieldProps) {
                 disabled={saving}
                 onClick={() => ignoreRejection(save(custom))}
               >
-                <Text size="B300">Übernehmen</Text>
+                <Text size="B300">{t('Apply')}</Text>
               </Button>
             )}
           </Box>
@@ -273,7 +274,7 @@ export function ProfileAccentColor({ userId, profile }: FieldProps) {
               disabled={saving}
               onClick={() => ignoreRejection(save(undefined))}
             >
-              <Text size="B300">Zurücksetzen</Text>
+              <Text size="B300">{t('Reset')}</Text>
             </Button>
           )}
           {saving && <Spinner size="200" variant="Secondary" />}
@@ -329,20 +330,20 @@ export function ProfileAbout({ userId, profile }: FieldProps) {
     <SettingTile
       title={
         <Text as="span" size="L400">
-          Über mich
+          {t('About me')}
         </Text>
       }
     >
       <Box as="form" onSubmit={handleSubmit} direction="Column" gap="300">
         <Box direction="Column" gap="100">
           <Text size="T200" priority="300">
-            Pronomen (mehrere mit Komma trennen)
+            {t('Pronouns (separate several with commas)')}
           </Text>
           <Input
             value={pronouns}
             onChange={(e) => setPronouns(e.currentTarget.value)}
             maxLength={PRONOUNS_MAX_LENGTH}
-            placeholder="z. B. er/ihm"
+            placeholder={t('e.g. he/him')}
             variant="Secondary"
             radii="300"
             readOnly={saving}
@@ -351,7 +352,7 @@ export function ProfileAbout({ userId, profile }: FieldProps) {
         <Box direction="Column" gap="100">
           <Box justifyContent="SpaceBetween">
             <Text size="T200" priority="300">
-              Erzähl etwas über dich
+              {t('Tell people about yourself')}
             </Text>
             <Text size="T200" priority="300">
               {bio.length}/{BIO_MAX_LENGTH}
@@ -361,7 +362,7 @@ export function ProfileAbout({ userId, profile }: FieldProps) {
             value={bio}
             onChange={(e) => setBio(e.currentTarget.value)}
             maxLength={BIO_MAX_LENGTH}
-            placeholder="Hobbys, Lieblingsspiele, was dich ausmacht …"
+            placeholder={t('Hobbies, favourite games, what makes you you …')}
             variant="Secondary"
             radii="300"
             rows={4}
@@ -380,7 +381,7 @@ export function ProfileAbout({ userId, profile }: FieldProps) {
             disabled={!hasChanges || saving}
           >
             {saving && <Spinner variant="Success" fill="Solid" size="200" />}
-            <Text size="B300">Speichern</Text>
+            <Text size="B300">{t('Save')}</Text>
           </Button>
           {hasChanges && !saving && (
             <Button
@@ -394,7 +395,7 @@ export function ProfileAbout({ userId, profile }: FieldProps) {
                 setPronouns(savedPronouns);
               }}
             >
-              <Text size="B300">Verwerfen</Text>
+              <Text size="B300">{t('Discard')}</Text>
             </Button>
           )}
         </Box>
@@ -430,10 +431,10 @@ export function ProfileTimezone({ userId, profile }: FieldProps) {
     <SettingTile
       title={
         <Text as="span" size="L400">
-          Zeitzone
+          {t('Time zone')}
         </Text>
       }
-      description="Andere sehen in deinem Profil, wie spät es gerade bei dir ist."
+      description={t('Others can see in your profile what time it is for you.')}
     >
       <Box direction="Column" gap="200">
         <Box gap="200" alignItems="Center" wrap="Wrap">
@@ -451,7 +452,7 @@ export function ProfileTimezone({ userId, profile }: FieldProps) {
               font: 'inherit',
             }}
           >
-            <option value="">Nicht anzeigen</option>
+            <option value="">{t("Don't show")}</option>
             {current && !timezones.includes(current) && <option value={current}>{current}</option>}
             {timezones.map((tz) => (
               <option key={tz} value={tz}>
@@ -503,10 +504,10 @@ export function ProfilePreview({ userId, profile }: FieldProps) {
     <SettingTile
       title={
         <Text as="span" size="L400">
-          Vorschau
+          {t('Preview')}
         </Text>
       }
-      description="So sehen andere deine Profilkarte, wenn sie auf deinen Namen klicken."
+      description={t('This is how others see your profile card when they click your name.')}
     >
       <Box
         direction="Column"

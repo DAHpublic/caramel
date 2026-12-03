@@ -16,6 +16,7 @@ import {
   today,
   yesterday,
 } from '../../utils/time';
+import { t } from '../../i18n';
 
 export type TimeProps = {
   compact?: boolean;
@@ -46,7 +47,7 @@ export const Time = as<'span', TimeProps & ComponentProps<typeof Text>>(
     } else if (today(ts)) {
       time = formattedTime;
     } else if (yesterday(ts)) {
-      time = `Yesterday ${formattedTime}`;
+      time = `${t('Yesterday')} ${formattedTime}`;
     } else {
       time = `${timeDayMonYear(ts, dateFormatString)} ${formattedTime}`;
     }
@@ -60,7 +61,7 @@ export const Time = as<'span', TimeProps & ComponentProps<typeof Text>>(
 );
 
 export function DividerTime({ ts }: { ts: number }) {
-  if (today(ts)) return 'Today';
-  if (yesterday(ts)) return 'Yesterday';
+  if (today(ts)) return t('Today');
+  if (yesterday(ts)) return t('Yesterday');
   return timeDayMonthYear(ts);
 }

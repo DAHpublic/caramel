@@ -7,6 +7,7 @@ import React from 'react';
 import { Box, Icon, Icons, Text } from 'folds';
 import { ThemePalette, themePalettes } from '../../theme/palettes';
 import * as css from './ThemePreview.css';
+import { t } from '../../i18n';
 
 function MiniPreview({ palette: p }: { palette: ThemePalette }) {
   const muted = `${p.text}55`;
@@ -42,7 +43,7 @@ type ThemePreviewPickerProps = {
 /** Visual theme chooser: one mini preview card per Caramel theme. */
 export function ThemePreviewPicker({ selectedId, onSelect, disabled }: ThemePreviewPickerProps) {
   return (
-    <div className={css.ThemeGrid} role="group" aria-label="Theme">
+    <div className={css.ThemeGrid} role="group" aria-label={t('Theme')}>
       {themePalettes.map((palette) => {
         const selected = palette.id === selectedId;
         return (

@@ -70,6 +70,7 @@ import { getRoomTotalNotifications } from '../../state/hooks/roomNotifications';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 import { useRoomsPowerLevels } from '../../hooks/usePowerLevels';
 import { useSetting } from '../../state/hooks/settings';
+import { t } from '../../i18n';
 
 enum SearchRoomType {
   Rooms = '#',
@@ -284,7 +285,7 @@ export function Search({ requestClose }: SearchProps) {
                 variant="Background"
                 radii="400"
                 outlined
-                placeholder="Search"
+                placeholder={t('Search')}
                 before={<Icon size="200" src={Icons.Search} />}
                 onChange={handleInputChange}
                 onKeyDown={handleInputKeyDown}
@@ -301,7 +302,7 @@ export function Search({ requestClose }: SearchProps) {
                   gap="100"
                 >
                   <Text size="H6" align="Center">
-                    {result ? 'No Match Found' : 'No Rooms'}
+                    {result ? t('No Match Found') : t('No Rooms')}
                   </Text>
                   <Text size="T200" align="Center">
                     {result

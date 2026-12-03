@@ -24,6 +24,7 @@ import { useAutoDiscoveryInfo } from '../../../hooks/useAutoDiscoveryInfo';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { LoginError, login, useLoginComplete } from './loginUtil';
 import { getInitialDeviceDisplayName } from '../../../utils/user-agent';
+import { t } from '../../../i18n';
 
 function LoginTokenError({ message }: { message: string }) {
   return (
@@ -40,7 +41,7 @@ function LoginTokenError({ message }: { message: string }) {
     >
       <Icon size="300" filled src={Icons.Warning} />
       <Box direction="Column" gap="100">
-        <Text size="L400">Token Login</Text>
+        <Text size="L400">{t('Token Login')}</Text>
         <Text size="T300">
           <b>{message}</b>
         </Text>
@@ -98,7 +99,7 @@ export function TokenLogin({ token }: TokenLoginProps) {
           message={
             loginState.error instanceof Error
               ? loginState.error.message
-              : 'Your request to login has been failed for unknown reasons.'
+              : t('Your request to login has been failed for unknown reasons.')
           }
         />
       )}

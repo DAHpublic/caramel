@@ -12,6 +12,7 @@ import { Chip, Icon, Icons, Spinner, Text } from 'folds';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { scrollToBottom } from '../../../utils/dom';
 import { useTimelineView } from '../hooks/useTimeline';
+import { t } from '../../../i18n';
 
 export function JumpToLatestButton({
   getScrollElement,
@@ -42,7 +43,7 @@ export function JumpToLatestButton({
         )
       }
     >
-      <Text size="L400">Jump to Latest</Text>
+      <Text size="L400">{t('Jump to Latest')}</Text>
     </Chip>
   );
 }

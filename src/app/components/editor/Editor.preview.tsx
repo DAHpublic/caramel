@@ -24,6 +24,7 @@ import {
 import { CustomEditor, useEditor } from './Editor';
 import { Toolbar } from './Toolbar';
 import { stopPropagation } from '../../utils/keyboard';
+import { t } from '../../i18n';
 
 export function EditorPreview() {
   const [open, setOpen] = useState(false);
@@ -49,7 +50,7 @@ export function EditorPreview() {
               <div style={{ padding: config.space.S400 }}>
                 <CustomEditor
                   editor={editor}
-                  placeholder="Send a message..."
+                  placeholder={t('Send a message...')}
                   before={
                     <IconButton variant="SurfaceVariant" size="300" radii="300">
                       <Icon src={Icons.PlusCircle} />

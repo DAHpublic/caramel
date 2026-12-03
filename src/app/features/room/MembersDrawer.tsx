@@ -43,7 +43,8 @@ import { UseAsyncSearchOptions, useAsyncSearch } from '../../hooks/useAsyncSearc
 import { useDebounce } from '../../hooks/useDebounce';
 import { TypingIndicator } from '../../components/typing-indicator';
 import { getMemberSearchStr } from '../../utils/room';
-import { useSetSetting, useSetting } from '../../state/hooks/settings';
+import { useSetting } from '../../state/hooks/settings';
+import { usePeopleDrawer } from '../../state/hooks/peopleDrawer';
 import { millify } from '../../plugins/millify';
 import { ScrollTopContainer } from '../../components/scroll-top-container';
 import { UserAvatar } from '../../components/user-avatar';
@@ -58,6 +59,7 @@ import { useOpenUserRoomProfile, useUserRoomProfileState } from '../../state/hoo
 import { useSpaceOptionally } from '../../hooks/useSpace';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { useFlattenPowerTagMembers, useGetMemberPowerTag } from '../../hooks/useMemberPowerTag';
+import { MemberPowerTag } from '../../../types/matrix/room';
 import { useRoomCreators } from '../../hooks/useRoomCreators';
 import { useRoom } from '../../hooks/useRoom';
 import { useClient } from '../../hooks/useClient';
@@ -70,21 +72,25 @@ import { JoinRoomMemberObject } from '../../../client/storage/collections';
 import { ClientContext } from '../../../client/context';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 import { usePendingMembers } from '../../hooks/usePendingMembers';
-import { useUserPresence } from '../../hooks/useUserPresence';
+import { useAllPresence, useUserPresence } from '../../hooks/useUserPresence';
+import { t } from '../../i18n';
 import { AvatarPresence, PresenceBadge } from '../../components/presence';
 
 type MemberDrawerHeaderProps = {
   memberCount: number;
 };
 function MemberDrawerHeader({ memberCount }: MemberDrawerHeaderProps) {
-  const setPeopleDrawer = useSetSetting('isPeopleDrawer');
+  const roomId = useRoom();
+  const [, setPeopleDrawer] = usePeopleDrawer(roomId);
 
   return (
     <Header className={css.MembersDrawerHeader} variant="Background" size="600">
       <Box grow="Yes" alignItems="Center" gap="200">
         <Box grow="Yes" alignItems="Center" gap="200">
-          <Text title={`${memberCount} Members`} size="H5" truncate>
-            {memberCount > 0 ? `${millify(memberCount)} Members` : 'Members'}
+          <Text title={t('{{count}} members', { count: memberCount })} size="H5" truncate>
+            {memberCount > 0
+              ? t('{{count}} members', { count: memberCount, formatted: millify(memberCount) })
+              : t('Members')}
           </Text>
         </Box>
         <Box shrink="No" alignItems="Center">
@@ -94,7 +100,7 @@ function MemberDrawerHeader({ memberCount }: MemberDrawerHeaderProps) {
             offset={4}
             tooltip={
               <Tooltip>
-                <Text>Close</Text>
+                <Text>{t('Close')}</Text>
               </Tooltip>
             }
           >
@@ -200,6 +206,7 @@ const SEARCH_OPTIONS: UseAsyncSearchOptions = {
 };
 
 const EMPTY_MEMBER_LIST: JoinRoomMemberObject[] = [];
+const OFFLINE_GROUP: MemberPowerTag = { name: t('Offline') };
 export function MembersDrawer() {
   const ct = useClient();
   const roomId = useRoom();
@@ -252,7 +259,31 @@ export function MembersDrawer() {
 
   const processMembers = result ? result.items : filteredMembers;
 
-  const PLTagOrRoomMember = useFlattenPowerTagMembers(processMembers, getPowerTag);
+  // Caramel: like Discord, members who are around are grouped by role, everyone
+  // else lands in one "Offline" group at the bottom. Without any presence data
+  // (server has presence turned off) we keep the plain role grouping.
+  const allPresence = useAllPresence();
+  const [onlineMembers, offlineMembers] = useMemo(() => {
+    const known = allPresence && processMembers.some((m) => allPresence.has(m.userId));
+    if (!known) return [processMembers, EMPTY_MEMBER_LIST];
+    const online: JoinRoomMemberObject[] = [];
+    const offline: JoinRoomMemberObject[] = [];
+    processMembers.forEach((m) => {
+      const presence = allPresence.get(m.userId);
+      if (presence === 'online' || presence === 'unavailable') online.push(m);
+      else offline.push(m);
+    });
+    return [online, offline];
+  }, [processMembers, allPresence]);
+
+  const onlineTagOrMember = useFlattenPowerTagMembers(onlineMembers, getPowerTag);
+  const PLTagOrRoomMember = useMemo(
+    () =>
+      offlineMembers.length > 0
+        ? [...onlineTagOrMember, OFFLINE_GROUP, ...offlineMembers]
+        : onlineTagOrMember,
+    [onlineTagOrMember, offlineMembers]
+  );
 
   // Caramel: Discord-style "MODERATOR — 2" group headers.
   const groupCounts = useMemo(() => {
@@ -376,7 +407,7 @@ export function MembersDrawer() {
                   ref={searchInputRef}
                   onChange={handleSearchChange}
                   style={{ paddingRight: config.space.S200 }}
-                  placeholder="Type name..."
+                  placeholder={t('Search members')}
                   variant="Surface"
                   size="400"
                   radii="400"
@@ -397,9 +428,9 @@ export function MembersDrawer() {
                         }}
                         after={<Icon size="50" src={Icons.Cross} />}
                       >
-                        <Text size="B300">{`${result.items.length || 'No'} ${
-                          result.items.length === 1 ? 'Result' : 'Results'
-                        }`}</Text>
+                        <Text size="B300">
+                          {t('{{count}} results', { count: result.items.length })}
+                        </Text>
                       </Chip>
                     )
                   }
@@ -414,7 +445,7 @@ export function MembersDrawer() {
                 radii="Pill"
                 outlined
                 size="300"
-                aria-label="Scroll to Top"
+                aria-label={t('Scroll to Top')}
               >
                 <Icon src={Icons.ChevronTop} size="300" />
               </IconButton>
@@ -422,7 +453,7 @@ export function MembersDrawer() {
 
             {!loadingFromMemory && !fetchingMembers && !result && processMembers.length === 0 && (
               <Text style={{ padding: config.space.S300 }} align="Center">
-                {`No "${membershipFilter.name}" Members`}
+                {t('No members in "{{filter}}"', { filter: membershipFilter.name })}
               </Text>
             )}
 

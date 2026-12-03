@@ -42,10 +42,6 @@ const copyFiles = {
       dest: 'public/',
     },
     {
-      src: 'public/locales',
-      dest: 'public/',
-    },
-    {
       src: 'public/legal',
       dest: 'public/',
     },

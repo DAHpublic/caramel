@@ -69,6 +69,7 @@ import { getPowerLevels } from '../../hooks/usePowerLevels';
 import { useGetRoomAvatar } from '../../hooks/storage/useGetRoomAvatar';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 import { useSetting } from '../../state/hooks/settings';
+import { t } from '../../i18n';
 
 const SEARCH_OPTS: UseAsyncSearchOptions = {
   limit: 500,
@@ -225,7 +226,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                 }}
               >
                 <Box grow="Yes">
-                  <Text size="H4">Add Existing</Text>
+                  <Text size="H4">{t('Add Existing')}</Text>
                 </Box>
                 <Box shrink="No">
                   <IconButton size="300" radii="300" onClick={requestClose}>
@@ -247,7 +248,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                       <Input
                         onChange={handleSearchChange}
                         before={<Icon size="200" src={Icons.Search} />}
-                        placeholder="Search"
+                        placeholder={t('Search')}
                         size="400"
                         variant="Background"
                         outlined
@@ -263,7 +264,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                         gap="100"
                       >
                         <Text size="H6" align="Center">
-                          {searchResult ? 'No Match Found' : `No ${space ? 'Spaces' : 'Rooms'}`}
+                          {searchResult ? t('No Match Found') : `No ${space ? 'Spaces' : 'Rooms'}`}
                         </Text>
                         <Text size="T200" align="Center">
                           {searchResult
@@ -363,7 +364,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                           <Box grow="Yes" direction="Column">
                             {applyState.status === AsyncStatus.Error ? (
                               <Text size="T200">
-                                <b>Failed to apply changes! Please try again.</b>
+                                <b>{t('Failed to apply changes! Please try again.')}</b>
                               </Text>
                             ) : (
                               <Text size="T200">
@@ -380,7 +381,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                               disabled={applyingChanges}
                               onClick={resetChanges}
                             >
-                              <Text size="B300">Reset</Text>
+                              <Text size="B300">{t('Reset')}</Text>
                             </Button>
                             <Button
                               size="300"
@@ -394,7 +395,7 @@ export function AddExistingModal({ parentId, space, requestClose }: AddExistingM
                               }
                               onClick={handleApplyChanges}
                             >
-                              <Text size="B300">Apply Changes</Text>
+                              <Text size="B300">{t('Apply Changes')}</Text>
                             </Button>
                           </Box>
                         </Box>

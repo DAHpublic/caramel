@@ -39,6 +39,7 @@ import { stopPropagation } from '../../../utils/keyboard';
 import { useSetting } from '../../../state/hooks/settings';
 import { useClient } from '../../../hooks/useClient';
 import { useAlive } from '../../../hooks/useAlive';
+import { t } from '../../../i18n';
 
 export function DeviceTilePlaceholder() {
   return (
@@ -176,7 +177,7 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
             disabled={renaming}
             before={renaming && <Spinner size="100" variant="Success" fill="Solid" />}
           >
-            <Text size="B300">Save</Text>
+            <Text size="B300">{t('Save')}</Text>
           </Button>
           <IconButton
             type="button"
@@ -186,7 +187,7 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
             fill="Soft"
             onClick={onCancel}
             disabled={renaming}
-            aria-label="Cancel"
+            aria-label={t('Cancel')}
           >
             <Icon size="400" src={Icons.Cross} />
           </IconButton>
@@ -194,7 +195,7 @@ function DeviceRename({ device, onCancel, onRename, refreshDeviceList }: DeviceR
       </Box>
       {renameState.status === AsyncStatus.Error && (
         <Text size="T200" style={{ color: color.Critical.Main }}>
-          {renameState.error instanceof Error ? renameState.error.message : 'Unknown Error'}
+          {renameState.error instanceof Error ? renameState.error.message : t('Unknown Error')}
         </Text>
       )}
     </Box>
@@ -209,7 +210,7 @@ export function DeviceLogoutBtn() {
   return (
     <>
       <Chip variant="Secondary" fill="Soft" radii="Pill" onClick={() => setPrompt(true)}>
-        <Text size="B300">Logout</Text>
+        <Text size="B300">{t('Logout')}</Text>
       </Chip>
       {prompt && (
         <Overlay open backdrop={<OverlayBackdrop />}>
@@ -250,7 +251,7 @@ export function DeviceDeleteBtn({
       onClick={() => onDeleteToggle(deviceId)}
       disabled={disabled}
     >
-      <Text size="B300">Undo</Text>
+      <Text size="B300">{t('Undo')}</Text>
     </Chip>
   ) : (
     <Chip
@@ -312,7 +313,7 @@ export function DeviceTile({
                 onClick={() => setEdit(true)}
                 disabled={disabled}
               >
-                <Text size="B300">Edit</Text>
+                <Text size="B300">{t('Edit')}</Text>
               </Chip>
             )}
           </Box>

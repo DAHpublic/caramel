@@ -13,6 +13,7 @@ import { SequenceCard } from '../sequence-card';
 import { SettingTile } from '../setting-tile';
 import { CreateRoomType } from './types';
 import { BetaNoticeBadge } from '../BetaNoticeBadge';
+import { t } from '../../i18n';
 
 type CreateRoomTypeSelectorProps = {
   value?: CreateRoomType;
@@ -45,10 +46,10 @@ export function CreateRoomTypeSelector({
         >
           <Box gap="200" alignItems="Baseline">
             <Text size="H6" style={{ flexShrink: 0 }}>
-              Text Channel
+              {t('Text Channel')}
             </Text>
             <Text size="T300" priority="300" truncate>
-              - Messages, photos, and videos.
+              - {t('Messages, photos, and videos.')}
             </Text>
           </Box>
         </SettingTile>
@@ -70,10 +71,10 @@ export function CreateRoomTypeSelector({
         >
           <Box gap="200" alignItems="Baseline">
             <Text size="H6" style={{ flexShrink: 0 }}>
-              Voice Channel
+              {t('Voice Channel')}
             </Text>
             <Text size="T300" priority="300" truncate>
-              - Live audio and video conversations.
+              - {t('Live audio and video conversations.')}
             </Text>
             <BetaNoticeBadge />
           </Box>
