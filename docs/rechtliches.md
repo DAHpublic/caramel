@@ -39,9 +39,7 @@ wahrscheinlich doch eine Einwilligung. Solche Dienste besser selbst hosten.
 
 ## Was der Betreiber erledigen muss
 
-1. **Platzhalter füllen** in `public/legal/datenschutz.html`: Name, E-Mail,
-   Matrix-ID, zuständige Landesdatenschutzbehörde, Stand-Datum. Nach dem Ausfüllen die gelbe
-   Markierung (`class="todo"`) entfernen.
+1. ~~Platzhalter füllen~~: erledigt am 03.12.2026 (Name, E-Mail, Matrix-ID, LDI NRW).
 2. **AV-Vertrag mit netcup abschließen** (Art. 28 DSGVO). netcup bietet ihn im
    Customer Control Panel (CCP), dort den Vertrag zur Auftragsverarbeitung abschließen.
 3. **Aufbewahrungsfristen auf dem Server einstellen** (siehe unten) und die
