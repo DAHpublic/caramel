@@ -44,7 +44,8 @@ const createRoomCreationContent = (
 const createRoomJoinRulesState = (
   access: CreateRoomAccess,
   parentId: string | undefined,
-  knock: boolean
+  knock: boolean,
+  extraAllowRoomIds?: string[]
 ) => {
   let content: JoinRulesContent = {
     join_rule: knock ? 'knock' : 'invite',
@@ -59,12 +60,12 @@ const createRoomJoinRulesState = (
   if (access === CreateRoomAccess.Restricted && parentId) {
     content = {
       join_rule: knock ? 'knock_restricted' : 'restricted',
-      allow: [
-        {
+      allow: [parentId, ...(extraAllowRoomIds ?? []).filter((id) => id !== parentId)].map(
+        (roomId) => ({
           type: 'm.room_membership',
-          room_id: parentId,
-        },
-      ],
+          room_id: roomId,
+        })
+      ),
     };
   }
 
@@ -120,6 +121,11 @@ export type CreateRoomData = {
   knock: boolean;
   allowFederation: boolean;
   additionalCreators?: string[];
+  /**
+   * Caramel: further rooms whose members may join a restricted room, e.g. the
+   * whole server when the channel lives inside a category.
+   */
+  extraAllowRoomIds?: string[];
 };
 export const createRoom = async (
   ct: ClientContext,
@@ -145,7 +151,7 @@ export const createRoom = async (
     initialState.push(createRoomCallState());
   }
 
-  initialState.push(createRoomJoinRulesState(data.access, data.parentId, data.knock));
+  initialState.push(createRoomJoinRulesState(data.access, data.parentId, data.knock, data.extraAllowRoomIds));
 
   const body: PostCreateRoomBody = {
     room_version: data.version,

@@ -38,13 +38,7 @@ import FocusTrap from 'focus-trap-react';
 import { postJoin, PostJoinOK } from 'neurone/lib/api/matrix/client/v3/join';
 import { parseMatrixResp, printMatrixError } from 'neurone/lib/matrix-request';
 import { mDirectAtom } from '../../../state/mDirectList';
-import {
-  NavCategory,
-  NavCategoryHeader,
-  NavItem,
-  NavItemContent,
-  NavLink,
-} from '../../../components/nav';
+import { NavCategory, NavItem, NavItemContent, NavLink } from '../../../components/nav';
 import { getSpaceLobbyPath, getSpaceRoomPath, getSpaceSearchPath } from '../../pathUtils';
 import { getMxIdServer } from '../../../utils/matrix';
 import { useSelectedRoom } from '../../../hooks/router/useSelectedRoom';
@@ -54,7 +48,7 @@ import {
 } from '../../../hooks/router/useSelectedSpace';
 import { useSpace } from '../../../hooks/useSpace';
 import { VirtualTile } from '../../../components/virtualizer';
-import { RoomNavCategoryButton, RoomNavItem, ThreadNavItems } from '../../../features/room-nav';
+import { RoomNavItem, ThreadNavItems } from '../../../features/room-nav';
 import { makeNavCategoryId } from '../../../state/closedNavCategories';
 import { useCategoryHandler } from '../../../hooks/useCategoryHandler';
 import { useNavToActivePathMapper } from '../../../hooks/useNavToActivePathMapper';
@@ -103,6 +97,10 @@ import { useRoomsUnread } from '../../../state/hooks/unread';
 import { RoomAccessIndicator } from '../../../components/RoomAccessIndicator';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 import { UserPanel } from '../../../features/user-panel';
+import { SpaceCategoryHeader } from './SpaceCategoryHeader';
+import { useOpenCreateRoomModal } from '../../../state/hooks/createRoomModal';
+import { useOpenCreateSpaceModal } from '../../../state/hooks/createSpaceModal';
+import { CreateRoomType } from '../../../components/create-room/types';
 
 type SpaceMenuProps = {
   requestClose: () => void;
@@ -119,7 +117,10 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
 
   const permissions = useRoomPermissions(creators, powerLevels);
   const canInvite = permissions.action('invite', userId);
+  const canManageChildren = permissions.stateEvent(StateEventType.SpaceChild, userId);
   const openSpaceSettings = useOpenSpaceSettings();
+  const openCreateRoomModal = useOpenCreateRoomModal();
+  const openCreateSpaceModal = useOpenCreateSpaceModal();
 
   const [invitePrompt, setInvitePrompt] = useState(false);
 
@@ -152,13 +153,23 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
     setInvitePrompt(true);
   };
 
+  const handleCreateChannel = () => {
+    openCreateRoomModal(spaceId, CreateRoomType.TextRoom);
+    requestClose();
+  };
+
+  const handleCreateCategory = () => {
+    openCreateSpaceModal(spaceId);
+    requestClose();
+  };
+
   const handleRoomSettings = () => {
     openSpaceSettings(spaceId);
     requestClose();
   };
 
   return (
-    <Menu ref={ref} style={{ maxWidth: toRem(160), width: '100vw' }}>
+    <Menu ref={ref} style={{ maxWidth: toRem(200), width: '100vw' }}>
       <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
         {invitePrompt && (
           <InviteUserPrompt
@@ -197,6 +208,30 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
             Invite
           </Text>
         </MenuItem>
+        {canManageChildren && (
+          <>
+            <MenuItem
+              onClick={handleCreateChannel}
+              size="300"
+              after={<Icon size="100" src={Icons.Plus} />}
+              radii="300"
+            >
+              <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                Create Channel
+              </Text>
+            </MenuItem>
+            <MenuItem
+              onClick={handleCreateCategory}
+              size="300"
+              after={<Icon size="100" src={Icons.Category} />}
+              radii="300"
+            >
+              <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                Create Category
+              </Text>
+            </MenuItem>
+          </>
+        )}
         <MenuItem
           onClick={handleCopyLink}
           size="300"
@@ -522,15 +557,14 @@ export function Space() {
                     ref={virtualizer.measureElement}
                   >
                     <div style={{ paddingTop: vItem.index === 0 ? undefined : config.space.S400 }}>
-                      <NavCategoryHeader>
-                        <RoomNavCategoryButton
-                          data-category-id={categoryId}
-                          onClick={handleCategoryClick}
-                          closed={closedCategories.has(categoryId)}
-                        >
-                          {roomId === spaceId ? 'Channels' : getRoomName(roomId) ?? 'Unknown'}
-                        </RoomNavCategoryButton>
-                      </NavCategoryHeader>
+                      <SpaceCategoryHeader
+                        rootSpaceId={spaceId}
+                        categoryId={roomId}
+                        data-category-id={categoryId}
+                        onToggle={handleCategoryClick}
+                        closed={closedCategories.has(categoryId)}
+                        name={roomId === spaceId ? 'Channels' : getRoomName(roomId) ?? 'Unknown'}
+                      />
                     </div>
                   </VirtualTile>
                 );
