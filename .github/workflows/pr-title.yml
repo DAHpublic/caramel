@@ -1,15 +1,33 @@
 name: Check PR title
 
+# Prüft, ob der PR-Titel mit einem Conventional-Commit-Präfix beginnt
+# (z.B. "feat: ...", "fix(ui): ...", "chore!: ...").
+# Bewusst ohne externe Action und mit `pull_request` statt
+# `pull_request_target`: kein Fremdcode, keine Secrets, und Änderungen an
+# dieser Datei greifen sofort im PR selbst.
+
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
+      - reopened
+      - synchronize
+
+permissions: {}
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v6.1.2
+      - name: Titel prüfen
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+          if [[ "$TITLE" =~ ^($types)(\([^\)]+\))?!?:\ .+ ]]; then
+            echo "PR-Titel ok: $TITLE"
+          else
+            echo "::error title=PR-Titel ungültig::\"$TITLE\" muss mit einem Präfix wie 'feat: ', 'fix: ' oder 'chore: ' beginnen (erlaubt: ${types//|/, })."
+            exit 1
+          fi
