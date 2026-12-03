@@ -750,11 +750,8 @@ export function MemberChangeBadge({
       break;
 
     case 'join':
-      if (isNewChange) {
-        text = 'Newly Joined';
-        iconSrc = Icons.ArrowRight;
-        variant = 'Success';
-      }
+      // Caramel: no badge for joins. The green arrow on every message of a new member
+      // looked like an error indicator in user tests.
       break;
     case 'nameChange':
       if (isNewChange) {

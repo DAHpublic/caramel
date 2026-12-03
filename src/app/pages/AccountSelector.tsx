@@ -9,7 +9,14 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Avatar, Badge, Box, Button, config, Icon, Icons, Text } from 'folds';
-import { Link, Navigate, Outlet, useNavigate } from 'react-router-dom';
+import {
+  Link,
+  Navigate,
+  NavigationType,
+  Outlet,
+  useNavigate,
+  useNavigationType,
+} from 'react-router-dom';
 import { useAtom, useAtomValue } from 'jotai';
 import { AuthLayout, AuthLogo } from '../components/auth-layout';
 import { SequenceCard } from '../components/sequence-card';
@@ -130,11 +137,36 @@ export function AccountSelector() {
   useUnauthThemeManager();
   const navigate = useNavigate();
 
+  const navigationType = useNavigationType();
+  const [sessionUserId, setSessionUserId] = useAtom(sessionUserIdAtom);
+
   const sessions = useSessions();
   useSessionRequest(sessions);
 
+  // Opening the app (start page, bookmark, PWA) continues with the last used account,
+  // like Discord does. The account list only shows up when someone asks for it
+  // ("Switch Accounts") or another tab took over the session (both PUSH navigations).
+  const lastUserId = getLastActiveUserId();
+  const continueAs =
+    navigationType === NavigationType.Pop && lastUserId
+      ? sessions.find((s) => s.userId === lastUserId)
+      : undefined;
+
+  useEffect(() => {
+    if (continueAs && sessionUserId !== continueAs.userId) {
+      setSessionUserId(continueAs.userId);
+    }
+  }, [continueAs, sessionUserId, setSessionUserId]);
+
   if (sessions.length === 0) {
     return <Navigate to={getLoginPath()} replace />;
+  }
+
+  if (continueAs) {
+    if (sessionUserId !== continueAs.userId) return null;
+    const path = getAfterLoginRedirectPath();
+    if (path) deleteAfterLoginRedirectPath();
+    return <Navigate to={path ?? getHomePath()} replace />;
   }
 
   return (

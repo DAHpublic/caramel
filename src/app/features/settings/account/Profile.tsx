@@ -54,6 +54,14 @@ import { CompactUploadCardRenderer } from '../../../components/upload-card';
 import { useCapabilities } from '../../../hooks/useCapabilities';
 import { useClient } from '../../../hooks/useClient';
 import { mxcToHttp } from '../../../../client/mxcToHttp';
+import {
+  ProfileAbout,
+  ProfileAccentColor,
+  ProfileBanner,
+  ProfilePreview,
+  ProfileTimezone,
+  useProfileFieldsSupported,
+} from './ProfileCustomization';
 
 type ProfileProps = {
   profile?: UserProfile;
@@ -326,6 +334,7 @@ export function Profile() {
   const ct = useClient();
   const { userId } = ct.session;
   const profile = useUserProfile(userId);
+  const profileFieldsSupported = useProfileFieldsSupported();
 
   return (
     <Box direction="Column" gap="100">
@@ -339,6 +348,30 @@ export function Profile() {
         <ProfileAvatar userId={userId} profile={profile} />
         <ProfileDisplayName userId={userId} profile={profile} />
       </SequenceCard>
+      <Text size="L400" style={{ marginTop: config.space.S400 }}>
+        Profil gestalten
+      </Text>
+      {profileFieldsSupported ? (
+        <SequenceCard
+          className={SequenceCardStyle}
+          variant="SurfaceVariant"
+          direction="Column"
+          gap="400"
+        >
+          <ProfilePreview userId={userId} profile={profile} />
+          <ProfileBanner userId={userId} profile={profile} />
+          <ProfileAccentColor userId={userId} profile={profile} />
+          <ProfileAbout userId={userId} profile={profile} />
+          <ProfileTimezone userId={userId} profile={profile} />
+        </SequenceCard>
+      ) : (
+        <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
+          <Text size="T300" priority="300">
+            Dein Homeserver unterstützt keine erweiterten Profilfelder (Matrix v1.16). Banner,
+            Akzentfarbe und „Über mich“ sind deshalb nicht verfügbar.
+          </Text>
+        </SequenceCard>
+      )}
     </Box>
   );
 }

@@ -105,7 +105,9 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
 
   const bannerUrl = profile?.bannerUrl
     ? mxcToHttp(ct.session.baseUrl, profile.bannerUrl, useAuthentication).url()
-    : profile && avatarUrl;
+    : // Caramel: mit Akzentfarbe kein verschwommenes Avatar als Ersatz-Banner.
+      profile && !profile.accentColor && avatarUrl;
+  const accentColor = profile?.accentColor;
 
   const dmRoomId = useMemo(
     () => (userId === myUserId ? undefined : getUserDirectRooms(ct, userId)[0]),
@@ -134,12 +136,21 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
   return (
     <PowerLevelsContextProvider value={powerLevels}>
       <PowerLevelTagsContextProvider value={powerLevelTags}>
-        <Box direction="Column">
+        <Box
+          direction="Column"
+          style={{
+            // Caramel: Akzentfarbe tönt die ganze Karte (das Banner liegt darüber).
+            background: accentColor
+              ? `linear-gradient(180deg, ${accentColor}40 0%, ${accentColor}14 60%, transparent 100%)`
+              : undefined,
+          }}
+        >
           <UserHero>
             <UserHeroCover
               userId={userId}
               avatarUrl={avatarUrl}
-              bannerUrl={bannerUrl}
+              bannerUrl={bannerUrl || undefined}
+              accentColor={accentColor}
               hasStatus={!!presence?.status}
             />
             <UserHeroAvatar

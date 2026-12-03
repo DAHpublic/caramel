@@ -32,6 +32,7 @@ export interface Capabilities {
   'org.matrix.msc3882.get_login_token'?: ICapability;
   'm.set_displayname'?: ICapability;
   'm.set_avatar_url'?: ICapability;
+  'm.profile_fields'?: ICapability & { allowed?: string[]; disallowed?: string[] };
   'uk.tcpip.msc4133.profile_fields'?: ICapability;
 }
 

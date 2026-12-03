@@ -12,6 +12,7 @@ import { atomWithLocalStorage } from './utils/atomWithLocalStorage';
 import { getLocalStorageItem, setLocalStorageItem } from '../../client/localStorage';
 
 export type DateFormat =
+  | 'DD.MM.YYYY'
   | 'D MMM YYYY'
   | 'DD/MM/YYYY'
   | 'MM/DD/YYYY'
@@ -91,8 +92,8 @@ const defaultSettings: Settings = {
   showNotifications: true,
   isNotificationSounds: true,
 
-  hour24Clock: false,
-  dateFormatString: 'D MMM YYYY',
+  hour24Clock: true,
+  dateFormatString: 'DD.MM.YYYY',
 
   developerTools: false,
 };

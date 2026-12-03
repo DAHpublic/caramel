@@ -13,6 +13,7 @@ import { getProfile, GetProfileOK } from 'neurone/lib/api/matrix/client/v3/profi
 import { MatrixRequest, parseMatrixResp } from 'neurone/lib/matrix-request';
 import { ObjectReader } from 'neurone/lib/utils';
 import { useClient } from './useClient';
+import { isHexColor, ProfileFieldKey } from '../utils/profileFields';
 
 export type UserPronoun = {
   grammaticalGender?: string;
@@ -32,6 +33,8 @@ export type UserProfile = {
   timezone?: string;
   pronouns?: UserPronoun[];
   biography?: UserBiography;
+  /** Caramel: Akzentfarbe des Profils (#rrggbb). */
+  accentColor?: string;
 };
 
 export const useUserProfileRequest = (
@@ -57,6 +60,7 @@ export const useUserProfileRequest = (
       }
     >(response);
 
+    const accentColor = ObjectReader.string(profile, ProfileFieldKey.AccentColor);
     const pronouns = profile?.['m.pronouns'] ?? profile?.['io.fsky.nyx.pronouns'];
     const bio = profile?.['m.biography'] ?? profile?.['gay.fomx.biography'];
     const bioText = ObjectReader.array(bio, 'm.text');
@@ -69,6 +73,7 @@ export const useUserProfileRequest = (
       avatarUrl: profile?.avatar_url || undefined,
       displayName: profile?.displayname || undefined,
       bannerUrl:
+        ObjectReader.string(profile, ProfileFieldKey.Banner) ??
         ObjectReader.string(profile, 'm.banner_url') ??
         ObjectReader.string(profile, 'chat.commet.profile_banner'),
       timezone: ObjectReader.string(profile, 'm.tz')?.replace(/"/g, ''), // some client add quotes in timezone
@@ -85,6 +90,7 @@ export const useUserProfileRequest = (
             formattedBody: ObjectReader.string(htmlBio, 'body'),
           }
         : undefined,
+      accentColor: isHexColor(accentColor) ? accentColor : undefined,
     };
   }, [request, userId]);
 

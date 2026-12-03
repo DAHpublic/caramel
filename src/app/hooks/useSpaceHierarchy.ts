@@ -204,13 +204,21 @@ const getSpaceJoinedHierarchy = (
       };
       childItems.push(childItem);
     });
-    if (childItems.length === 0) return [];
+    // Caramel: keep empty categories visible (like Discord), so channels can
+    // be added to them right from the sidebar. The root "Channels" group is
+    // only shown when it has rooms or when the server is completely empty.
+    if (childItems.length === 0 && spaceItem.roomId === rootSpaceId) return [];
 
     return {
       spaceItem,
       childItems,
     };
   });
+
+  if (hierarchy.length === 0) {
+    const rootSpaceItem = spaceItems.find((item) => item.roomId === rootSpaceId);
+    if (rootSpaceItem) return [{ spaceItem: rootSpaceItem, childItems: [] }];
+  }
 
   return hierarchy;
 };
