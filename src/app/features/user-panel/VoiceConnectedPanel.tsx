@@ -15,6 +15,8 @@ import { useRoomNavigate } from '../../hooks/useRoomNavigate';
 import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
 import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
+import { MicLevelMeter } from '../call/MicLevelMeter';
+import { ElementCallSetting, useElementCallSetting } from '../../plugins/call/mediaSettings';
 import * as css from './UserPanel.css';
 
 function ToolButton({
@@ -62,7 +64,8 @@ function ToolButton({
 
 function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
   const joined = useCallJoined(callEmbed);
-  const { video, screenshare } = useCallControlState(callEmbed.control);
+  const { video, screenshare, microphone } = useCallControlState(callEmbed.control);
+  const [audioInput] = useElementCallSetting(ElementCallSetting.AudioInput);
   const getRoomName = useGetRoomName(useRoomHeroes());
   const { navigateRoom } = useRoomNavigate();
   const { roomId } = callEmbed;
@@ -105,6 +108,18 @@ function VoiceConnected({ callEmbed }: { callEmbed: CallEmbed }) {
           onClick={hangup}
         />
       </Box>
+      {joined && (
+        <Box alignItems="Center" gap="200" title="Your microphone level">
+          <Icon
+            className={microphone ? undefined : css.MutedIcon}
+            size="50"
+            src={microphone ? Icons.Mic : Icons.MicMute}
+          />
+          <Box grow="Yes">
+            <MicLevelMeter deviceId={audioInput} active={microphone} size="small" segments={16} />
+          </Box>
+        </Box>
+      )}
       <Box gap="100">
         <ToolButton
           label={video ? 'Turn Off Camera' : 'Turn On Camera'}

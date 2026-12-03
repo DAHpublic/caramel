@@ -25,6 +25,8 @@ import { useLivekitSupport } from '../../hooks/useLivekitSupport';
 import { webRTCSupported } from '../../utils/rtc';
 import { useClient } from '../../hooks/useClient';
 import { CameraPreview } from './CameraPreview';
+import { AudioSettingsCard } from './AudioSettingsCard';
+import { useCallPreferences } from '../../state/hooks/callPreferences';
 
 function LivekitServerMissingMessage() {
   return (
@@ -107,6 +109,7 @@ function CallPrescreen() {
   const inOtherCall = callEmbed && callEmbed.roomId !== roomId;
 
   const canJoin = hasPermission && livekitSupported && rtcSupported;
+  const { microphone } = useCallPreferences();
 
   return (
     <Scroll variant="Surface" hideTrack>
@@ -126,6 +129,7 @@ function CallPrescreen() {
           )}
           <CameraPreview />
           <CallMemberRenderer members={callMembers} />
+          {canJoin && !inOtherCall && <AudioSettingsCard microphone={microphone} />}
           <PrescreenControls canJoin={canJoin} />
           <Box className={css.PrescreenMessage} alignItems="Center">
             {!inOtherCall &&

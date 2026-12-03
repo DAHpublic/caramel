@@ -319,45 +319,7 @@ export class CallWidgetDriver extends WidgetDriver {
     let messages = contentMap;
 
     if (encrypted) {
-      const users = Object.keys(contentMap);
-      await this.ct.machine.outgoingRequests.claimKeys(users);
-
-      const encryptedContentMap: { [userId: string]: { [deviceId: string]: object } } = {};
-
-      await Promise.allSettled(
-        Object.entries(contentMap).map(async ([userId, userContentMap]) => {
-          encryptedContentMap[userId] = {};
-
-          await Promise.all(
-            Object.entries(userContentMap).map(async ([deviceId, payload]) => {
-              const userDevice = await this.ct.machine.userTracker.getDevice(userId, deviceId);
-
-              if (!userDevice) {
-                throw new Error(`Device not found: ${userId} / ${deviceId}`);
-              }
-
-              try {
-                const encryptedPayload = userDevice.encryptToDeviceEvent(eventType, payload);
-
-                if (encryptedPayload == null || typeof encryptedPayload !== 'object') {
-                  throw new Error('Encryption returned an invalid payload');
-                }
-
-                encryptedContentMap[userId][deviceId] = encryptedPayload;
-              } catch (error) {
-                const reason = error instanceof Error ? error.message : String(error);
-
-                throw new Error(
-                  `Failed to encrypt to-device event for ${userId} / ${deviceId}: ${reason}`,
-                  { cause: error }
-                );
-              }
-            })
-          );
-        })
-      );
-
-      messages = encryptedContentMap;
+      messages = await this.encryptToDeviceMessages(eventType, contentMap);
     }
 
     const resp = await this.ct.requestAuthJSON(
@@ -372,6 +334,81 @@ export class CallWidgetDriver extends WidgetDriver {
     if (err) {
       throw err;
     }
+  }
+
+  /**
+   * Caramel: Encrypts a to-device payload for every requested device.
+   *
+   * Element Call distributes the per-participant media keys exclusively as
+   * encrypted to-device messages. Previously `encryptToDeviceEvent()` was not
+   * awaited, so a pending Promise was serialised as `{}` and the other
+   * participants never received our media key: we could hear them, but they
+   * could not decrypt (and therefore not hear) us.
+   *
+   * Additionally devices of users we don't share an encrypted room with were
+   * unknown to the OlmMachine and silently skipped. Missing devices are now
+   * fetched with a `/keys/query` before encrypting.
+   */
+  private async encryptToDeviceMessages(
+    eventType: string,
+    contentMap: { [userId: string]: { [deviceId: string]: object } }
+  ): Promise<{ [userId: string]: { [deviceId: string]: object } }> {
+    const { userTracker, outgoingRequests } = this.ct.machine;
+    const users = Object.keys(contentMap);
+
+    const usersWithUnknownDevices: string[] = [];
+    await Promise.all(
+      users.map(async (userId) => {
+        const deviceIds = Object.keys(contentMap[userId]);
+        const devices = await Promise.all(
+          deviceIds.map((deviceId) => userTracker.getDevice(userId, deviceId))
+        );
+        if (devices.some((device) => !device)) usersWithUnknownDevices.push(userId);
+      })
+    );
+
+    if (usersWithUnknownDevices.length > 0) {
+      await userTracker.track(usersWithUnknownDevices);
+      await outgoingRequests.queryKeys(usersWithUnknownDevices);
+    }
+
+    await outgoingRequests.claimKeys(users);
+
+    const encryptedContentMap: { [userId: string]: { [deviceId: string]: object } } = {};
+
+    const results = await Promise.allSettled(
+      users.flatMap((userId) =>
+        Object.entries(contentMap[userId]).map(async ([deviceId, payload]) => {
+          const userDevice = await userTracker.getDevice(userId, deviceId);
+          if (!userDevice) {
+            throw new Error(`Device not found: ${userId} / ${deviceId}`);
+          }
+
+          const encryptedStr = await userDevice.encryptToDeviceEvent(eventType, payload);
+          const encryptedPayload: unknown =
+            typeof encryptedStr === 'string' ? JSON.parse(encryptedStr) : encryptedStr;
+          if (encryptedPayload == null || typeof encryptedPayload !== 'object') {
+            throw new Error(`Encryption returned an invalid payload: ${userId} / ${deviceId}`);
+          }
+
+          encryptedContentMap[userId] = encryptedContentMap[userId] ?? {};
+          encryptedContentMap[userId][deviceId] = encryptedPayload;
+        })
+      )
+    );
+
+    results.forEach((result) => {
+      if (result.status === 'rejected') {
+        // eslint-disable-next-line no-console
+        console.warn('[Caramel call] Failed to encrypt to-device event', eventType, result.reason);
+      }
+    });
+
+    if (Object.keys(encryptedContentMap).length === 0) {
+      throw new Error(`Failed to encrypt to-device event "${eventType}" for any device`);
+    }
+
+    return encryptedContentMap;
   }
 
   public async readRoomAccountData(
