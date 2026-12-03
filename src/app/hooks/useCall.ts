@@ -7,10 +7,11 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useClient } from './useClient';
 import { CallMember, CallSession } from '../../client/call';
 import { useObservableValue } from './useObservableValue';
+import { isCallRoom } from '../utils/room';
 
 export const useCallSession = (roomId: string): CallSession => {
   const ct = useClient();
@@ -34,4 +35,37 @@ export const useCallMembers = (session: CallSession): CallMember[] => {
   const members = useObservableValue(session.members);
 
   return members;
+};
+
+/**
+ * Caramel: how many people are in voice channels among the given rooms, e.g.
+ * to show a speaker badge on a server in the sidebar while friends are talking.
+ */
+export const useActiveVoiceCount = (roomIds: string[]): number => {
+  const ct = useClient();
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const callRooms = roomIds.filter((roomId) => isCallRoom(ct.roomToType.read.get(roomId)));
+    const counts = new Map<string, number>();
+    const publish = () => {
+      let total = 0;
+      counts.forEach((n) => {
+        total += n;
+      });
+      setCount(total);
+    };
+    const unsubs = callRooms.map((roomId) => {
+      const session = ct.callSessions.getSession(roomId);
+      counts.set(roomId, session.members.read.length);
+      return session.members.subscribe((members) => {
+        counts.set(roomId, members.length);
+        publish();
+      });
+    });
+    publish();
+    return () => unsubs.forEach((unsub) => unsub());
+  }, [ct, roomIds]);
+
+  return count;
 };

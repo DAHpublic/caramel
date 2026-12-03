@@ -32,6 +32,7 @@ import {
   Text,
   config,
   toRem,
+  color,
 } from 'folds';
 import { useAtom, useAtomValue } from 'jotai';
 import { putAccountData } from 'neurone/lib/api/matrix/client/v3/user';
@@ -113,6 +114,8 @@ import { useRoomHeroes } from '../../../hooks/storage/useRoomHeros';
 import { GetRoomAvatarCallback, useGetRoomAvatar } from '../../../hooks/storage/useGetRoomAvatar';
 import { useRoomsUnread } from '../../../state/hooks/unread';
 import { unreadRoomsAtom } from '../../../state/room/roomToUnread';
+import { useActiveVoiceCount } from '../../../hooks/useCall';
+import { t } from '../../../i18n';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 
 type SpaceMenuProps = {
@@ -417,6 +420,33 @@ type SpaceTabProps = {
   disabled?: boolean;
   onUnpin?: (roomId: string) => void;
 };
+/** Caramel: green speaker in the corner of a server while people are in voice. */
+function VoiceActivityBadge({ count }: { count: number }) {
+  const label = t('{{count}} in voice', { count });
+  return (
+    <Box
+      aria-label={label}
+      title={label}
+      alignItems="Center"
+      justifyContent="Center"
+      style={{
+        position: 'absolute',
+        right: toRem(2),
+        bottom: toRem(-2),
+        width: toRem(18),
+        height: toRem(18),
+        borderRadius: '50%',
+        background: color.Success.Main,
+        color: color.Success.OnMain,
+        boxShadow: `0 0 0 ${toRem(3)} ${color.Background.Container}`,
+        pointerEvents: 'none',
+      }}
+    >
+      <Icon size="50" src={Icons.VolumeHigh} filled />
+    </Box>
+  );
+}
+
 function SpaceTab({
   spaceId,
   selected,
@@ -441,6 +471,7 @@ function SpaceTab({
   const notifications = useRoomsTotalNotifications(roomsNotifications);
   const unreadRooms = useRoomsUnread(childRooms, unreadRoomsAtom);
   const unreadOrNotification = (notifications && notifications.count > 0) || unreadRooms.size > 0;
+  const voiceCount = useActiveVoiceCount(childRooms);
 
   const spaceName = getName(spaceId) ?? spaceId;
   const avatarMxc = getAvatar(spaceId);
@@ -514,6 +545,7 @@ function SpaceTab({
           <UnreadBadge highlight={notifications.highlight} count={notifications.count} />
         </SidebarItemBadge>
       )}
+      {voiceCount > 0 && !folder && <VoiceActivityBadge count={voiceCount} />}
       {menuAnchor && (
         <PopOut
           anchor={menuAnchor}

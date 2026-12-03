@@ -108,6 +108,8 @@
   "Url Preview in Encrypted Room": "Link-Vorschau in verschlüsselten Kanälen",
   "Use {{key}} + ENTER to send message and ENTER for newline.": "{{key}} + ENTER sendet die Nachricht, ENTER macht eine neue Zeile.",
   "Year": "Jahr",
+  "{{count}} in voice_one": "{{count}} Person im Sprachkanal",
+  "{{count}} in voice_other": "{{count}} Personen im Sprachkanal",
   "{{count}} members_one": "{{count}} Mitglied",
   "{{count}} members_other": "{{count}} Mitglieder",
   "{{count}} results_one": "{{count}} Treffer",
