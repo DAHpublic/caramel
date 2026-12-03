@@ -1,4 +1,9 @@
 {
   "Reconnecting in {{count}} seconds…_one": "Reconnecting in {{count}} second…",
-  "Reconnecting in {{count}} seconds…_other": "Reconnecting in {{count}} seconds…"
+  "Reconnecting in {{count}} seconds…_other": "Reconnecting in {{count}} seconds…",
+  "{{count}} members_one": "{{count}} member",
+  "{{count}} members_other": "{{count}} members",
+  "{{count}} results_one": "{{count}} result",
+  "{{count}} results_other": "{{count}} results",
+  "{{count}} results_zero": "No results"
 }

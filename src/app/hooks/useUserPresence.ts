@@ -49,3 +49,21 @@ export const usePresenceLabel = (): Record<Presence, string> =>
     }),
     []
   );
+
+/**
+ * Caramel: presence of every known user, for Discord-style "Online / Offline"
+ * grouping in the member list. Returns undefined while loading.
+ */
+export const useAllPresence = (): Map<string, Presence> | undefined => {
+  const ct = useClient();
+  const presencePromise = useMemo(() => ct.storage.presence.observableRead.getAll(), [ct]);
+  const result = useObservableValuePromise(presencePromise);
+  const entries = result.value;
+
+  return useMemo(() => {
+    if (!entries) return undefined;
+    const map = new Map<string, Presence>();
+    entries.forEach((entry) => map.set(entry.id, entry.presence ?? 'offline'));
+    return map;
+  }, [entries]);
+};

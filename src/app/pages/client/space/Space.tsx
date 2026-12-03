@@ -19,7 +19,6 @@ import React, {
 import { useNavigate } from 'react-router-dom';
 import { useAtom, useAtomValue } from 'jotai';
 import {
-  Avatar,
   Box,
   Button,
   Icon,
@@ -40,14 +39,10 @@ import FocusTrap from 'focus-trap-react';
 import { postJoin, PostJoinOK } from 'neurone/lib/api/matrix/client/v3/join';
 import { parseMatrixResp, printMatrixError } from 'neurone/lib/matrix-request';
 import { mDirectAtom } from '../../../state/mDirectList';
-import { NavCategory, NavItem, NavItemContent, NavLink } from '../../../components/nav';
+import { NavCategory } from '../../../components/nav';
 import { getSpaceLobbyPath, getSpaceRoomPath, getSpaceSearchPath } from '../../pathUtils';
 import { getMxIdServer } from '../../../utils/matrix';
 import { useSelectedRoom } from '../../../hooks/router/useSelectedRoom';
-import {
-  useSpaceLobbySelected,
-  useSpaceSearchSelected,
-} from '../../../hooks/router/useSelectedSpace';
 import { useSpace } from '../../../hooks/useSpace';
 import { VirtualTile } from '../../../components/virtualizer';
 import { RoomNavItem, ThreadNavItems } from '../../../features/room-nav';
@@ -176,6 +171,19 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
     requestClose();
   };
 
+  // Caramel: overview (lobby) and search moved from the channel list into this
+  // menu, so the channels are the first thing in the sidebar, like Discord.
+  const navigate = useNavigate();
+  const spaceIdOrAlias = ct.roomToAlias.read.get(spaceId) ?? spaceId;
+  const handleOpenLobby = () => {
+    navigate(getSpaceLobbyPath(spaceIdOrAlias));
+    requestClose();
+  };
+  const handleOpenSearch = () => {
+    navigate(getSpaceSearchPath(spaceIdOrAlias));
+    requestClose();
+  };
+
   return (
     <Menu ref={ref} style={{ maxWidth: toRem(200), width: '100vw' }}>
       <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
@@ -240,6 +248,26 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
             </MenuItem>
           </>
         )}
+        <MenuItem
+          onClick={handleOpenSearch}
+          size="300"
+          after={<Icon size="100" src={Icons.Search} />}
+          radii="300"
+        >
+          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+            Search Messages
+          </Text>
+        </MenuItem>
+        <MenuItem
+          onClick={handleOpenLobby}
+          size="300"
+          after={<Icon size="100" src={Icons.Flag} />}
+          radii="300"
+        >
+          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+            Server Overview
+          </Text>
+        </MenuItem>
         <MenuItem
           onClick={handleCopyLink}
           size="300"
@@ -456,8 +484,6 @@ export function Space() {
   const notificationPreferences = useRoomsNotificationPreferencesContext();
 
   const selectedRoomId = useSelectedRoom();
-  const lobbySelected = useSpaceLobbySelected(spaceIdOrAlias);
-  const searchSelected = useSpaceSearchSelected(spaceIdOrAlias);
 
   const [closedCategories, setClosedCategories] = useAtom(useClosedNavCategoriesAtom());
 
@@ -531,40 +557,6 @@ export function Space() {
           {replacementRoomId && (
             <SpaceTombstone roomId={spaceId} replacementRoomId={replacementRoomId} />
           )}
-          <NavCategory>
-            <NavItem variant="Background" radii="400" aria-selected={lobbySelected}>
-              <NavLink to={getSpaceLobbyPath(spaceIdOrAlias)}>
-                <NavItemContent>
-                  <Box as="span" grow="Yes" alignItems="Center" gap="200">
-                    <Avatar size="200" radii="400">
-                      <Icon src={Icons.Flag} size="100" filled={lobbySelected} />
-                    </Avatar>
-                    <Box as="span" grow="Yes">
-                      <Text as="span" size="Inherit" truncate>
-                        Lobby
-                      </Text>
-                    </Box>
-                  </Box>
-                </NavItemContent>
-              </NavLink>
-            </NavItem>
-            <NavItem variant="Background" radii="400" aria-selected={searchSelected}>
-              <NavLink to={getSpaceSearchPath(spaceIdOrAlias)}>
-                <NavItemContent>
-                  <Box as="span" grow="Yes" alignItems="Center" gap="200">
-                    <Avatar size="200" radii="400">
-                      <Icon src={Icons.Search} size="100" filled={searchSelected} />
-                    </Avatar>
-                    <Box as="span" grow="Yes">
-                      <Text as="span" size="Inherit" truncate>
-                        Message Search
-                      </Text>
-                    </Box>
-                  </Box>
-                </NavItemContent>
-              </NavLink>
-            </NavItem>
-          </NavCategory>
           <NavCategory
             style={{
               height: virtualizer.getTotalSize(),
