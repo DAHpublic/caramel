@@ -30,9 +30,6 @@ export function AuthFooter() {
       <Text as="a" size="T300" href={BRAND.privacyUrl} target="_blank" rel="noopener">
         Datenschutz
       </Text>
-      <Text as="a" size="T300" href={BRAND.imprintUrl} target="_blank" rel="noopener">
-        Impressum
-      </Text>
     </Box>
   );
 }

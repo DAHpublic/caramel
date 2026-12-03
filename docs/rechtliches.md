@@ -11,7 +11,7 @@
   Einstellungen unbedingt nötig ist (§ 25 Abs. 2 Nr. 2 TDDDG).
 - **Datenschutzerklärung:** liegt unter `/public/legal/datenschutz.html`, verlinkt
   auf Login/Registrierung (Fußzeile) und in den Einstellungen unter „Über“.
-- **Impressum:** liegt unter `/public/legal/impressum.html`, ebenso verlinkt.
+- **Impressum:** bewusst keins (Entscheidung Dezember 2026, siehe unten).
 - **Platzhalter ausfüllen:** alle gelb markierten Stellen in beiden Seiten.
 
 ## Was geprüft wurde (Stand Dezember 2026)
@@ -39,10 +39,7 @@ wahrscheinlich doch eine Einwilligung. Solche Dienste besser selbst hosten.
 
 ## Was der Betreiber erledigen muss
 
-1. **Platzhalter füllen** in `public/legal/datenschutz.html` und
-   `public/legal/impressum.html`: Name, ladungsfähige Anschrift, E-Mail, Matrix-ID,
-   zuständige Landesdatenschutzbehörde, Stand-Datum. Nach dem Ausfüllen die gelbe
-   Markierung (`class="todo"`) entfernen.
+1. ~~Platzhalter füllen~~: erledigt am 03.12.2026 (Name, E-Mail, Matrix-ID, LDI NRW).
 2. **AV-Vertrag mit netcup abschließen** (Art. 28 DSGVO). netcup bietet ihn im
    Customer Control Panel (CCP), dort den Vertrag zur Auftragsverarbeitung abschließen.
 3. **Aufbewahrungsfristen auf dem Server einstellen** (siehe unten) und die
@@ -61,10 +58,14 @@ Trotzdem gilt: Die **Datenschutzerklärung** muss den Verantwortlichen mit Konta
 nennen (Art. 13 DSGVO). Ob die DSGVO bei einem rein privaten Kreis überhaupt
 greift (Haushaltsausnahme, Art. 2 Abs. 2 lit. c), ist unsicher, weil der Server
 öffentlich erreichbar ist, föderiert und fremde Konten zulässt. Deshalb die
-Empfehlung: Datenschutzerklärung auf jeden Fall, Impressum ist günstig und
-schadet nicht. Wer seine Wohnanschrift nicht veröffentlichen will, kann die
-Impressum-Seite weglassen (Link in `src/app/brand.ts` entfernen), muss aber in
-der Datenschutzerklärung trotzdem erreichbar sein.
+Empfehlung: Datenschutzerklärung auf jeden Fall.
+
+**Entscheidung (Dezember 2026):** kein Impressum, keine Postanschrift. Die
+Datenschutzerklärung nennt Name und E-Mail als Kontakt; eine Postanschrift
+verlangt Art. 13 DSGVO nicht ausdrücklich. Sollte das Angebot einmal öffentlich
+oder geschäftsmäßig werden (offene Registrierung, Spenden, Werbung), muss ein
+Impressum nachgerüstet werden, notfalls mit einer c/o-Adresse eines
+Impressum-Service.
 
 ## Server: Aufbewahrungsfristen
 
