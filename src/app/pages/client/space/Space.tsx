@@ -94,6 +94,7 @@ import { useRoomsUnread } from '../../../state/hooks/unread';
 import { RoomAccessIndicator } from '../../../components/RoomAccessIndicator';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 import { UserPanel } from '../../../features/user-panel';
+import { FirstStepsCard } from '../../../features/onboarding/FirstStepsCard';
 import { SpaceCategoryHeader } from './SpaceCategoryHeader';
 import { UnjoinedChannelItem } from './UnjoinedChannelItem';
 import {
@@ -641,6 +642,7 @@ export function Space() {
           </NavCategory>
         </Box>
       </PageNavContent>
+      <FirstStepsCard />
       <UserPanel />
     </PageNav>
   );
