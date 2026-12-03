@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { useMemo } from 'react';
 import { MessageLayout } from '../state/settings';
+import { t } from '../i18n';
 
 export type MessageLayoutItem = {
   name: string;
@@ -20,15 +21,15 @@ export const useMessageLayoutItems = (): MessageLayoutItem[] =>
     () => [
       {
         layout: MessageLayout.Modern,
-        name: 'Modern',
+        name: t('Modern'),
       },
       {
         layout: MessageLayout.Compact,
-        name: 'Compact',
+        name: t('Compact'),
       },
       {
         layout: MessageLayout.Bubble,
-        name: 'Bubble',
+        name: t('Bubble'),
       },
     ],
     []

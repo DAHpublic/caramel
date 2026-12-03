@@ -9,6 +9,7 @@ Please see LICENSE file in root of repository for full details.
 
 import { useMemo } from 'react';
 import { DateFormat } from '../state/settings';
+import { t } from '../i18n';
 
 export type DateFormatItem = {
   name: string;
@@ -44,7 +45,7 @@ export const useDateFormatItems = (): DateFormatItem[] =>
       },
       {
         format: '',
-        name: 'Custom',
+        name: t('Custom'),
       },
     ],
     []

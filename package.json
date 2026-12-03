@@ -1,7 +1,7 @@
 {
   "name": "caramel",
   "version": "0.1.0",
-  "description": "Caramel \u2013 a Discord-style Matrix client (based on Cinny)",
+  "description": "Caramel – a Discord-style Matrix client (based on Cinny)",
   "main": "index.js",
   "type": "module",
   "engines": {
@@ -60,8 +60,6 @@
     "html-dom-parser": "4.0.0",
     "html-react-parser": "4.2.0",
     "i18next": "23.12.2",
-    "i18next-browser-languagedetector": "8.0.0",
-    "i18next-http-backend": "4.0.4",
     "idb": "8.0.3",
     "immer": "9.0.16",
     "is-hotkey": "0.2.0",

@@ -270,7 +270,7 @@ export function CreateRoomForm({
           <SettingTile
             before={<Icon size="200" src={Icons.ShieldLock} />}
             title="Encrypted Channel"
-            description="End-to-end encrypted. New members and new devices can't read older messages. Can't be turned off later."
+            description="New members and new devices can't read older messages. Can't be turned off later."
             after={
               <Switch
                 variant="Primary"
@@ -418,7 +418,22 @@ export function CreateRoomForm({
           </Text>
         </Box>
       )}
-      <Box shrink="No" direction="Column" gap="200">
+      {/* Caramel: the submit button stays visible at the bottom of the dialog,
+          even on small laptop screens where the form needs to scroll. */}
+      <Box
+        shrink="No"
+        direction="Column"
+        gap="200"
+        style={{
+          position: 'sticky',
+          bottom: 0,
+          zIndex: 1,
+          paddingTop: config.space.S300,
+          paddingBottom: config.space.S400,
+          marginBottom: `calc(-1 * ${config.space.S400})`,
+          background: color.Surface.Container,
+        }}
+      >
         <Button
           type="submit"
           size="500"
