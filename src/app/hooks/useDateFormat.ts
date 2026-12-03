@@ -19,6 +19,10 @@ export const useDateFormatItems = (): DateFormatItem[] =>
   useMemo(
     () => [
       {
+        format: 'DD.MM.YYYY',
+        name: 'DD.MM.YYYY',
+      },
+      {
         format: 'D MMM YYYY',
         name: 'D MMM YYYY',
       },

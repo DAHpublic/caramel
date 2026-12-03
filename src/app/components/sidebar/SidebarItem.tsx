@@ -54,7 +54,15 @@ export function SidebarItemTooltip({
         </Tooltip>
       }
     >
-      {children}
+      {(triggerRef) =>
+        children((element) => {
+          triggerRef(element);
+          // Caramel: the rail icons have no visible text, so screen readers get the tooltip.
+          if (element && typeof tooltip === 'string' && !element.hasAttribute('aria-label')) {
+            element.setAttribute('aria-label', tooltip);
+          }
+        })
+      }
     </TooltipProvider>
   );
 }

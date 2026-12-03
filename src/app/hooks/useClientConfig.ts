@@ -27,6 +27,13 @@ export type ClientConfig = {
   };
 
   hashRouter?: HashRouterConfig;
+
+  /**
+   * Caramel: Homeserver ohne E-Mail-Versand. Dort führt "Passwort vergessen" ins Leere,
+   * deshalb zeigt die Anmeldung stattdessen `passwordResetHint`.
+   */
+  passwordResetDisabledServers?: string[];
+  passwordResetHint?: string;
 };
 
 const ClientConfigContext = createContext<ClientConfig | null>(null);
