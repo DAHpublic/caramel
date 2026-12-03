@@ -28,6 +28,7 @@ import {
 import { useFocusWithin, useHover } from 'react-aria';
 import FocusTrap from 'focus-trap-react';
 import { useAtom, useAtomValue } from 'jotai';
+import { useNavigate } from 'react-router-dom';
 import { NavItem, NavItemContent, NavItemOptions, NavLink } from '../../components/nav';
 import { UnreadBadge, UnreadBadgeCenter } from '../../components/unread-badge';
 import { RoomAvatar, RoomIcon } from '../../components/room-avatar';
@@ -299,6 +300,7 @@ export function RoomNavItem({
   const callSession = useCallSession(roomId);
   const callMembers = useCallMembers(callSession);
   const startCall = useCallStart();
+  const navigate = useNavigate();
   const callEmbed = useCallEmbed();
   const callPref = useAtomValue(useCallPreferencesAtom());
   const autoDiscoveryInfo = useAutoDiscoveryInfo();
@@ -308,31 +310,42 @@ export function RoomNavItem({
     [callMembers]
   );
 
-  const handleStartCall: MouseEventHandler<HTMLAnchorElement> = async (evt) => {
-    const powerLevelsStateObj = await ct.storage.joinRoomState.read.get(
-      getJoinRoomStateId(roomId, StateEvent.RoomPowerLevels, '')
-    );
-    const powerLevels = getPowerLevels(powerLevelsStateObj);
-    const creators = ct.roomToCreators.read.get(roomId);
-    const permissions = getRoomPermissionsAPI(creators, powerLevels);
+  // Caramel: Discord-like voice channels. Clicking a voice channel you are not
+  // in joins it but keeps the current (text) channel open. The call view only
+  // opens when you click the voice channel you are already connected to.
+  const handleVoiceChannelClick: MouseEventHandler<HTMLAnchorElement> = (evt) => {
+    if (callEmbed?.roomId === roomId) return; // already connected: open call view
+    evt.preventDefault();
 
-    const hasCallPermission = permissions.stateEvent(
-      StateEvent.GroupCallMemberPrefix,
-      ct.session.userId
-    );
+    const join = async () => {
+      const powerLevelsStateObj = await ct.storage.joinRoomState.read.get(
+        getJoinRoomStateId(roomId, StateEvent.RoomPowerLevels, '')
+      );
+      const powerLevels = getPowerLevels(powerLevelsStateObj);
+      const creators = ct.roomToCreators.read.get(roomId);
+      const permissions = getRoomPermissionsAPI(creators, powerLevels);
 
-    // Do not join if missing permissions or no livekit support or no webRTC support
-    if (!hasCallPermission || !livekitSupport(autoDiscoveryInfo) || !webRTCSupported()) {
-      return;
-    }
+      const hasCallPermission = permissions.stateEvent(
+        StateEvent.GroupCallMemberPrefix,
+        ct.session.userId
+      );
 
-    // Do not join if already in call
-    if (callEmbed) {
-      return;
-    }
-    // Caramel: like Discord, a single click on a voice channel joins it.
-    if (selected) evt.preventDefault();
-    startCall(roomId, callPref);
+      // Can't join here: open the channel so the reason is shown.
+      if (!hasCallPermission || !livekitSupport(autoDiscoveryInfo) || !webRTCSupported()) {
+        navigate(linkPath);
+        return;
+      }
+
+      // Switching voice channels: leave the current call first.
+      if (callEmbed) {
+        await callEmbed.hangup().catch(() => undefined);
+        await new Promise((resolve) => {
+          setTimeout(resolve, 300);
+        });
+      }
+      startCall(roomId, callPref);
+    };
+    join();
   };
 
   return (
@@ -347,7 +360,7 @@ export function RoomNavItem({
         {...hoverProps}
         {...focusWithinProps}
       >
-        <NavLink to={linkPath} onClick={isVoiceChannel ? handleStartCall : undefined}>
+        <NavLink to={linkPath} onClick={isVoiceChannel ? handleVoiceChannelClick : undefined}>
           <NavItemContent>
             <Box as="span" grow="Yes" alignItems="Center" gap="200">
               <Avatar size="200" radii="400">
