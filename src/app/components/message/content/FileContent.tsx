@@ -273,7 +273,9 @@ export function ReadPdfFile({ body, mimeType, url, encInfo, compact }: ReadPdfFi
           onClick={() => (pdfState.status === AsyncStatus.Success ? setPdfViewer(true) : loadPdf())}
         />
       )}
-      {!compact && pdfState.status === AsyncStatus.Error && renderErrorButton(loadPdf, t('Open PDF'))}
+      {!compact &&
+        pdfState.status === AsyncStatus.Error &&
+        renderErrorButton(loadPdf, t('Open PDF'))}
       {!compact && pdfState.status !== AsyncStatus.Error && (
         <Button
           variant="Secondary"

@@ -9,9 +9,9 @@ Please see LICENSE file in root of repository for full details.
 
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
 import { Box, config, ContainerColor as ContainerColorType, Line, Text } from 'folds';
+import type { GetSyncOK } from 'neurone/lib/api/matrix/client/v3/sync';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { SyncValue } from '../../../client/sync';
-import type { GetSyncOK } from 'neurone/lib/api/matrix/client/v3/sync';
 import { useClient } from '../../hooks/useClient';
 import { getAttemptDelaySec, useRecoveryAttempt } from '../../hooks/useRecoveryAttempt';
 import { useSecondsCountdown } from '../../hooks/useSecondsCountdown';
