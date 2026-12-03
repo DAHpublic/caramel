@@ -101,7 +101,9 @@ export function CreateRoomForm({
   const { additionalCreators, addAdditionalCreator, removeAdditionalCreator } =
     useAdditionalCreators();
   const [federation, setFederation] = useState(true);
-  const [encryption, setEncryption] = useState(false);
+  // Caramel: Kanäle im Space sind offen (Verlauf für alle Mitglieder lesbar), private
+  // Gruppen außerhalb eines Spaces werden standardmäßig verschlüsselt.
+  const [encryption, setEncryption] = useState(!spaceId);
   const [knock, setKnock] = useState(false);
   const [advance, setAdvance] = useState(false);
 
