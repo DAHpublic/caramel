@@ -151,7 +151,9 @@ export const createRoom = async (
     initialState.push(createRoomCallState());
   }
 
-  initialState.push(createRoomJoinRulesState(data.access, data.parentId, data.knock, data.extraAllowRoomIds));
+  initialState.push(
+    createRoomJoinRulesState(data.access, data.parentId, data.knock, data.extraAllowRoomIds)
+  );
 
   const body: PostCreateRoomBody = {
     room_version: data.version,
