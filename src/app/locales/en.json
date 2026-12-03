@@ -7,5 +7,7 @@
   "{{count}} results_other": "{{count}} results",
   "{{count}} results_zero": "No results",
   "{{count}} in voice_one": "{{count}} person in voice",
-  "{{count}} in voice_other": "{{count}} people in voice"
+  "{{count}} in voice_other": "{{count}} people in voice",
+  "{{count}} others_one": "{{count}} other",
+  "{{count}} others_other": "{{count}} others"
 }
