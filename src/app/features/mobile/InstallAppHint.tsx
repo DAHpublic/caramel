@@ -3,6 +3,7 @@ import { Box, Button, config, Icon, IconButton, Icons, Line, Text } from 'folds'
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
 import { t } from '../../i18n';
+import { getNotificationState, usePermissionState } from '../../hooks/usePermission';
 
 const DISMISS_KEY = 'caramel_install_hint_dismissed';
 const NOTIFICATION_DISMISS_KEY = 'caramel_notification_banner_dismissed';
@@ -28,12 +29,6 @@ const isIOS = (): boolean =>
   /iPad|iPhone|iPod/.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-/** The notification banner asks first; only one hint at a time on a small screen. */
-const notificationBannerPending = (): boolean =>
-  'Notification' in window &&
-  window.Notification.permission === 'default' &&
-  !readFlag(NOTIFICATION_DISMISS_KEY);
-
 /**
  * Caramel: on phones, suggest adding Caramel to the home screen. It then opens
  * full screen like an app (the web app already ships a manifest).
@@ -42,6 +37,12 @@ export function InstallAppHint() {
   const screenSize = useScreenSizeContext();
   const [dismissed, setDismissed] = useState(() => readFlag(DISMISS_KEY));
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent>();
+  const notificationPermission = usePermissionState('notifications', getNotificationState());
+  // The notification banner asks first; only one hint at a time on a small screen.
+  const notificationBannerPending =
+    'Notification' in window &&
+    notificationPermission === 'prompt' &&
+    !readFlag(NOTIFICATION_DISMISS_KEY);
 
   useEffect(() => {
     const handler = (evt: Event) => {
@@ -53,7 +54,7 @@ export function InstallAppHint() {
   }, []);
 
   if (screenSize !== ScreenSize.Mobile || dismissed || isStandalone()) return null;
-  if (notificationBannerPending()) return null;
+  if (notificationBannerPending) return null;
   const ios = isIOS();
   if (!installEvent && !ios) return null;
 
