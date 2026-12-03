@@ -62,6 +62,7 @@ import {
   ProfileTimezone,
   useProfileFieldsSupported,
 } from './ProfileCustomization';
+import { t } from '../../../i18n';
 
 type ProfileProps = {
   profile?: UserProfile;
@@ -367,8 +368,9 @@ export function Profile() {
       ) : (
         <SequenceCard className={SequenceCardStyle} variant="SurfaceVariant" direction="Column">
           <Text size="T300" priority="300">
-            Dein Homeserver unterstützt keine erweiterten Profilfelder (Matrix v1.16). Banner,
-            Akzentfarbe und „Über mich“ sind deshalb nicht verfügbar.
+            {t(
+              'Your homeserver does not support extended profile fields (Matrix v1.16), so banner, accent color and "About me" are not available.'
+            )}
           </Text>
         </SequenceCard>
       )}

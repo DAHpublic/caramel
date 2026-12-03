@@ -17,6 +17,7 @@ import CaramelSVG from '../../../../../public/res/svg/caramel.svg';
 import { clearNavToActivePathStore } from '../../../state/navToActivePath';
 import { useClient } from '../../../hooks/useClient';
 import { BRAND } from '../../../brand';
+import { t } from '../../../i18n';
 
 type AboutProps = {
   requestClose: () => void;
@@ -126,7 +127,7 @@ export function About({ requestClose }: AboutProps) {
                 </SequenceCard>
               </Box>
               <Box direction="Column" gap="100">
-                <Text size="L400">Rechtliches</Text>
+                <Text size="L400">{t('Legal')}</Text>
                 <SequenceCard
                   className={SequenceCardStyle}
                   variant="SurfaceVariant"
@@ -134,8 +135,10 @@ export function About({ requestClose }: AboutProps) {
                   gap="400"
                 >
                   <SettingTile
-                    title="Datenschutzerklärung"
-                    description="Welche Daten anfallen, wo sie liegen und welche Rechte du hast."
+                    title={t('Privacy Policy')}
+                    description={t(
+                      'What data is collected, where it is stored and what rights you have.'
+                    )}
                     after={
                       <Button
                         as="a"
@@ -148,7 +151,7 @@ export function About({ requestClose }: AboutProps) {
                         radii="300"
                         outlined
                       >
-                        <Text size="B300">Öffnen</Text>
+                        <Text size="B300">{t('Open')}</Text>
                       </Button>
                     }
                   />

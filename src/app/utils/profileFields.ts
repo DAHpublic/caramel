@@ -68,13 +68,13 @@ export const isHexColor = (value: unknown): value is string =>
 
 /** Farbvorschläge passend zu den Caramel-Themes. */
 export const ACCENT_PRESETS: { name: string; color: string }[] = [
-  { name: 'Karamell', color: '#c8843a' },
+  { name: 'Caramel brown', color: '#c8843a' },
   { name: 'Blurple', color: '#5865f2' },
-  { name: 'Minze', color: '#23a55a' },
-  { name: 'Himbeere', color: '#e0457b' },
-  { name: 'Sonne', color: '#f0b232' },
-  { name: 'Ozean', color: '#1e9bd7' },
-  { name: 'Lavendel', color: '#9b6dd6' },
+  { name: 'Mint', color: '#23a55a' },
+  { name: 'Raspberry', color: '#e0457b' },
+  { name: 'Sun', color: '#f0b232' },
+  { name: 'Ocean', color: '#1e9bd7' },
+  { name: 'Lavender', color: '#9b6dd6' },
   { name: 'Espresso', color: '#4a3426' },
 ];
 
