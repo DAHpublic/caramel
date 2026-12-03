@@ -49,7 +49,7 @@ export function CreateRoomTypeSelector({
               {t('Text Channel')}
             </Text>
             <Text size="T300" priority="300" truncate>
-              - Messages, photos, and videos.
+              - {t('Messages, photos, and videos.')}
             </Text>
           </Box>
         </SettingTile>
@@ -74,7 +74,7 @@ export function CreateRoomTypeSelector({
               {t('Voice Channel')}
             </Text>
             <Text size="T300" priority="300" truncate>
-              - Live audio and video conversations.
+              - {t('Live audio and video conversations.')}
             </Text>
             <BetaNoticeBadge />
           </Box>

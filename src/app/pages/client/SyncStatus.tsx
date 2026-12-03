@@ -11,6 +11,7 @@ import React, { ReactNode, useCallback, useEffect, useState } from 'react';
 import { Box, config, ContainerColor as ContainerColorType, Line, Text } from 'folds';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { SyncValue } from '../../../client/sync';
+import type { GetSyncOK } from 'neurone/lib/api/matrix/client/v3/sync';
 import { useClient } from '../../hooks/useClient';
 import { getAttemptDelaySec, useRecoveryAttempt } from '../../hooks/useRecoveryAttempt';
 import { useSecondsCountdown } from '../../hooks/useSecondsCountdown';
@@ -73,9 +74,15 @@ type StateData = {
 export function SyncStatus() {
   const ct = useClient();
 
-  const [stateData, setStateData] = useState<StateData>({
-    current: ct.sync.observable.read,
-    previous: undefined,
+  // Caramel: this component only mounts after the initial sync finished, so a
+  // pending long-poll at mount time is not "connecting". Treat the unknown
+  // previous state as OK, otherwise the bar showed for up to 30 seconds.
+  const [stateData, setStateData] = useState<StateData>(() => {
+    const current = ct.sync.observable.read;
+    return {
+      current,
+      previous: current === undefined ? [undefined, {} as GetSyncOK] : undefined,
+    };
   });
 
   useEffect(() => {

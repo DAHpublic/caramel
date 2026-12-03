@@ -26,10 +26,10 @@ export function WelcomePage() {
         <PageHeroSection>
           <PageHero
             icon={<img width="70" height="70" src={CaramelSVG} alt="Caramel Logo" />}
-            title={`Welcome to ${BRAND.name}`}
+            title={t('Welcome to {{name}}', { name: BRAND.name })}
             subTitle={
               <span>
-                {BRAND.tagline}{' '}
+                {t(BRAND.tagline)}{' '}
                 <a href={BRAND.releasesUrl} target="_blank" rel="noreferrer noopener">
                   v{BRAND.version}
                 </a>

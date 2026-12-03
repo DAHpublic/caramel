@@ -130,7 +130,7 @@ export function CreateRoomForm({
   const simple = !!spaceId;
   const showMore = !simple || advance;
   let namePlaceholder: string | undefined;
-  if (simple) namePlaceholder = type === CreateRoomType.VoiceRoom ? 'Lounge' : 'new-channel';
+  if (simple) namePlaceholder = type === CreateRoomType.VoiceRoom ? 'Lounge' : t('new-channel');
 
   const allowKnock = access === CreateRoomAccess.Private && knockSupported(selectedRoomVersion);
   const allowKnockRestricted =
