@@ -31,8 +31,8 @@ function RegistrationTokenErrorDialog({
     const { retryTokenInput } = evt.target as HTMLFormElement & {
       retryTokenInput: HTMLInputElement;
     };
-    const t = retryTokenInput.value;
-    onRetry(t);
+    const tokenValue = retryTokenInput.value;
+    onRetry(tokenValue);
   };
 
   return (
@@ -85,10 +85,10 @@ export function RegistrationTokenStageDialog({
   const { errorCode, error, session } = stageData;
 
   const handleSubmit = useCallback(
-    (t: string) => {
+    (tokenValue: string) => {
       submitAuthDict({
         type: AuthType.RegistrationToken,
-        token: t,
+        token: tokenValue,
         session,
       });
     },
