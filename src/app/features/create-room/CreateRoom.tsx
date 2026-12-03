@@ -7,7 +7,7 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import React, { FormEventHandler, useCallback, useEffect, useState } from 'react';
+import React, { FormEventHandler, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Box,
   Button,
@@ -73,12 +73,18 @@ type CreateRoomFormProps = {
   defaultType?: CreateRoomType;
   spaceId?: string;
   onCreate?: (roomId: string) => void;
+  /** Caramel: keep the submit button busy after creation (e.g. while navigating). */
+  pending?: boolean;
+  /** Caramel: the server (root space) – its members may join channels in categories too. */
+  serverId?: string;
 };
 export function CreateRoomForm({
   defaultAccess,
   defaultType,
   spaceId,
   onCreate,
+  pending,
+  serverId,
 }: CreateRoomFormProps) {
   const ct = useClient();
   const alive = useAlive();
@@ -94,9 +100,21 @@ export function CreateRoomForm({
   const allowRestricted = spaceId ? restrictedSupported(selectedRoomVersion) : false;
 
   const [type, setType] = useState(defaultType ?? CreateRoomType.TextRoom);
-  const [access, setAccess] = useState(
+  const [access, setAccessState] = useState(
     defaultAccess ?? (allowRestricted ? CreateRoomAccess.Restricted : CreateRoomAccess.Private)
   );
+  // Caramel: capabilities (room versions) load async. Until the user picks an
+  // access themselves, follow the best default so channels don't end up
+  // invite-only just because the form opened before capabilities arrived.
+  const accessTouched = useRef(false);
+  const setAccess = useCallback((value: CreateRoomAccess) => {
+    accessTouched.current = true;
+    setAccessState(value);
+  }, []);
+  useEffect(() => {
+    if (defaultAccess || accessTouched.current) return;
+    setAccessState(allowRestricted ? CreateRoomAccess.Restricted : CreateRoomAccess.Private);
+  }, [allowRestricted, defaultAccess]);
   const allowAdditionalCreators = creatorsSupported(selectedRoomVersion);
   const { additionalCreators, addAdditionalCreator, removeAdditionalCreator } =
     useAdditionalCreators();
@@ -106,6 +124,12 @@ export function CreateRoomForm({
   const [encryption, setEncryption] = useState(!spaceId);
   const [knock, setKnock] = useState(false);
   const [advance, setAdvance] = useState(false);
+  // Caramel: inside a server we show a slim, Discord-like form (type, name,
+  // private toggle). Everything else lives behind "Advanced Options".
+  const simple = !!spaceId;
+  const showMore = !simple || advance;
+  let namePlaceholder: string | undefined;
+  if (simple) namePlaceholder = type === CreateRoomType.VoiceRoom ? 'Lounge' : 'new-channel';
 
   const allowKnock = access === CreateRoomAccess.Private && knockSupported(selectedRoomVersion);
   const allowKnockRestricted =
@@ -113,7 +137,7 @@ export function CreateRoomForm({
 
   const handleRoomVersionChange = (version: string) => {
     if (!restrictedSupported(version)) {
-      setAccess(CreateRoomAccess.Private);
+      setAccessState(CreateRoomAccess.Private);
     }
     selectRoomVersion(version);
   };
@@ -166,6 +190,7 @@ export function CreateRoomForm({
       knock: roomKnock,
       allowFederation: federation,
       additionalCreators: allowAdditionalCreators ? additionalCreators : undefined,
+      extraAllowRoomIds: serverId && serverId !== spaceId ? [serverId] : undefined,
     }).then(([, roomId]) => {
       if (roomId && alive()) {
         onCreate?.(roomId);
@@ -175,31 +200,32 @@ export function CreateRoomForm({
 
   return (
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
-      {!spaceId && (
+      <Box direction="Column" gap="100">
+        <Text size="L400">{simple ? 'Channel Type' : 'Type'}</Text>
+        <CreateRoomTypeSelector
+          value={type}
+          onSelect={setType}
+          disabled={disabled}
+          getIcon={getCreateRoomTypeToIcon}
+        />
+      </Box>
+      {showMore && (
         <Box direction="Column" gap="100">
-          <Text size="L400">Type</Text>
-          <CreateRoomTypeSelector
-            value={type}
-            onSelect={setType}
+          <Text size="L400">Access</Text>
+          <CreateRoomAccessSelector
+            value={access}
+            onSelect={setAccess}
+            canRestrict={allowRestricted}
             disabled={disabled}
-            getIcon={getCreateRoomTypeToIcon}
+            getIcon={(roomAccess) => getCreateRoomAccessToIcon(roomAccess, type)}
           />
         </Box>
       )}
-      <Box direction="Column" gap="100">
-        <Text size="L400">Access</Text>
-        <CreateRoomAccessSelector
-          value={access}
-          onSelect={setAccess}
-          canRestrict={allowRestricted}
-          disabled={disabled}
-          getIcon={(roomAccess) => getCreateRoomAccessToIcon(roomAccess, type)}
-        />
-      </Box>
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Name</Text>
+        <Text size="L400">{simple ? 'Channel Name' : 'Name'}</Text>
         <Input
           required
+          placeholder={namePlaceholder}
           before={<Icon size="100" src={getCreateRoomAccessToIcon(access, type)} />}
           name="nameInput"
           autoFocus
@@ -210,22 +236,48 @@ export function CreateRoomForm({
           disabled={disabled}
         />
       </Box>
-      <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Topic (Optional)</Text>
-        <TextArea
-          name="topicTextAria"
-          size="500"
+      {simple && !advance && allowRestricted && (
+        <SequenceCard
+          style={{ padding: config.space.S300 }}
           variant="SurfaceVariant"
-          radii="400"
-          disabled={disabled}
-        />
-      </Box>
+          direction="Column"
+          gap="500"
+        >
+          <SettingTile
+            before={<Icon size="200" src={Icons.Lock} />}
+            title="Private Channel"
+            description="Only invited people can see and join. Otherwise every server member can."
+            after={
+              <Switch
+                variant="Primary"
+                value={access === CreateRoomAccess.Private}
+                onChange={(isPrivate) =>
+                  setAccess(isPrivate ? CreateRoomAccess.Private : CreateRoomAccess.Restricted)
+                }
+                disabled={disabled}
+              />
+            }
+          />
+        </SequenceCard>
+      )}
+      {showMore && (
+        <Box shrink="No" direction="Column" gap="100">
+          <Text size="L400">Topic (Optional)</Text>
+          <TextArea
+            name="topicTextAria"
+            size="500"
+            variant="SurfaceVariant"
+            radii="400"
+            disabled={disabled}
+          />
+        </Box>
+      )}
 
       {access === CreateRoomAccess.Public && <CreateRoomAliasInput disabled={disabled} />}
 
       <Box shrink="No" direction="Column" gap="100">
         <Box gap="200" alignItems="End">
-          <Text size="L400">Options</Text>
+          <Text size="L400">{showMore ? 'Options' : ''}</Text>
           <Box grow="Yes" justifyContent="End">
             <Chip
               radii="Pill"
@@ -237,7 +289,7 @@ export function CreateRoomForm({
             </Chip>
           </Box>
         </Box>
-        {allowAdditionalCreators && (
+        {showMore && allowAdditionalCreators && (
           <SequenceCard
             style={{ padding: config.space.S300 }}
             variant="SurfaceVariant"
@@ -251,7 +303,7 @@ export function CreateRoomForm({
             />
           </SequenceCard>
         )}
-        {access !== CreateRoomAccess.Public && (
+        {showMore && access !== CreateRoomAccess.Public && (
           <>
             <SequenceCard
               style={{ padding: config.space.S300 }}
@@ -296,25 +348,27 @@ export function CreateRoomForm({
           </>
         )}
 
-        <SequenceCard
-          style={{ padding: config.space.S300 }}
-          variant="SurfaceVariant"
-          direction="Column"
-          gap="500"
-        >
-          <SettingTile
-            title="Allow Federation"
-            description="Users from other servers can join."
-            after={
-              <Switch
-                variant="Primary"
-                value={federation}
-                onChange={setFederation}
-                disabled={disabled}
-              />
-            }
-          />
-        </SequenceCard>
+        {showMore && (
+          <SequenceCard
+            style={{ padding: config.space.S300 }}
+            variant="SurfaceVariant"
+            direction="Column"
+            gap="500"
+          >
+            <SettingTile
+              title="Allow Federation"
+              description="Users from other servers can join."
+              after={
+                <Switch
+                  variant="Primary"
+                  value={federation}
+                  onChange={setFederation}
+                  disabled={disabled}
+                />
+              }
+            />
+          </SequenceCard>
+        )}
         {advance && (
           <RoomVersionSelector
             versions={roomVersions?.available ? Object.keys(roomVersions.available) : ['1']}
@@ -325,11 +379,11 @@ export function CreateRoomForm({
         )}
       </Box>
 
-      {error && (
+      {(error || respError) && (
         <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="200">
           <Icon src={Icons.Warning} filled size="100" />
           <Text size="T300" style={{ color: color.Critical.Main }}>
-            {error && <b>error.message</b>}
+            {error && <b>{error.message}</b>}
             {respError &&
               (respError.data.errcode === ErrorCode.M_LIMIT_EXCEEDED ? (
                 <b>
@@ -348,10 +402,10 @@ export function CreateRoomForm({
           size="500"
           variant="Primary"
           radii="400"
-          disabled={disabled}
-          before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
+          disabled={disabled || pending}
+          before={(loading || pending) && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">Create</Text>
+          <Text size="B500">{simple ? 'Create Channel' : 'Create'}</Text>
         </Button>
       </Box>
     </Box>

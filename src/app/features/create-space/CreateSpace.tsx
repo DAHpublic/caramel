@@ -7,7 +7,7 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import React, { FormEventHandler, useCallback, useEffect, useState } from 'react';
+import React, { FormEventHandler, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Box,
   Button,
@@ -75,9 +75,21 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
 
   const allowRestricted = spaceId ? restrictedSupported(selectedRoomVersion) : false;
 
-  const [access, setAccess] = useState(
+  const [access, setAccessState] = useState(
     defaultAccess ?? (allowRestricted ? CreateRoomAccess.Restricted : CreateRoomAccess.Private)
   );
+  // Caramel: capabilities (room versions) load async. Until the user picks an
+  // access themselves, follow the best default so channels don't end up
+  // invite-only just because the form opened before capabilities arrived.
+  const accessTouched = useRef(false);
+  const setAccess = useCallback((value: CreateRoomAccess) => {
+    accessTouched.current = true;
+    setAccessState(value);
+  }, []);
+  useEffect(() => {
+    if (defaultAccess || accessTouched.current) return;
+    setAccessState(allowRestricted ? CreateRoomAccess.Restricted : CreateRoomAccess.Private);
+  }, [allowRestricted, defaultAccess]);
 
   const allowAdditionalCreators = creatorsSupported(selectedRoomVersion);
   const { additionalCreators, addAdditionalCreator, removeAdditionalCreator } =
@@ -85,6 +97,9 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
   const [federation, setFederation] = useState(true);
   const [knock, setKnock] = useState(false);
   const [advance, setAdvance] = useState(false);
+  // Caramel: a space inside a server is a "category". Keep that form slim.
+  const simple = !!spaceId;
+  const showMore = !simple || advance;
 
   const allowKnock = access === CreateRoomAccess.Private && knockSupported(selectedRoomVersion);
   const allowKnockRestricted =
@@ -92,7 +107,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
 
   const handleRoomVersionChange = (version: string) => {
     if (!restrictedSupported(version)) {
-      setAccess(CreateRoomAccess.Private);
+      setAccessState(CreateRoomAccess.Private);
     }
     selectRoomVersion(version);
   };
@@ -150,20 +165,23 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
 
   return (
     <Box as="form" onSubmit={handleSubmit} grow="Yes" direction="Column" gap="500">
-      <Box direction="Column" gap="100">
-        <Text size="L400">Access</Text>
-        <CreateRoomAccessSelector
-          value={access}
-          onSelect={setAccess}
-          canRestrict={allowRestricted}
-          disabled={disabled}
-          getIcon={getCreateSpaceAccessToIcon}
-        />
-      </Box>
+      {showMore && (
+        <Box direction="Column" gap="100">
+          <Text size="L400">Access</Text>
+          <CreateRoomAccessSelector
+            value={access}
+            onSelect={setAccess}
+            canRestrict={allowRestricted}
+            disabled={disabled}
+            getIcon={getCreateSpaceAccessToIcon}
+          />
+        </Box>
+      )}
       <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Name</Text>
+        <Text size="L400">{simple ? 'Category Name' : 'Name'}</Text>
         <Input
           required
+          placeholder={simple ? 'e.g. Gaming' : undefined}
           before={<Icon size="100" src={getCreateSpaceAccessToIcon(access)} />}
           name="nameInput"
           autoFocus
@@ -174,22 +192,48 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
           disabled={disabled}
         />
       </Box>
-      <Box shrink="No" direction="Column" gap="100">
-        <Text size="L400">Topic (Optional)</Text>
-        <TextArea
-          name="topicTextAria"
-          size="500"
+      {simple && !advance && allowRestricted && (
+        <SequenceCard
+          style={{ padding: config.space.S300 }}
           variant="SurfaceVariant"
-          radii="400"
-          disabled={disabled}
-        />
-      </Box>
+          direction="Column"
+          gap="500"
+        >
+          <SettingTile
+            before={<Icon size="200" src={Icons.Lock} />}
+            title="Private Category"
+            description="Only invited people can see it. Otherwise every server member can."
+            after={
+              <Switch
+                variant="Primary"
+                value={access === CreateRoomAccess.Private}
+                onChange={(isPrivate) =>
+                  setAccess(isPrivate ? CreateRoomAccess.Private : CreateRoomAccess.Restricted)
+                }
+                disabled={disabled}
+              />
+            }
+          />
+        </SequenceCard>
+      )}
+      {showMore && (
+        <Box shrink="No" direction="Column" gap="100">
+          <Text size="L400">Topic (Optional)</Text>
+          <TextArea
+            name="topicTextAria"
+            size="500"
+            variant="SurfaceVariant"
+            radii="400"
+            disabled={disabled}
+          />
+        </Box>
+      )}
 
       {access === CreateRoomAccess.Public && <CreateRoomAliasInput disabled={disabled} />}
 
       <Box shrink="No" direction="Column" gap="100">
         <Box gap="200" alignItems="End">
-          <Text size="L400">Options</Text>
+          <Text size="L400">{showMore ? 'Options' : ''}</Text>
           <Box grow="Yes" justifyContent="End">
             <Chip
               radii="Pill"
@@ -201,7 +245,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
             </Chip>
           </Box>
         </Box>
-        {allowAdditionalCreators && (
+        {showMore && allowAdditionalCreators && (
           <SequenceCard
             style={{ padding: config.space.S300 }}
             variant="SurfaceVariant"
@@ -232,25 +276,27 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
           </SequenceCard>
         )}
 
-        <SequenceCard
-          style={{ padding: config.space.S300 }}
-          variant="SurfaceVariant"
-          direction="Column"
-          gap="500"
-        >
-          <SettingTile
-            title="Allow Federation"
-            description="Users from other servers can join."
-            after={
-              <Switch
-                variant="Primary"
-                value={federation}
-                onChange={setFederation}
-                disabled={disabled}
-              />
-            }
-          />
-        </SequenceCard>
+        {showMore && (
+          <SequenceCard
+            style={{ padding: config.space.S300 }}
+            variant="SurfaceVariant"
+            direction="Column"
+            gap="500"
+          >
+            <SettingTile
+              title="Allow Federation"
+              description="Users from other servers can join."
+              after={
+                <Switch
+                  variant="Primary"
+                  value={federation}
+                  onChange={setFederation}
+                  disabled={disabled}
+                />
+              }
+            />
+          </SequenceCard>
+        )}
         {advance && (
           <RoomVersionSelector
             versions={roomVersions?.available ? Object.keys(roomVersions.available) : ['1']}
@@ -265,7 +311,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
         <Box style={{ color: color.Critical.Main }} alignItems="Center" gap="200">
           <Icon src={Icons.Warning} filled size="100" />
           <Text size="T300" style={{ color: color.Critical.Main }}>
-            {error && <b>error.message</b>}
+            {error && <b>{error.message}</b>}
             {respError &&
               (respError.data.errcode === ErrorCode.M_LIMIT_EXCEEDED ? (
                 <b>
@@ -287,7 +333,7 @@ export function CreateSpaceForm({ defaultAccess, spaceId, onCreate }: CreateSpac
           disabled={disabled}
           before={loading && <Spinner variant="Primary" fill="Solid" size="200" />}
         >
-          <Text size="B500">Create</Text>
+          <Text size="B500">{simple ? 'Create Category' : 'Create'}</Text>
         </Button>
       </Box>
     </Box>
