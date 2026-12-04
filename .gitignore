@@ -7,3 +7,10 @@ devAssets
 .idea
 __pycache__/
 caramel-dev-ca.crt
+
+# Secrets: nie einchecken (Vorlage bleibt erlaubt)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
