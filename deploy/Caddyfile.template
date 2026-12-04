@@ -52,7 +52,3 @@ rtc.__DOMAIN__ {
 		respond 404
 	}
 }
-
-srv01.__DOMAIN__ {
-	respond 404
-}

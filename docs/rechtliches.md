@@ -12,8 +12,10 @@
 - **Datenschutzerklärung:** liegt unter `/public/legal/datenschutz.html`, verlinkt
   auf Login/Registrierung (Fußzeile) und in den Einstellungen unter „Über“.
 - **Impressum:** bewusst keins (Entscheidung Dezember 2026, siehe unten).
-- **Platzhalter:** Domain und Betreiber (`__DOMAIN__`, `__BETREIBER_*__`) stehen nicht im
-  Repo, sondern werden beim Deployment mit `deploy/prepare-web.sh` eingesetzt.
+- **Platzhalter:** Domain, Betreiber, Hoster und Aufsichtsbehörde (`__DOMAIN__`,
+  `__BETREIBER_*__`, `__HOSTER__`, `__AUFSICHTSBEHOERDE__`) stehen nicht im Repo. Sie
+  kommen aus der lokalen, gitignorten `deploy/.env.web` (Vorlage `deploy/web.env.example`)
+  und werden beim Deployment mit `deploy/prepare-web.sh` eingesetzt.
 
 ## Was geprüft wurde (Stand Dezember 2026)
 
@@ -40,10 +42,10 @@ wahrscheinlich doch eine Einwilligung. Solche Dienste besser selbst hosten.
 
 ## Was der Betreiber erledigen muss
 
-1. ~~Platzhalter füllen~~: erledigt am 03.12.2026. Name, E-Mail und Matrix-ID setzt
-   `deploy/prepare-web.sh` beim Deployment ein.
-2. **AV-Vertrag mit netcup abschließen** (Art. 28 DSGVO). netcup bietet ihn im
-   Customer Control Panel (CCP), dort den Vertrag zur Auftragsverarbeitung abschließen.
+1. **Platzhalter füllen:** `deploy/web.env.example` nach `deploy/.env.web` kopieren und
+   ausfüllen. `deploy/prepare-web.sh` setzt die Werte beim Deployment ein.
+2. **AV-Vertrag mit dem Hoster abschließen** (Art. 28 DSGVO). Die meisten Hoster bieten
+   ihn im Kundenbereich zum Abschließen an.
 3. **Aufbewahrungsfristen auf dem Server einstellen** (siehe unten) und die
    Zahlen in der Datenschutzerklärung anpassen, falls sie abweichen.
 4. Neue Nutzer beim Einladen kurz auf die Datenschutzerklärung hinweisen.
@@ -105,7 +107,7 @@ redaction_retention_period: 7d
 ```
 
 **Backups:** alte Sicherungen nach 7 Tagen löschen (z. B. `find … -mtime +7 -delete`
-im Backup-Skript). netcup-Snapshots haben eigene Fristen.
+im Backup-Skript). Snapshots beim Hoster haben eigene Fristen.
 
 ## Optional
 

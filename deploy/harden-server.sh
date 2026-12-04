@@ -12,7 +12,7 @@ usermod -aG sudo admin
 echo "admin ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/90-admin && chmod 440 /etc/sudoers.d/90-admin
 install -d -m 700 -o admin -g admin /home/admin/.ssh
 install -m 600 -o admin -g admin /root/.ssh/authorized_keys /home/admin/.ssh/authorized_keys
-timedatectl set-timezone Europe/Berlin
+timedatectl set-timezone "${TIMEZONE:-Europe/Berlin}"
 
 cat > /etc/ssh/sshd_config.d/00-hardening.conf <<CONF
 PermitRootLogin no
