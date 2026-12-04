@@ -12,6 +12,7 @@ import { configClass, varsClass } from 'folds';
 import { DefaultTheme, ThemeContextProvider, useActiveTheme } from '../hooks/useTheme';
 import { useSetting } from '../state/hooks/settings';
 import { ContainerColor } from '../styles/ContainerColor.css';
+import { applyRuntimeTheme, clearRuntimeTheme } from '../theme/runtimeTheme';
 
 export const useUnauthThemeManager = () => {
   useEffect(() => {
@@ -22,6 +23,7 @@ export const useUnauthThemeManager = () => {
       ...ContainerColor({ variant: 'Background' }).split(' ')
     );
     // Caramel: always greet people with the familiar Discord colors before login.
+    clearRuntimeTheme();
     document.documentElement.classList.add(...DefaultTheme.classNames);
   }, []);
 };
@@ -39,6 +41,8 @@ export function AuthRouteThemeManager({ children }: { children: ReactNode }) {
     );
 
     document.documentElement.classList.add(...activeTheme.classNames);
+    if (activeTheme.palette) applyRuntimeTheme(activeTheme.palette);
+    else clearRuntimeTheme();
 
     if (monochromeMode) {
       document.documentElement.style.filter = 'grayscale(1)';

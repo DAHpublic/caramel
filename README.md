@@ -1,8 +1,9 @@
 # Caramel 🍬
 
 Ein Matrix-Client im Discord-Stil für Freundeskreise: Server (Spaces) mit
-Text- und Sprachkanälen, Dateien, Mitgliederliste und vier Themes
-(Discord, Light, Dark, Venyl).
+Text- und Sprachkanälen, Dateien, Mitgliederliste und vielen Themes
+(Discord, Light, Dark, Classic, Schokolade, vier Catppuccin-Frappé-Themes
+und ein eigenes Design aus den Frappé-Farben).
 
 Caramel ist ein Fork von [Cinny](https://github.com/cinnyapp/cinny) und steht
 wie Cinny unter der AGPL-3.0.

@@ -10,6 +10,7 @@ Please see LICENSE file in root of repository for full details.
 import { WritableAtom } from 'jotai';
 import { atomWithLocalStorage } from './utils/atomWithLocalStorage';
 import { getLocalStorageItem, setLocalStorageItem } from '../../client/localStorage';
+import { CustomThemeConfig, migrateThemeId } from '../theme/palettes';
 
 export type DateFormat =
   | 'DD.MM.YYYY'
@@ -31,6 +32,8 @@ export interface Settings {
   useSystemTheme: boolean;
   lightThemeId?: string;
   darkThemeId?: string;
+  /** Caramel: the user's own theme, built from Catppuccin Frappé colors. */
+  customTheme?: CustomThemeConfig;
   monochromeMode?: boolean;
   isMarkdown: boolean;
   editorToolbar: boolean;
@@ -69,6 +72,7 @@ const defaultSettings: Settings = {
   useSystemTheme: false,
   lightThemeId: undefined,
   darkThemeId: undefined,
+  customTheme: undefined,
   monochromeMode: false,
   isMarkdown: true,
   editorToolbar: false,
@@ -118,7 +122,21 @@ export const makeSettingsAtom = (userId: string): SettingsAtom => {
       }
       // end of migration
 
-      return getLocalStorageItem<Settings>(key, migrateSettings);
+      const settings = getLocalStorageItem<Settings>(key, migrateSettings);
+      // Caramel: "Venyl" became "Schokolade"; carry the stored choice over.
+      const themeId = migrateThemeId(settings.themeId);
+      const lightThemeId = migrateThemeId(settings.lightThemeId);
+      const darkThemeId = migrateThemeId(settings.darkThemeId);
+      if (
+        themeId !== settings.themeId ||
+        lightThemeId !== settings.lightThemeId ||
+        darkThemeId !== settings.darkThemeId
+      ) {
+        const migrated = { ...settings, themeId, lightThemeId, darkThemeId };
+        setLocalStorageItem(key, migrated);
+        return migrated;
+      }
+      return settings;
     },
     (key, settings) => {
       setLocalStorageItem(key, settings);

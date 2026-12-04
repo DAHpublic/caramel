@@ -81,3 +81,74 @@ export const PreviewInput = style({
   borderRadius: toRem(4),
   marginTop: toRem(2),
 });
+
+/* ---------- Custom theme editor ---------- */
+
+export const EditorLayout = style({
+  display: 'grid',
+  gridTemplateColumns: `minmax(${toRem(150)}, ${toRem(220)}) 1fr`,
+  gap: config.space.S400,
+  alignItems: 'start',
+  '@media': {
+    'screen and (max-width: 600px)': { gridTemplateColumns: '1fr' },
+  },
+});
+
+export const RoleList = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: config.space.S100,
+});
+
+export const RoleButton = style({
+  all: 'unset',
+  boxSizing: 'border-box',
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  gap: config.space.S200,
+  padding: `${config.space.S100} ${config.space.S200}`,
+  borderRadius: config.radii.R300,
+  border: `${config.borderWidth.B300} solid transparent`,
+  selectors: {
+    '&:hover': { backgroundColor: color.SurfaceVariant.ContainerHover },
+    '&:focus-visible': { outline: `${config.borderWidth.B600} solid ${color.Other.FocusRing}` },
+    '&[aria-expanded=true]': {
+      borderColor: color.SurfaceVariant.ContainerLine,
+      backgroundColor: color.SurfaceVariant.ContainerActive,
+    },
+  },
+});
+
+export const RoleSwatch = style({
+  flexShrink: 0,
+  width: toRem(20),
+  height: toRem(20),
+  borderRadius: config.radii.R300,
+  boxShadow: `inset 0 0 0 ${config.borderWidth.B300} rgba(127, 127, 127, 0.5)`,
+});
+
+export const SwatchGrid = style({
+  display: 'grid',
+  gridTemplateColumns: `repeat(auto-fill, minmax(${toRem(32)}, 1fr))`,
+  gap: config.space.S200,
+  padding: `${config.space.S200} ${config.space.S200} ${config.space.S300}`,
+});
+
+export const Swatch = style({
+  all: 'unset',
+  boxSizing: 'border-box',
+  cursor: 'pointer',
+  aspectRatio: '1',
+  borderRadius: '50%',
+  boxShadow: `inset 0 0 0 ${config.borderWidth.B300} rgba(127, 127, 127, 0.45)`,
+  transition: 'transform 100ms ease',
+  selectors: {
+    '&:hover': { transform: 'scale(1.12)' },
+    '&:focus-visible': { outline: `${config.borderWidth.B600} solid ${color.Other.FocusRing}` },
+    '&[aria-checked=true]': {
+      outline: `${config.borderWidth.B600} solid ${color.Primary.Main}`,
+      outlineOffset: toRem(2),
+    },
+  },
+});

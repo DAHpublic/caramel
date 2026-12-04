@@ -7,6 +7,9 @@ generated from these in src/colors.css.ts. Kept as a plain module so the
 settings UI can render theme previews from the same values.
 */
 
+import chroma from 'chroma-js';
+import { FrappeColorName, frappe, isFrappeColorName } from './frappe';
+
 export type ThemePalette = {
   id: string;
   name: string;
@@ -83,10 +86,10 @@ export const darkPalette: ThemePalette = {
   critical: '#F0565C',
 };
 
-/** Venyl: black like a record, dark brown like its label, cream like the sleeve. */
-export const venylPalette: ThemePalette = {
-  id: 'venyl-theme',
-  name: 'Venyl',
+/** Schokolade (formerly "Venyl"): black, dark brown and cream, like a box of pralines. */
+export const schokoladePalette: ThemePalette = {
+  id: 'schokolade-theme',
+  name: 'Schokolade',
   rail: '#120E0C',
   dark: true,
   background: '#2A1D16',
@@ -102,9 +105,145 @@ export const venylPalette: ThemePalette = {
   critical: '#E2725E',
 };
 
+/** Classic: cream white paper with black ink and brown accents. */
+export const classicPalette: ThemePalette = {
+  id: 'classic-theme',
+  name: 'Classic',
+  rail: '#E4D9C5',
+  dark: false,
+  background: '#F2EBDD',
+  surface: '#FBF8F1',
+  surfaceVariant: '#EFE7D8',
+  text: '#1B1714',
+  primary: '#7B4A2B',
+  onPrimary: '#FFFFFF',
+  secondary: '#1B1714',
+  onSecondary: '#FBF8F1',
+  success: '#2E7D4F',
+  warning: '#946000',
+  critical: '#B3362E',
+};
+
+/** Pick the readable one of two colors on top of a background. */
+const readableOn = (background: string, a: string, b: string): string =>
+  chroma.contrast(background, a) >= chroma.contrast(background, b) ? a : b;
+
+/** Catppuccin Frappé base with one accent color. */
+const frappePalette = (id: string, name: string, accent: string): ThemePalette => ({
+  id,
+  name,
+  rail: frappe.crust,
+  dark: true,
+  background: frappe.mantle,
+  surface: frappe.base,
+  surfaceVariant: frappe.surface0,
+  text: frappe.text,
+  primary: accent,
+  onPrimary: frappe.crust,
+  secondary: frappe.text,
+  onSecondary: frappe.crust,
+  success: frappe.green,
+  warning: frappe.yellow,
+  critical: frappe.red,
+});
+
+export const frappeMauvePalette = frappePalette('frappe-mauve-theme', 'Frappé Mauve', frappe.mauve);
+export const frappeBluePalette = frappePalette('frappe-blue-theme', 'Frappé Blue', frappe.blue);
+export const frappePeachPalette = frappePalette('frappe-peach-theme', 'Frappé Peach', frappe.peach);
+export const frappeTealPalette = frappePalette('frappe-teal-theme', 'Frappé Teal', frappe.teal);
+
 export const themePalettes: ThemePalette[] = [
   discordPalette,
   lightPalette,
   darkPalette,
-  venylPalette,
+  classicPalette,
+  schokoladePalette,
+  frappeMauvePalette,
+  frappeBluePalette,
+  frappePeachPalette,
+  frappeTealPalette,
 ];
+
+/** Theme ids that were renamed. Stored settings are moved over on load. */
+export const renamedThemeIds: Record<string, string> = {
+  'venyl-theme': schokoladePalette.id,
+};
+
+export const migrateThemeId = (id: string | undefined): string | undefined =>
+  id ? renamedThemeIds[id] ?? id : id;
+
+/* ---------- Custom theme built from Frappé colors ---------- */
+
+export const CUSTOM_THEME_ID = 'custom-theme';
+
+export type CustomThemeRole =
+  | 'rail'
+  | 'background'
+  | 'surface'
+  | 'surfaceVariant'
+  | 'text'
+  | 'primary'
+  | 'success'
+  | 'warning'
+  | 'critical';
+
+export type CustomThemeConfig = Record<CustomThemeRole, FrappeColorName>;
+
+export const customThemeRoles: CustomThemeRole[] = [
+  'rail',
+  'background',
+  'surface',
+  'surfaceVariant',
+  'text',
+  'primary',
+  'success',
+  'warning',
+  'critical',
+];
+
+export const defaultCustomTheme: CustomThemeConfig = {
+  rail: 'crust',
+  background: 'mantle',
+  surface: 'base',
+  surfaceVariant: 'surface0',
+  text: 'text',
+  primary: 'mauve',
+  success: 'green',
+  warning: 'yellow',
+  critical: 'red',
+};
+
+/** Fill gaps / drop unknown values, so broken stored settings never crash the app. */
+export const normalizeCustomTheme = (value: unknown): CustomThemeConfig => {
+  const input = (typeof value === 'object' && value) || {};
+  const result = { ...defaultCustomTheme };
+  customThemeRoles.forEach((role) => {
+    const v = (input as Record<string, unknown>)[role];
+    if (isFrappeColorName(v)) result[role] = v;
+  });
+  return result;
+};
+
+export const makeCustomPalette = (config: CustomThemeConfig): ThemePalette => {
+  const c = (role: CustomThemeRole) => frappe[config[role]];
+  const surface = c('surface');
+  const text = c('text');
+  const primary = c('primary');
+  return {
+    id: CUSTOM_THEME_ID,
+    name: 'Custom theme',
+    dark: chroma(surface).luminance() < 0.3,
+    rail: c('rail'),
+    background: c('background'),
+    surface,
+    surfaceVariant: c('surfaceVariant'),
+    text,
+    primary,
+    onPrimary: readableOn(primary, frappe.crust, '#FFFFFF'),
+    secondary: text,
+    onSecondary: readableOn(text, frappe.crust, '#FFFFFF'),
+    success: c('success'),
+    warning: c('warning'),
+    critical: c('critical'),
+  };
+};
