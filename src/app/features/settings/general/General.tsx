@@ -61,7 +61,8 @@ import { useMessageSpacingItems } from '../../../hooks/useMessageSpacing';
 import { useDateFormatItems } from '../../../hooks/useDateFormat';
 import { SequenceCardStyle } from '../styles.css';
 import { StartPage } from './StartPage';
-import { ThemePreviewPicker } from '../../../components/theme-preview';
+import { ThemeEditor, ThemePreviewPicker } from '../../../components/theme-preview';
+import { CUSTOM_THEME_ID } from '../../../theme/palettes';
 import {
   detectSystemLanguage,
   getLanguagePreference,
@@ -353,6 +354,25 @@ function Appearance() {
           selectedId={themeId ?? DefaultTheme.id}
           onSelect={setThemeId}
           disabled={systemTheme}
+        />
+      </SequenceCard>
+
+      <SequenceCard
+        className={SequenceCardStyle}
+        variant="SurfaceVariant"
+        direction="Column"
+        gap="400"
+      >
+        <SettingTile
+          title={t('Custom theme')}
+          description={t(
+            'Build your own theme from the Catppuccin Frappé colors. Pick an area, then a color.'
+          )}
+        />
+        <ThemeEditor
+          active={!systemTheme && themeId === CUSTOM_THEME_ID}
+          disabled={systemTheme}
+          onUse={() => setThemeId(CUSTOM_THEME_ID)}
         />
       </SequenceCard>
 

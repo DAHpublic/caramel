@@ -6,10 +6,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 import React from 'react';
 import { Box, Icon, Icons, Text } from 'folds';
 import { ThemePalette, themePalettes } from '../../theme/palettes';
+import { useCustomTheme } from '../../hooks/useTheme';
 import * as css from './ThemePreview.css';
 import { t } from '../../i18n';
 
-function MiniPreview({ palette: p }: { palette: ThemePalette }) {
+export function MiniPreview({ palette: p }: { palette: ThemePalette }) {
   const muted = `${p.text}55`;
   return (
     <div className={css.Preview} aria-hidden>
@@ -42,9 +43,11 @@ type ThemePreviewPickerProps = {
 
 /** Visual theme chooser: one mini preview card per Caramel theme. */
 export function ThemePreviewPicker({ selectedId, onSelect, disabled }: ThemePreviewPickerProps) {
+  const customTheme = useCustomTheme();
+  const palettes = customTheme.palette ? [...themePalettes, customTheme.palette] : themePalettes;
   return (
     <div className={css.ThemeGrid} role="group" aria-label={t('Theme')}>
-      {themePalettes.map((palette) => {
+      {palettes.map((palette) => {
         const selected = palette.id === selectedId;
         return (
           <button
@@ -59,7 +62,7 @@ export function ThemePreviewPicker({ selectedId, onSelect, disabled }: ThemePrev
             <Box alignItems="Center" gap="100">
               {selected && <Icon size="100" src={Icons.Check} filled />}
               <Text size="T300" truncate>
-                {palette.name}
+                {t(palette.name)}
               </Text>
             </Box>
           </button>

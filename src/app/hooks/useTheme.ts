@@ -9,8 +9,19 @@ Please see LICENSE file in root of repository for full details.
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { onDarkFontWeight, onLightFontWeight } from '../../config.css';
-import { caramelDarkTheme, caramelLightTheme, discordTheme, venylTheme } from '../../colors.css';
+import { themeClasses } from '../../colors.css';
 import { useSetting } from '../state/hooks/settings';
+import { t } from '../i18n';
+import {
+  CUSTOM_THEME_ID,
+  ThemePalette,
+  discordPalette,
+  lightPalette,
+  makeCustomPalette,
+  migrateThemeId,
+  normalizeCustomTheme,
+  themePalettes,
+} from '../theme/palettes';
 
 export enum ThemeKind {
   Light = 'light',
@@ -21,48 +32,60 @@ export type Theme = {
   id: string;
   kind: ThemeKind;
   classNames: string[];
+  /** Only set for the custom theme: its colors are applied at runtime. */
+  palette?: ThemePalette;
 };
 
+const kindClassNames = (dark: boolean): string[] =>
+  dark ? ['dark-theme', onDarkFontWeight, 'prism-dark'] : [onLightFontWeight, 'prism-light'];
+
+const paletteTheme = (p: ThemePalette): Theme => ({
+  id: p.id,
+  kind: p.dark ? ThemeKind.Dark : ThemeKind.Light,
+  classNames: [`cm-${p.id}`, themeClasses[p.id], ...kindClassNames(p.dark)],
+});
+
+export const builtInThemes: Theme[] = themePalettes.map(paletteTheme);
+
 /** Discord classic colors. Default theme of Caramel. */
-export const DiscordTheme: Theme = {
-  id: 'discord-theme',
-  kind: ThemeKind.Dark,
-  classNames: ['dark-theme', 'cm-discord-theme', discordTheme, onDarkFontWeight, 'prism-dark'],
-};
-export const LightTheme: Theme = {
-  id: 'light-theme',
-  kind: ThemeKind.Light,
-  classNames: ['cm-light-theme', caramelLightTheme, onLightFontWeight, 'prism-light'],
-};
-export const DarkTheme: Theme = {
-  id: 'dark-theme',
-  kind: ThemeKind.Dark,
-  classNames: ['dark-theme', 'cm-dark-theme', caramelDarkTheme, onDarkFontWeight, 'prism-dark'],
-};
-export const VenylTheme: Theme = {
-  id: 'venyl-theme',
-  kind: ThemeKind.Dark,
-  classNames: ['dark-theme', 'cm-venyl-theme', venylTheme, onDarkFontWeight, 'prism-dark'],
-};
+export const DiscordTheme: Theme = paletteTheme(discordPalette);
+export const LightTheme: Theme = paletteTheme(lightPalette);
 
 export const DefaultTheme = DiscordTheme;
 
-export const useThemes = (): Theme[] => {
-  const themes: Theme[] = useMemo(() => [DiscordTheme, LightTheme, DarkTheme, VenylTheme], []);
+/** The user's own theme, built from Catppuccin Frappé colors in the settings. */
+export const useCustomTheme = (): Theme => {
+  const [customTheme] = useSetting('customTheme');
+  return useMemo(() => {
+    const palette = makeCustomPalette(normalizeCustomTheme(customTheme));
+    return {
+      id: CUSTOM_THEME_ID,
+      kind: palette.dark ? ThemeKind.Dark : ThemeKind.Light,
+      // Base classes of a built-in theme keep things sane until the runtime vars apply.
+      classNames: [
+        'cm-custom-theme',
+        themeClasses[palette.dark ? discordPalette.id : lightPalette.id],
+        ...kindClassNames(palette.dark),
+      ],
+      palette,
+    };
+  }, [customTheme]);
+};
 
-  return themes;
+export const useThemes = (): Theme[] => {
+  const customTheme = useCustomTheme();
+  return useMemo(() => [...builtInThemes, customTheme], [customTheme]);
 };
 
 export const useThemeNames = (): Record<string, string> =>
-  useMemo(
-    () => ({
-      [DiscordTheme.id]: 'Discord',
-      [LightTheme.id]: 'Light',
-      [DarkTheme.id]: 'Dark',
-      [VenylTheme.id]: 'Venyl',
-    }),
-    []
-  );
+  useMemo(() => {
+    const names: Record<string, string> = {};
+    themePalettes.forEach((p) => {
+      names[p.id] = t(p.name);
+    });
+    names[CUSTOM_THEME_ID] = t('Custom theme');
+    return names;
+  }, []);
 
 export const useSystemThemeKind = (): ThemeKind => {
   const darkModeQueryList = useMemo(() => window.matchMedia('(prefers-color-scheme: dark)'), []);
@@ -88,9 +111,12 @@ export const useActiveTheme = (): Theme => {
   const systemThemeKind = useSystemThemeKind();
   const themes = useThemes();
   const [systemTheme] = useSetting('useSystemTheme');
-  const [themeId] = useSetting('themeId');
-  const [lightThemeId] = useSetting('lightThemeId');
-  const [darkThemeId] = useSetting('darkThemeId');
+  const [storedThemeId] = useSetting('themeId');
+  const [storedLightThemeId] = useSetting('lightThemeId');
+  const [storedDarkThemeId] = useSetting('darkThemeId');
+  const themeId = migrateThemeId(storedThemeId);
+  const lightThemeId = migrateThemeId(storedLightThemeId);
+  const darkThemeId = migrateThemeId(storedDarkThemeId);
 
   if (!systemTheme) {
     const selectedTheme = themes.find((theme) => theme.id === themeId) ?? DefaultTheme;
