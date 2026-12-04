@@ -60,6 +60,7 @@ import { useMessageLayoutItems } from '../../../hooks/useMessageLayout';
 import { useMessageSpacingItems } from '../../../hooks/useMessageSpacing';
 import { useDateFormatItems } from '../../../hooks/useDateFormat';
 import { SequenceCardStyle } from '../styles.css';
+import { StartPage } from './StartPage';
 import { ThemeEditor, ThemePreviewPicker } from '../../../components/theme-preview';
 import { CUSTOM_THEME_ID } from '../../../theme/palettes';
 import {
@@ -1068,6 +1069,7 @@ export function General({ requestClose }: GeneralProps) {
             <Box direction="Column" gap="700">
               <Language />
               <Appearance />
+              <StartPage />
               <DateAndTime />
               <RoomList />
               <Editor />
