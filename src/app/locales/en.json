@@ -1,13 +1,19 @@
 {
   "Reconnecting in {{count}} seconds…_one": "Reconnecting in {{count}} second…",
   "Reconnecting in {{count}} seconds…_other": "Reconnecting in {{count}} seconds…",
+  "{{count}} channels with new messages_one": "{{count}} channel with new messages",
+  "{{count}} channels with new messages_other": "{{count}} channels with new messages",
+  "{{count}} in voice_one": "{{count}} person in voice",
+  "{{count}} in voice_other": "{{count}} people in voice",
+  "{{count}} invites_one": "{{count}} invite",
+  "{{count}} invites_other": "{{count}} invites",
   "{{count}} members_one": "{{count}} member",
   "{{count}} members_other": "{{count}} members",
+  "{{count}} others_one": "{{count}} other",
+  "{{count}} others_other": "{{count}} others",
   "{{count}} results_one": "{{count}} result",
   "{{count}} results_other": "{{count}} results",
   "{{count}} results_zero": "No results",
-  "{{count}} in voice_one": "{{count}} person in voice",
-  "{{count}} in voice_other": "{{count}} people in voice",
-  "{{count}} others_one": "{{count}} other",
-  "{{count}} others_other": "{{count}} others"
+  "{{count}} unread chats_one": "{{count}} unread chat",
+  "{{count}} unread chats_other": "{{count}} unread chats"
 }

@@ -27,13 +27,12 @@ import {
 } from 'folds';
 import { useFocusWithin, useHover } from 'react-aria';
 import FocusTrap from 'focus-trap-react';
-import { useAtom, useAtomValue } from 'jotai';
-import { useNavigate } from 'react-router-dom';
+import { useAtom } from 'jotai';
 import { NavItem, NavItemContent, NavItemOptions, NavLink } from '../../components/nav';
 import { UnreadBadge, UnreadBadgeCenter } from '../../components/unread-badge';
 import { RoomAvatar, RoomIcon } from '../../components/room-avatar';
 import { nameInitials } from '../../utils/common';
-import { getPowerLevels, usePowerLevels, usePowerLevelsState } from '../../hooks/usePowerLevels';
+import { usePowerLevels, usePowerLevelsState } from '../../hooks/usePowerLevels';
 import { copyToClipboard } from '../../utils/dom';
 import { UseStateProvider } from '../../components/UseStateProvider';
 import { LeaveRoomPrompt } from '../../components/leave-room-prompt';
@@ -51,22 +50,18 @@ import {
 } from '../../hooks/useRoomsNotificationPreferences';
 import { RoomNotificationModeSwitcher } from '../../components/RoomNotificationSwitcher';
 import { useRoomCreators } from '../../hooks/useRoomCreators';
-import { getRoomPermissionsAPI, useRoomPermissions } from '../../hooks/useRoomPermissions';
+import { useRoomPermissions } from '../../hooks/useRoomPermissions';
 import { InviteUserPrompt } from '../../components/invite-user-prompt';
-import { JoinRule, StateEvent } from '../../../types/matrix/room';
+import { JoinRule } from '../../../types/matrix/room';
 import { useClient } from '../../hooks/useClient';
 import { mxcToHttp } from '../../../client/mxcToHttp';
 import { TotalNotifications } from '../../state/hooks/roomNotifications';
 import { callChatAtom } from '../../state/callEmbed';
 import { useCallMembers, useCallSession } from '../../hooks/useCall';
-import { useCallEmbed, useCallStart } from '../../hooks/useCallEmbed';
-import { useCallPreferencesAtom } from '../../state/hooks/callPreferences';
-import { useAutoDiscoveryInfo } from '../../hooks/useAutoDiscoveryInfo';
-import { livekitSupport } from '../../hooks/useLivekitSupport';
-import { webRTCSupported } from '../../utils/rtc';
-import { getJoinRoomStateId } from '../../../client/storage/collections';
+import { useCallEmbed } from '../../hooks/useCallEmbed';
 import { isCallRoom } from '../../utils/room';
 import { VoiceChannelMembers } from './VoiceChannelMembers';
+import { useJoinVoiceChannel } from './useJoinVoiceChannel';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 import { t } from '../../i18n';
 
@@ -300,11 +295,8 @@ export function RoomNavItem({
   const unreadOrNotification = (notifications && notifications.count > 0) || unread;
   const callSession = useCallSession(roomId);
   const callMembers = useCallMembers(callSession);
-  const startCall = useCallStart();
-  const navigate = useNavigate();
   const callEmbed = useCallEmbed();
-  const callPref = useAtomValue(useCallPreferencesAtom());
-  const autoDiscoveryInfo = useAutoDiscoveryInfo();
+  const joinVoiceChannel = useJoinVoiceChannel();
   const isVoiceChannel = isCallRoom(ct.roomToType.read.get(roomId));
   const callUsers = useMemo(
     () => Array.from(new Set(callMembers.map((m) => m.userId))),
@@ -317,36 +309,7 @@ export function RoomNavItem({
   const handleVoiceChannelClick: MouseEventHandler<HTMLAnchorElement> = (evt) => {
     if (callEmbed?.roomId === roomId) return; // already connected: open call view
     evt.preventDefault();
-
-    const join = async () => {
-      const powerLevelsStateObj = await ct.storage.joinRoomState.read.get(
-        getJoinRoomStateId(roomId, StateEvent.RoomPowerLevels, '')
-      );
-      const powerLevels = getPowerLevels(powerLevelsStateObj);
-      const creators = ct.roomToCreators.read.get(roomId);
-      const permissions = getRoomPermissionsAPI(creators, powerLevels);
-
-      const hasCallPermission = permissions.stateEvent(
-        StateEvent.GroupCallMemberPrefix,
-        ct.session.userId
-      );
-
-      // Can't join here: open the channel so the reason is shown.
-      if (!hasCallPermission || !livekitSupport(autoDiscoveryInfo) || !webRTCSupported()) {
-        navigate(linkPath);
-        return;
-      }
-
-      // Switching voice channels: leave the current call first.
-      if (callEmbed) {
-        await callEmbed.hangup().catch(() => undefined);
-        await new Promise((resolve) => {
-          setTimeout(resolve, 300);
-        });
-      }
-      startCall(roomId, callPref);
-    };
-    join();
+    joinVoiceChannel(roomId, linkPath);
   };
 
   return (

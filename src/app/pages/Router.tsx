@@ -41,7 +41,7 @@ import {
 } from './paths';
 import { getExploreFeaturedPath, getInboxNotificationsPath, getSpaceLobbyPath } from './pathUtils';
 import { ClientBindAtoms, ClientLayout, ClientRoot } from './client';
-import { Home, HomeRouteRoomProvider, HomeSearch } from './client/home';
+import { Home, HomeOverview, HomeRouteRoomProvider, HomeSearch } from './client/home';
 import { Direct, DirectCreate, DirectRouteRoomProvider } from './client/direct';
 import { RouteSpaceProvider, Space, SpaceRouteRoomProvider, SpaceSearch } from './client/space';
 import { Explore, FeaturedRooms, PublicRooms } from './client/explore';
@@ -132,7 +132,7 @@ export const createRouter = (clientConfig: ClientConfig, screenSize: ScreenSize)
               </PageRoot>
             }
           >
-            {mobile ? null : <Route index element={<WelcomePage />} />}
+            {mobile ? null : <Route index element={<HomeOverview />} />}
             <Route path={_CREATE_PATH} element={<HomeCreateRoom />} />
             <Route path={_JOIN_PATH} element={<p>join</p>} />
             <Route path={_SEARCH_PATH} element={<HomeSearch />} />

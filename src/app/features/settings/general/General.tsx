@@ -60,6 +60,7 @@ import { useMessageLayoutItems } from '../../../hooks/useMessageLayout';
 import { useMessageSpacingItems } from '../../../hooks/useMessageSpacing';
 import { useDateFormatItems } from '../../../hooks/useDateFormat';
 import { SequenceCardStyle } from '../styles.css';
+import { StartPage } from './StartPage';
 import { ThemePreviewPicker } from '../../../components/theme-preview';
 import {
   detectSystemLanguage,
@@ -1048,6 +1049,7 @@ export function General({ requestClose }: GeneralProps) {
             <Box direction="Column" gap="700">
               <Language />
               <Appearance />
+              <StartPage />
               <DateAndTime />
               <RoomList />
               <Editor />
