@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Caramel demo data: fills a *local test* homeserver with a "Zuckermafia"
+Caramel demo data: fills a *local test* homeserver with a "Caramel-Demo"
 server (Matrix space), text and voice channels, a few users and messages,
 so the UI can be tried without a real community.
 
@@ -20,11 +20,11 @@ import urllib.parse
 import urllib.request
 
 USERS = [
-    ("daniel", "Daniel"),
-    ("lisa", "Lisa"),
-    ("tom", "Tom"),
-    ("mara", "Mara"),
-    ("ben", "Ben"),
+    ("alice", "Alice"),
+    ("bob", "Bob"),
+    ("carol", "Carol"),
+    ("dave", "Dave"),
+    ("erin", "Erin"),
 ]
 
 
@@ -153,15 +153,15 @@ def main():
     args = ap.parse_args()
 
     clients = {u: Client(args.hs).register_or_login(u, args.password, d) for u, d in USERS}
-    owner = clients["daniel"]
+    owner = clients["alice"]
     server_name = owner.user_id.split(":", 1)[1]
-    others = [c for u, c in clients.items() if u != "daniel"]
+    others = [c for u, c in clients.items() if u != "alice"]
 
     # Room v12+: the creator is implicitly all-powerful and must not be listed.
-    power = {"users": {clients["lisa"].user_id: 50}}
+    power = {"users": {clients["bob"].user_id: 50}}
 
     space = owner.create_room(
-        name="Zuckermafia",
+        name="Caramel-Demo",
         topic="Unser Server. Seid nett zueinander.",
         preset="public_chat",
         creation_content={"type": "m.space"},
@@ -207,20 +207,20 @@ def main():
         for room in (allgemein, memes, zocken, gaming):
             c.join(room, server_name)
 
-    # Pretend Tom and Ben sit in the "Gaming" voice channel, so the participant
+    # Pretend Carol and Erin sit in the "Gaming" voice channel, so the participant
     # list under voice channels can be seen without a LiveKit server.
-    for user in ("tom", "ben"):
+    for user in ("carol", "erin"):
         announce_in_call(clients[user], gaming)
 
     script = [
-        ("daniel", allgemein, "Willkommen bei Caramel, Leute! 🍬"),
-        ("lisa", allgemein, "Sieht ja fast aus wie Discord 😄"),
-        ("tom", allgemein, "Endlich ohne Nitro-Werbung"),
-        ("mara", allgemein, "Kann man hier auch Dateien schicken?"),
-        ("daniel", allgemein, "Klar, einfach reinziehen oder auf das + klicken."),
-        ("ben", zocken, "Heute 20 Uhr eine Runde?"),
-        ("tom", zocken, "Bin dabei, ich komm in den Gaming-Voice"),
-        ("lisa", memes, "Ich lade gleich was hoch…"),
+        ("alice", allgemein, "Willkommen bei Caramel, Leute! 🍬"),
+        ("bob", allgemein, "Sieht ja fast aus wie Discord 😄"),
+        ("carol", allgemein, "Endlich ohne Nitro-Werbung"),
+        ("dave", allgemein, "Kann man hier auch Dateien schicken?"),
+        ("alice", allgemein, "Klar, einfach reinziehen oder auf das + klicken."),
+        ("erin", zocken, "Heute 20 Uhr eine Runde?"),
+        ("carol", zocken, "Bin dabei, ich komm in den Gaming-Voice"),
+        ("bob", memes, "Ich lade gleich was hoch…"),
     ]
     for user, room, body in script:
         clients[user].text(room, body)
@@ -228,8 +228,8 @@ def main():
     note = (
         "Einkaufsliste Grillabend\n- Würstchen\n- Grillkäse\n- Karamell-Eis (natürlich)\n"
     ).encode()
-    uri = clients["mara"].upload(note, "grillabend.txt", "text/plain")
-    clients["mara"].send(
+    uri = clients["dave"].upload(note, "grillabend.txt", "text/plain")
+    clients["dave"].send(
         allgemein,
         {
             "msgtype": "m.file",

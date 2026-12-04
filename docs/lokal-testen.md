@@ -70,16 +70,16 @@ https://rtc.caramel.localhost/livekit/sfu/ öffnen und die Ausnahme bestätigen.
 python3 scripts/dev/seed-demo.py --hs http://127.0.0.1:8008
 ```
 
-Legt die Nutzer `daniel`, `lisa`, `tom`, `mara`, `ben` (Passwort `demo1234`)
-und den Server „Zuckermafia“ mit Text- und Sprachkanälen, Nachrichten und einer
-Datei an. Tom und Ben „sitzen“ im Sprachkanal _Gaming_, damit man die
+Legt die Nutzer `alice`, `bob`, `carol`, `dave`, `erin` (Passwort `demo1234`)
+und den Server „Caramel-Demo“ mit Text- und Sprachkanälen, Nachrichten und einer
+Datei an. Carol und Erin „sitzen“ im Sprachkanal _Gaming_, damit man die
 Teilnehmerliste ohne echten Anruf sieht. Das Skript darf mehrfach laufen, legt
 dann aber jedes Mal einen neuen Server an.
 
 ### 4. Anmelden
 
 `npm start`, dann http://localhost:8080 öffnen, als Homeserver
-`caramel.localhost` eintragen und z. B. als `daniel` / `demo1234` anmelden.
+`caramel.localhost` eintragen und z. B. als `alice` / `demo1234` anmelden.
 
 Für einen Sprachtest zwei Browser (oder ein normales und ein privates Fenster)
 mit zwei Nutzern öffnen und beide in denselben Sprachkanal klicken.

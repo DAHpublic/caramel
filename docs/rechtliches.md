@@ -12,15 +12,16 @@
 - **Datenschutzerklärung:** liegt unter `/public/legal/datenschutz.html`, verlinkt
   auf Login/Registrierung (Fußzeile) und in den Einstellungen unter „Über“.
 - **Impressum:** bewusst keins (Entscheidung Dezember 2026, siehe unten).
-- **Platzhalter ausfüllen:** alle gelb markierten Stellen in beiden Seiten.
+- **Platzhalter:** Domain und Betreiber (`__DOMAIN__`, `__BETREIBER_*__`) stehen nicht im
+  Repo, sondern werden beim Deployment mit `deploy/prepare-web.sh` eingesetzt.
 
 ## Was geprüft wurde (Stand Dezember 2026)
 
-Live auf https://zuckermafia.org und im Code:
+Live auf der eigenen Instanz und im Code:
 
 | Prüfpunkt                   | Ergebnis                                                                                     |
 | --------------------------- | -------------------------------------------------------------------------------------------- |
-| Netzwerkanfragen beim Laden | nur zuckermafia.org selbst (JS, CSS, Schrift, Sprachdateien, config.json, .well-known)       |
+| Netzwerkanfragen beim Laden | nur die eigene Domain (JS, CSS, Schrift, Sprachdateien, config.json, .well-known)       |
 | Cookies                     | keine (`document.cookie` leer)                                                               |
 | Schriften                   | Inter und Twemoji liegen im Bundle, kein Google Fonts                                        |
 | Analyse/Tracking/Sentry     | keins im Client; Element-Call-Konfiguration ist leer (`{}`), also auch dort kein Tracking    |
@@ -39,7 +40,8 @@ wahrscheinlich doch eine Einwilligung. Solche Dienste besser selbst hosten.
 
 ## Was der Betreiber erledigen muss
 
-1. ~~Platzhalter füllen~~: erledigt am 03.12.2026 (Name, E-Mail, Matrix-ID, LDI NRW).
+1. ~~Platzhalter füllen~~: erledigt am 03.12.2026. Name, E-Mail und Matrix-ID setzt
+   `deploy/prepare-web.sh` beim Deployment ein.
 2. **AV-Vertrag mit netcup abschließen** (Art. 28 DSGVO). netcup bietet ihn im
    Customer Control Panel (CCP), dort den Vertrag zur Auftragsverarbeitung abschließen.
 3. **Aufbewahrungsfristen auf dem Server einstellen** (siehe unten) und die

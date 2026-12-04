@@ -1,6 +1,6 @@
 # Caramel 🍬
 
-Ein Matrix-Client im Discord-Stil für die Zuckermafia: Server (Spaces) mit
+Ein Matrix-Client im Discord-Stil für Freundeskreise: Server (Spaces) mit
 Text- und Sprachkanälen, Dateien, Mitgliederliste und vier Themes
 (Discord, Light, Dark, Venyl).
 
