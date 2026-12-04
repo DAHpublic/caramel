@@ -18,9 +18,9 @@ export const ProfileFieldKey = {
   /** Über mich (MSC-Entwurf, unstable-Präfix wie von Cinny gelesen). */
   Biography: 'gay.fomx.biography',
   /** Profilbanner als mxc://-URL (Caramel-eigen). */
-  Banner: 'org.zuckermafia.caramel.banner_url',
+  Banner: 'io.github.dahpublic.caramel.banner_url',
   /** Akzentfarbe des Profils als #rrggbb (Caramel-eigen). */
-  AccentColor: 'org.zuckermafia.caramel.accent_color',
+  AccentColor: 'io.github.dahpublic.caramel.accent_color',
 } as const;
 
 export type ProfileFieldKeyType = typeof ProfileFieldKey[keyof typeof ProfileFieldKey];

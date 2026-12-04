@@ -30,7 +30,7 @@
     }
   },
   "keywords": [],
-  "author": "Zuckermafia (based on Cinny by Ajay Bura)",
+  "author": "Caramel contributors (based on Cinny by Ajay Bura)",
   "license": "AGPL-3.0-only",
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "1.1.6",

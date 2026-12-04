@@ -1,7 +1,7 @@
 # Eigenen Homeserver für Caramel einrichten
 
 Diese Anleitung beschreibt einen Server für eine Freundesgruppe (bis ca. 50
-Leute) mit Text- **und** Sprachkanälen. Beispiel-Domain: `zuckermafia.de`.
+Leute) mit Text- **und** Sprachkanälen. Beispiel-Domain: `example.org`.
 Ersetze sie überall durch deine eigene.
 
 > Der lokale Test-Stack (`dev/stack/`, siehe [lokal-testen.md](lokal-testen.md))
@@ -9,8 +9,7 @@ Ersetze sie überall durch deine eigene.
 > konfiguriert** (offene Registrierung, feste Secrets) und darf so nicht ins
 > Internet.
 
-> Eine fertige, abgesicherte Produktions-Konfiguration (so läuft
-> zuckermafia.org) mit Installations-, Backup- und Update-Skripten liegt in
+> Eine fertige, abgesicherte Produktions-Konfiguration mit Installations-, Backup- und Update-Skripten liegt in
 > [`deploy/`](../deploy/README.md). Dort ist lk-jwt-service zusätzlich als
 > Application Service eingebunden (`LIVEKIT_HS_SERVER_NAME`,
 > `msc4502_enabled`/`msc4512_enabled`), wie es aktuelle Versionen verlangen.
@@ -19,13 +18,13 @@ Ersetze sie überall durch deine eigene.
 
 | Dienst             | Aufgabe                                              | Adresse (Beispiel)               |
 | ------------------ | ---------------------------------------------------- | -------------------------------- |
-| Synapse + Postgres | Homeserver: Konten, Server (Spaces), Kanäle, Dateien | `matrix.zuckermafia.de`          |
-| LiveKit            | Medienserver (SFU) für Sprache, Video, Bildschirm    | `rtc.zuckermafia.de/livekit/sfu` |
-| lk-jwt-service     | Gibt Matrix-Nutzern Zugangstoken für LiveKit         | `rtc.zuckermafia.de/livekit/jwt` |
+| Synapse + Postgres | Homeserver: Konten, Server (Spaces), Kanäle, Dateien | `matrix.example.org`          |
+| LiveKit            | Medienserver (SFU) für Sprache, Video, Bildschirm    | `rtc.example.org/livekit/sfu` |
+| lk-jwt-service     | Gibt Matrix-Nutzern Zugangstoken für LiveKit         | `rtc.example.org/livekit/jwt` |
 | Reverse Proxy      | HTTPS (Let's Encrypt), `.well-known`                 | Caddy oder nginx                 |
-| Caramel (Web-App)  | Statische Dateien aus `npm run build`                | `chat.zuckermafia.de`            |
+| Caramel (Web-App)  | Statische Dateien aus `npm run build`                | `chat.example.org`            |
 
-Die Matrix-IDs sehen dann so aus: `@daniel:zuckermafia.de`.
+Die Matrix-IDs sehen dann so aus: `@alice:example.org`.
 
 ## 1. Server und DNS
 
@@ -33,7 +32,7 @@ Die Matrix-IDs sehen dann so aus: `@daniel:zuckermafia.de`.
   gleichzeitigen Sprachkanälen. Bildschirmübertragung kostet vor allem
   Bandbreite, nicht CPU. Dateien landen auf der Platte, also Speicher nach
   Bedarf erweitern.
-- **DNS:** A/AAAA-Einträge für `zuckermafia.de`, `matrix.`, `rtc.` und `chat.`
+- **DNS:** A/AAAA-Einträge für `example.org`, `matrix.`, `rtc.` und `chat.`
   auf den Server.
 - **Firewall:**
 
@@ -60,7 +59,7 @@ Abschnitt 4 (Synapse-Funktionen) prüfen und Caramel ausliefern (Abschnitt 6).
 Ausgangspunkt ist `dev/stack/`. Die Unterschiede für den Echtbetrieb:
 
 - Postgres statt SQLite (`database: name: psycopg2 ...`).
-- `server_name: zuckermafia.de`, `public_baseurl: https://matrix.zuckermafia.de/`.
+- `server_name: example.org`, `public_baseurl: https://matrix.example.org/`.
 - Secrets (`registration_shared_secret`, `macaroon_secret_key`, `form_secret`,
   LiveKit-Key/Secret) zufällig erzeugen, z. B. mit `openssl rand -hex 32`.
 - LiveKit mit `use_external_ip: true` (statt `--node-ip 127.0.0.1`) und
@@ -69,16 +68,16 @@ Ausgangspunkt ist `dev/stack/`. Die Unterschiede für den Echtbetrieb:
   ```yaml
   turn:
     enabled: true
-    domain: rtc.zuckermafia.de
+    domain: rtc.example.org
     udp_port: 3478
     tls_port: 5349
   ```
 - lk-jwt-service:
   ```yaml
-  LIVEKIT_URL: wss://rtc.zuckermafia.de/livekit/sfu
+  LIVEKIT_URL: wss://rtc.example.org/livekit/sfu
   LIVEKIT_KEY: <key>
   LIVEKIT_SECRET: <secret>
-  LIVEKIT_FULL_ACCESS_HOMESERVERS: zuckermafia.de
+  LIVEKIT_FULL_ACCESS_HOMESERVERS: example.org
   ```
   `LIVEKIT_INSECURE_SKIP_VERIFY_TLS` **weglassen**. Nur Nutzer der unter
   `LIVEKIT_FULL_ACCESS_HOMESERVERS` genannten Server dürfen neue Anrufe
@@ -122,7 +121,7 @@ Token erzeugen (Admin-API, als Server-Admin):
 
 ```sh
 curl -X POST -H "Authorization: Bearer <admin-token>" \
-  https://matrix.zuckermafia.de/_synapse/admin/v1/registration_tokens/new \
+  https://matrix.example.org/_synapse/admin/v1/registration_tokens/new \
   -d '{"uses_allowed": 10}'
 ```
 
@@ -132,15 +131,15 @@ an.
 
 ## 5. `.well-known` und Reverse Proxy
 
-Unter **`https://zuckermafia.de`** (der Hauptdomain, nicht `matrix.`):
+Unter **`https://example.org`** (der Hauptdomain, nicht `matrix.`):
 
 `/.well-known/matrix/client`
 
 ```json
 {
-  "m.homeserver": { "base_url": "https://matrix.zuckermafia.de" },
+  "m.homeserver": { "base_url": "https://matrix.example.org" },
   "org.matrix.msc4143.rtc_foci": [
-    { "type": "livekit", "livekit_service_url": "https://rtc.zuckermafia.de/livekit/jwt" }
+    { "type": "livekit", "livekit_service_url": "https://rtc.example.org/livekit/jwt" }
   ]
 }
 ```
@@ -148,7 +147,7 @@ Unter **`https://zuckermafia.de`** (der Hauptdomain, nicht `matrix.`):
 `/.well-known/matrix/server`
 
 ```json
-{ "m.server": "matrix.zuckermafia.de:443" }
+{ "m.server": "matrix.example.org:443" }
 ```
 
 Beide mit `Content-Type: application/json` und
@@ -158,19 +157,19 @@ blendet Caramel das Beitreten zu Sprachkanälen aus.
 Beispiel für Caddy:
 
 ```caddyfile
-zuckermafia.de {
+example.org {
 	header /.well-known/matrix/* Content-Type application/json
 	header /.well-known/matrix/* Access-Control-Allow-Origin *
-	respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://matrix.zuckermafia.de"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://rtc.zuckermafia.de/livekit/jwt"}]}`
-	respond /.well-known/matrix/server `{"m.server":"matrix.zuckermafia.de:443"}`
+	respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://matrix.example.org"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://rtc.example.org/livekit/jwt"}]}`
+	respond /.well-known/matrix/server `{"m.server":"matrix.example.org:443"}`
 }
 
-matrix.zuckermafia.de {
+matrix.example.org {
 	reverse_proxy /_matrix/* synapse:8008
 	reverse_proxy /_synapse/client/* synapse:8008
 }
 
-rtc.zuckermafia.de {
+rtc.example.org {
 	handle_path /livekit/jwt/* {
 		reverse_proxy lk-jwt:8080
 	}
@@ -179,7 +178,7 @@ rtc.zuckermafia.de {
 	}
 }
 
-chat.zuckermafia.de {
+chat.example.org {
 	root * /srv/caramel
 	try_files {path} /index.html
 	file_server
@@ -202,7 +201,7 @@ als Standard setzen:
 ```json
 {
   "defaultHomeserver": 0,
-  "homeserverList": ["zuckermafia.de"],
+  "homeserverList": ["example.org"],
   "allowCustomHomeservers": false
 }
 ```
@@ -211,9 +210,9 @@ als Standard setzen:
 
 ## 7. Kurzer Funktionstest
 
-1. https://zuckermafia.de/.well-known/matrix/client im Browser öffnen: JSON mit `rtc_foci`?
-2. https://rtc.zuckermafia.de/livekit/jwt/healthz liefert Status 200?
-3. https://federationtester.matrix.org/ mit `zuckermafia.de` prüfen.
+1. https://example.org/.well-known/matrix/client im Browser öffnen: JSON mit `rtc_foci`?
+2. https://rtc.example.org/livekit/jwt/healthz liefert Status 200?
+3. https://federationtester.matrix.org/ mit `example.org` prüfen.
 4. In Caramel anmelden, Server anlegen, Sprachkanal erstellen, mit zwei Geräten beitreten.
 
 ## Desktop-Apps

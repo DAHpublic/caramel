@@ -1,5 +1,5 @@
-# Caramel Produktions-Stack (läuft so auf zuckermafia.org).
-# Secrets stehen in .env (siehe .env.example), Einrichtung: deploy/README.md
+# Caramel Produktions-Stack.
+# Domain und Secrets stehen in .env (siehe .env.example), Einrichtung: deploy/README.md
 name: caramel
 
 services:
@@ -51,11 +51,11 @@ services:
   lk-jwt:
     image: ghcr.io/element-hq/lk-jwt-service:latest
     environment:
-      LIVEKIT_URL: wss://rtc.zuckermafia.org/livekit/sfu
+      LIVEKIT_URL: wss://rtc.${DOMAIN}/livekit/sfu
       LIVEKIT_KEY: ${LIVEKIT_KEY}
       LIVEKIT_SECRET: ${LIVEKIT_SECRET}
-      LIVEKIT_FULL_ACCESS_HOMESERVERS: zuckermafia.org
-      LIVEKIT_HS_SERVER_NAME: zuckermafia.org
+      LIVEKIT_FULL_ACCESS_HOMESERVERS: ${DOMAIN}
+      LIVEKIT_HS_SERVER_NAME: ${DOMAIN}
       LIVEKIT_AS_REGISTRATION_FILE: /config/lk-jwt-registration.yaml
       LIVEKIT_SANITY_CHECK_INTERVAL_SECONDS: "60"
     volumes:

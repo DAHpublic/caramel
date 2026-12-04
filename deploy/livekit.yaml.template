@@ -8,7 +8,7 @@ rtc:
     includes: [eth0]
 turn:
   enabled: true
-  domain: rtc.zuckermafia.org
+  domain: rtc.__DOMAIN__
   udp_port: 3478
   relay_range_start: 30000
   relay_range_end: 40000

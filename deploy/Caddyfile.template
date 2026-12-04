@@ -7,14 +7,14 @@
 	}
 }
 
-zuckermafia.org {
+__DOMAIN__ {
 	import security
 
 	handle /.well-known/matrix/* {
 		header Content-Type application/json
 		header Access-Control-Allow-Origin *
-		respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://matrix.zuckermafia.org"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://rtc.zuckermafia.org/livekit/jwt"}]}`
-		respond /.well-known/matrix/server `{"m.server":"matrix.zuckermafia.org:443"}`
+		respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://matrix.__DOMAIN__"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"https://rtc.__DOMAIN__/livekit/jwt"}]}`
+		respond /.well-known/matrix/server `{"m.server":"matrix.__DOMAIN__:443"}`
 		respond 404
 	}
 
@@ -27,7 +27,7 @@ zuckermafia.org {
 	}
 }
 
-matrix.zuckermafia.org {
+matrix.__DOMAIN__ {
 	import security
 	handle /_matrix/* {
 		reverse_proxy 127.0.0.1:8008
@@ -40,7 +40,7 @@ matrix.zuckermafia.org {
 	}
 }
 
-rtc.zuckermafia.org {
+rtc.__DOMAIN__ {
 	import security
 	handle_path /livekit/jwt/* {
 		reverse_proxy 127.0.0.1:8080
@@ -53,6 +53,6 @@ rtc.zuckermafia.org {
 	}
 }
 
-srv01.zuckermafia.org {
+srv01.__DOMAIN__ {
 	respond 404
 }

@@ -1,5 +1,5 @@
-server_name: zuckermafia.org
-public_baseurl: https://matrix.zuckermafia.org/
+server_name: __DOMAIN__
+public_baseurl: https://matrix.__DOMAIN__/
 pid_file: /data/homeserver.pid
 log_config: /config/log.config
 report_stats: false
@@ -53,7 +53,7 @@ user_directory:
   search_all_users: false
 allow_public_rooms_over_federation: true
 room_list_publication_rules:
-  - user_id: "@*:zuckermafia.org"
+  - user_id: "@*:__DOMAIN__"
     action: allow
   - action: deny
 allow_public_rooms_without_auth: false
