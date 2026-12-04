@@ -196,7 +196,8 @@ npm run build      # Ergebnis in dist/
 ```
 
 `dist/` nach `/srv/caramel` kopieren. In `dist/config.json` den eigenen Server
-als Standard setzen:
+als Standard setzen (beim Produktions-Deployment erledigt das `deploy/prepare-web.sh`,
+siehe [deploy/README.md](../deploy/README.md)):
 
 ```json
 {

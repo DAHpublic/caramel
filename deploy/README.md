@@ -5,36 +5,44 @@ lk-jwt-service für Sprach- und Videokanäle, Caddy als Reverse Proxy mit
 Let's-Encrypt-Zertifikaten und die Caramel-Web-App. Hintergründe stehen in
 [docs/homeserver-einrichten.md](../docs/homeserver-einrichten.md).
 
-Hier liegen **keine Secrets**. Passwörter und Schlüssel erzeugt `install.sh`
-auf dem Server selbst und speichert sie nur dort in `/opt/caramel/.env`.
-Auch die eigene Domain steht nur dort (`DOMAIN`), im Repo heißt sie `example.org`
-bzw. `__DOMAIN__` in den Vorlagen.
+Hier liegen **keine Secrets und keine Daten einer bestimmten Instanz**. Das Repo
+enthält nur Vorlagen, jeder Admin trägt seine eigenen Werte ein:
+
+| Was                                                         | Wo es liegt (nie im Repo)                                 |
+| ----------------------------------------------------------- | --------------------------------------------------------- |
+| Domain, Passwörter, Schlüssel des Servers                   | `/opt/caramel/.env` auf dem Server (erzeugt `install.sh`) |
+| Fertige Konfigs (`Caddyfile`, `homeserver.yaml` …)          | `/opt/caramel/` auf dem Server (aus den `*.template`)     |
+| Domain, Betreiber, Hoster, Aufsichtsbehörde für die Web-App | `deploy/.env.web` auf dem eigenen Rechner (gitignored)    |
+| Server-Adresse, SSH-Schlüssel                               | eigene `~/.ssh/config`                                    |
+
+Im Repo heißt die Domain `example.org` bzw. `__DOMAIN__` in den Vorlagen.
 
 ## Aufbau
 
-| Adresse                    | Dienst                                                    |
-| -------------------------- | --------------------------------------------------------- |
-| `example.org`          | Caramel-Web-App und `.well-known/matrix/*`                |
-| `matrix.example.org`   | Synapse (nur `/_matrix` und `/_synapse/client`)          |
-| `rtc.example.org`      | LiveKit (`/livekit/sfu`) und lk-jwt-service (`/livekit/jwt`) |
+| Adresse              | Dienst                                                       |
+| -------------------- | ------------------------------------------------------------ |
+| `example.org`        | Caramel-Web-App und `.well-known/matrix/*`                   |
+| `matrix.example.org` | Synapse (nur `/_matrix` und `/_synapse/client`)              |
+| `rtc.example.org`    | LiveKit (`/livekit/sfu`) und lk-jwt-service (`/livekit/jwt`) |
 
 Die Admin-API von Synapse ist von außen nicht erreichbar. Auf dem Server:
 `curl http://127.0.0.1:8008/_synapse/admin/...`.
 
 ## Dateien
 
-| Datei                                      | Zweck                                                        |
-| ------------------------------------------ | ------------------------------------------------------------ |
-| `harden-server.sh`                         | Grundabsicherung eines frischen Debian-13-VPS                |
-| `install.sh`                               | Secrets erzeugen, Vorlagen füllen, Stack starten, Timer anlegen |
-| `docker-compose.yml`                       | Postgres, Synapse, LiveKit, lk-jwt, Caddy                    |
-| `Caddyfile.template`                       | HTTPS, `.well-known`, Sicherheits-Header                     |
-| `livekit.yaml.template`                    | LiveKit mit TURN, Medien über UDP 50000–60000                 |
-| `synapse/homeserver.yaml.template`         | Synapse-Konfiguration                                         |
-| `synapse/lk-jwt-registration.yaml.template`| lk-jwt-service als Application Service                        |
-| `.env.example`                             | Domain und welche Secrets es gibt                             |
-| `prepare-web.sh`                           | Trägt Domain und Betreiber in die Datenschutzerklärung ein    |
-| `host/`                                    | Backup- und Update-Skripte mit systemd-Timern                 |
+| Datei                                       | Zweck                                                            |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| `harden-server.sh`                          | Grundabsicherung eines frischen Debian-13-VPS                    |
+| `install.sh`                                | Secrets erzeugen, Vorlagen füllen, Stack starten, Timer anlegen  |
+| `docker-compose.yml`                        | Postgres, Synapse, LiveKit, lk-jwt, Caddy                        |
+| `Caddyfile.template`                        | HTTPS, `.well-known`, Sicherheits-Header                         |
+| `livekit.yaml.template`                     | LiveKit mit TURN, Medien über UDP 50000–60000                    |
+| `synapse/homeserver.yaml.template`          | Synapse-Konfiguration                                            |
+| `synapse/lk-jwt-registration.yaml.template` | lk-jwt-service als Application Service                           |
+| `.env.example`                              | Domain und welche Secrets es gibt                                |
+| `prepare-web.sh`                            | Füllt Datenschutzerklärung und `config.json` im gebauten `dist/` |
+| `web.env.example`                           | Vorlage für `deploy/.env.web` (Werte für `prepare-web.sh`)       |
+| `host/`                                     | Backup- und Update-Skripte mit systemd-Timern                    |
 
 ## Neuen Server einrichten
 
@@ -48,26 +56,24 @@ Die Admin-API von Synapse ist von außen nicht erreichbar. Auf dem Server:
    ssh root@<server> sh /root/deploy/harden-server.sh
    ```
    Danach nur noch `ssh admin@<server>`. Root-Login und Passwörter sind aus.
-   Notfallzugang: VNC-Konsole im netcup Server Control Panel.
+   Notfallzugang: die Web-Konsole (VNC) im Kundenbereich des Hosters.
+   Zeitzone ist `Europe/Berlin`, andere mit `TIMEZONE=…` vor dem Aufruf.
 4. **Stack installieren:**
    ```sh
    sudo DOMAIN=example.org sh /root/deploy/install.sh
    ```
    `DOMAIN` ist nur beim ersten Lauf nötig, danach steht sie in `/opt/caramel/.env`.
-5. **Web-App bauen und hochladen** (auf dem eigenen Rechner):
+5. **Web-App bauen und hochladen** (auf dem eigenen Rechner). Einmalig
+   `deploy/web.env.example` nach `deploy/.env.web` kopieren und Domain, Betreiber,
+   Hoster und Aufsichtsbehörde eintragen (die Datei ignoriert git). Dann:
    ```sh
    npm install && npm run build
+   sh deploy/prepare-web.sh dist
    ```
-   In `dist/config.json` `homeserverList` auf `["example.org", "matrix.org"]`
-   und `"passwordResetDisabledServers": ["example.org"]` setzen (der Server
-   verschickt keine E-Mails, „Passwort vergessen“ zeigt dann einen Hinweis statt
-   eines Formulars, das nie funktioniert). Dann Domain und Betreiber in die
-   Datenschutzerklärung eintragen:
-   ```sh
-   DOMAIN=example.org BETREIBER_NAME="Vorname Nachname" \
-   BETREIBER_EMAIL=kontakt@example.org BETREIBER_MATRIX=@admin:example.org \
-     sh deploy/prepare-web.sh dist
-   ```
+   Das Skript füllt die Datenschutzerklärung aus und setzt in `dist/config.json`
+   den eigenen Server als Standard (plus `matrix.org`) und
+   `passwordResetDisabledServers` (der Server verschickt keine E-Mails, „Passwort
+   vergessen“ zeigt dann einen Hinweis statt eines Formulars, das nie funktioniert).
    `dist/` nach `/opt/caramel/web/` kopieren.
 6. **Admin-Konto anlegen:**
    ```sh
@@ -107,7 +113,7 @@ Die Admin-API von Synapse ist von außen nicht erreichbar. Auf dem Server:
 
 - **Backups:** täglich 03:30 nach `/var/backups/caramel` (Datenbank-Dump,
   Signaturschlüssel, eigene Medien, Konfiguration inkl. `.env`), 7 Tage lang.
-  Liegen auf derselben Platte, also zusätzlich Snapshots im netcup SCP nutzen.
+  Liegen auf derselben Platte, also zusätzlich Snapshots beim Hoster nutzen.
 - **Updates:** Debian-Sicherheitsupdates automatisch (Neustart falls nötig 04:30).
   Container-Images sonntags 05:00 nach einem Backup (`caramel-update`).
 - `/opt/caramel` gehört root mit Rechten 700. Befehle also mit `sudo`, z. B.
