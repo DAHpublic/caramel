@@ -8,5 +8,6 @@ Please see LICENSE file in root of repository for full details.
 */
 
 export * from './Home';
+export * from './HomeOverview';
 export * from './Search';
 export * from './RoomProvider';

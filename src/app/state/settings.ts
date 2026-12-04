@@ -26,6 +26,18 @@ export enum MessageLayout {
   Bubble = 2,
 }
 
+/**
+ * Caramel: what opens when the app starts.
+ * - `last`: the channel or chat that was open last time
+ * - `overview`: the home overview
+ * - `room`: a fixed channel in a server (see `startRoom`)
+ */
+export type StartPage = 'last' | 'overview' | 'room';
+export type StartRoom = {
+  spaceId: string;
+  roomId: string;
+};
+
 export interface Settings {
   themeId?: string;
   useSystemTheme: boolean;
@@ -62,6 +74,9 @@ export interface Settings {
   dateFormatString: string;
 
   developerTools: boolean;
+
+  startPage?: StartPage;
+  startRoom?: StartRoom;
 }
 
 const defaultSettings: Settings = {
@@ -99,6 +114,9 @@ const defaultSettings: Settings = {
   dateFormatString: 'DD.MM.YYYY',
 
   developerTools: false,
+
+  startPage: 'last',
+  startRoom: undefined,
 };
 
 const STORAGE_KEY = 'settings';
@@ -126,6 +144,15 @@ export const makeSettingsAtom = (userId: string): SettingsAtom => {
   );
 
   return settingsAtom;
+};
+
+/** Read a user's settings outside React, e.g. before the client is loaded. */
+export const readStoredSettings = (userId: string): Partial<Settings> => {
+  try {
+    return getLocalStorageItem<Partial<Settings>>(getStoreKey(userId), {}) ?? {};
+  } catch {
+    return {};
+  }
 };
 
 export const clearSettingsStore = (userId: string) => {

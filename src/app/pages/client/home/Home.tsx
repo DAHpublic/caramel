@@ -8,7 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import React, { MouseEventHandler, forwardRef, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMatch, useNavigate } from 'react-router-dom';
 import {
   Avatar,
   Box,
@@ -42,6 +42,7 @@ import {
   encodeSearchParamValueArray,
   getExplorePath,
   getHomeCreatePath,
+  getHomePath,
   getHomeRoomPath,
   getHomeSearchPath,
   withSearchParam,
@@ -84,6 +85,7 @@ import { useRoomsUnread } from '../../../state/hooks/unread';
 import { useRoomsLatestEvent } from '../../../hooks/useRoomsLatestEvent';
 import { useMarkMultipleRoomsAsRead } from '../../../hooks/useMarkAsRead';
 import { UserPanel } from '../../../features/user-panel';
+import { ScreenSize, useScreenSizeContext } from '../../../hooks/useScreenSize';
 import { t } from '../../../i18n';
 
 type HomeMenuProps = {
@@ -242,7 +244,28 @@ export function Home() {
   const selectedRoomId = useSelectedRoom();
   const createRoomSelected = useHomeCreateSelected();
   const searchSelected = useHomeSearchSelected();
+  const overviewSelected = !!useMatch({ path: getHomePath(), end: true });
+  const mobile = useScreenSizeContext() === ScreenSize.Mobile;
   const noRoomToDisplay = rooms.length === 0;
+
+  const overviewItem = mobile ? null : (
+    <NavItem variant="Background" radii="400" aria-selected={overviewSelected}>
+      <NavLink to={getHomePath()}>
+        <NavItemContent>
+          <Box as="span" grow="Yes" alignItems="Center" gap="200">
+            <Avatar size="200" radii="400">
+              <Icon src={Icons.Category} size="100" filled={overviewSelected} />
+            </Avatar>
+            <Box as="span" grow="Yes">
+              <Text as="span" size="Inherit" truncate>
+                {t('Overview')}
+              </Text>
+            </Box>
+          </Box>
+        </NavItemContent>
+      </NavLink>
+    </NavItem>
+  );
   const [closedCategories, setClosedCategories] = useAtom(useClosedNavCategoriesAtom());
 
   const sortedRooms = useMemo(() => {
@@ -289,11 +312,19 @@ export function Home() {
     <PageNav>
       <HomeHeader />
       {noRoomToDisplay ? (
-        <HomeEmpty />
+        <>
+          {overviewItem && (
+            <Box direction="Column" style={{ padding: config.space.S200 }}>
+              <NavCategory>{overviewItem}</NavCategory>
+            </Box>
+          )}
+          <HomeEmpty />
+        </>
       ) : (
         <PageNavContent scrollRef={scrollRef}>
           <Box direction="Column" gap="300">
             <NavCategory>
+              {overviewItem}
               <NavItem variant="Background" radii="400" aria-selected={createRoomSelected}>
                 <NavButton onClick={() => navigate(getHomeCreatePath())}>
                   <NavItemContent>

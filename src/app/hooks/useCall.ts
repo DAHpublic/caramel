@@ -69,3 +69,36 @@ export const useActiveVoiceCount = (roomIds: string[]): number => {
 
   return count;
 };
+
+/**
+ * Caramel: voice channels among the given rooms that currently have people in
+ * them, with their call members. Used by the home overview.
+ */
+export const useActiveCallRooms = (roomIds: string[]): Map<string, CallMember[]> => {
+  const ct = useClient();
+  const [active, setActive] = useState<Map<string, CallMember[]>>(() => new Map());
+
+  useEffect(() => {
+    const callRooms = roomIds.filter((roomId) => isCallRoom(ct.roomToType.read.get(roomId)));
+    const members = new Map<string, CallMember[]>();
+    const publish = () => {
+      const next = new Map<string, CallMember[]>();
+      members.forEach((m, roomId) => {
+        if (m.length > 0) next.set(roomId, m);
+      });
+      setActive(next);
+    };
+    const unsubs = callRooms.map((roomId) => {
+      const session = ct.callSessions.getSession(roomId);
+      members.set(roomId, session.members.read);
+      return session.members.subscribe((m) => {
+        members.set(roomId, m);
+        publish();
+      });
+    });
+    publish();
+    return () => unsubs.forEach((unsub) => unsub());
+  }, [ct, roomIds]);
+
+  return active;
+};
