@@ -79,16 +79,22 @@ export function InstallAppHint() {
         className={ContainerColor({ variant: 'SurfaceVariant' })}
         alignItems="Center"
         gap="200"
-        style={{ padding: `${config.space.S200} ${config.space.S300}` }}
+        style={{
+          padding: `${config.space.S100} ${config.space.S200} ${config.space.S100} ${config.space.S300}`,
+        }}
       >
-        <Icon size="200" src={Icons.Download} />
-        <Text size="T300" style={{ flexGrow: 1 }}>
-          {ios
-            ? t('Add Caramel to your home screen: tap Share, then "Add to Home Screen".')
-            : t('Install Caramel on your home screen to open it like an app.')}
+        <Icon size="100" src={Icons.Download} />
+        <Text size="T300" truncate style={{ flexGrow: 1, minWidth: 0 }}>
+          {ios ? t('Install: Share → "Add to Home Screen"') : t('Use Caramel as an app?')}
         </Text>
         {!ios && (
-          <Button size="300" radii="300" variant="Primary" onClick={handleInstall}>
+          <Button
+            size="300"
+            radii="300"
+            variant="Primary"
+            onClick={handleInstall}
+            style={{ flexShrink: 0 }}
+          >
             <Text size="B300">{t('Install')}</Text>
           </Button>
         )}
