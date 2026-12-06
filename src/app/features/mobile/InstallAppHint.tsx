@@ -74,7 +74,7 @@ export function InstallAppHint() {
   };
 
   return (
-    <Box direction="Column" shrink="No">
+    <Box direction="Column" shrink="No" data-safe-top-banner="SurfaceVariant">
       <Box
         className={ContainerColor({ variant: 'SurfaceVariant' })}
         alignItems="Center"

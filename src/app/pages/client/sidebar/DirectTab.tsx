@@ -22,6 +22,7 @@ import {
 import { useDirectSelected } from '../../../hooks/router/useDirectSelected';
 import { UnreadBadge } from '../../../components/unread-badge';
 import { ScreenSize, useScreenSizeContext } from '../../../hooks/useScreenSize';
+import { useCloseMobileDrawer } from '../../../features/mobile/mobileDrawer';
 import { useNavToActivePathAtom } from '../../../state/hooks/navToActivePath';
 import { useDirectRooms } from '../direct/useDirectRooms';
 import { stopPropagation } from '../../../utils/keyboard';
@@ -92,7 +93,11 @@ export function DirectTab() {
 
   const directSelected = useDirectSelected();
 
+  const closeMobileDrawer = useCloseMobileDrawer();
+
   const handleDirectClick = () => {
+    // Caramel: on phones, tapping the open section again closes the sidebar
+    if (screenSize === ScreenSize.Mobile && directSelected && closeMobileDrawer()) return;
     const activePath = navToActivePath.get('direct');
     if (activePath && screenSize !== ScreenSize.Mobile) {
       navigate(joinPathComponent(activePath));

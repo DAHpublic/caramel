@@ -85,6 +85,7 @@ import {
 } from '../../../hooks/useSidebarItems';
 import { AccountDataType } from '../../../../types/matrix/accountData';
 import { ScreenSize, useScreenSizeContext } from '../../../hooks/useScreenSize';
+import { useCloseMobileDrawer } from '../../../features/mobile/mobileDrawer';
 import { useNavToActivePathAtom } from '../../../state/hooks/navToActivePath';
 import { useOpenedSidebarFolderAtom } from '../../../state/hooks/openedSidebarFolder';
 import { usePowerLevels, usePowerLevelsState } from '../../../hooks/usePowerLevels';
@@ -871,6 +872,7 @@ export function SpaceTabs({ scrollRef }: SpaceTabsProps) {
   );
 
   const selectedSpaceId = useSelectedSpace();
+  const closeMobileDrawer = useCloseMobileDrawer();
 
   const handleSpaceClick: MouseEventHandler<HTMLButtonElement> = (evt) => {
     const target = evt.currentTarget;
@@ -880,6 +882,8 @@ export function SpaceTabs({ scrollRef }: SpaceTabsProps) {
 
     const spacePath = getSpacePath(targetSpaceAlias ?? targetSpaceId);
     if (screenSize === ScreenSize.Mobile) {
+      // Caramel: tapping the open server again closes the sidebar (like Discord)
+      if (targetSpaceId === selectedSpaceId && closeMobileDrawer()) return;
       navigate(spacePath);
       return;
     }

@@ -22,6 +22,7 @@ import {
 import { useHomeSelected } from '../../../hooks/router/useHomeSelected';
 import { UnreadBadge } from '../../../components/unread-badge';
 import { ScreenSize, useScreenSizeContext } from '../../../hooks/useScreenSize';
+import { useCloseMobileDrawer } from '../../../features/mobile/mobileDrawer';
 import { useNavToActivePathAtom } from '../../../state/hooks/navToActivePath';
 import { useHomeRooms } from '../home/useHomeRooms';
 import { stopPropagation } from '../../../utils/keyboard';
@@ -91,7 +92,11 @@ export function HomeTab() {
   const homeSelected = useHomeSelected();
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
 
+  const closeMobileDrawer = useCloseMobileDrawer();
+
   const handleHomeClick = () => {
+    // Caramel: on phones, tapping the open section again closes the sidebar
+    if (screenSize === ScreenSize.Mobile && homeSelected && closeMobileDrawer()) return;
     const activePath = navToActivePath.get('home');
     if (activePath && screenSize !== ScreenSize.Mobile) {
       navigate(joinPathComponent(activePath));
