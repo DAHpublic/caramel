@@ -25,7 +25,10 @@ globalStyle(':root', {
 // Screen web apps that reaches well past the safe area (WebKit bug 301994).
 // In the installed iOS app the top is therefore a fixed, plain status bar
 // (see the end of this file) that is tall enough to take the whole effect.
-const IOS_STATUS_BAR_EXTRA = '52px';
+// Measured on iPhone screenshots: the effect fades out about 38pt below the
+// safe area. 28px plus the empty top padding of the headers and the server
+// rail (12px or more) keeps all text and icons below it.
+const IOS_STATUS_BAR_EXTRA = '28px';
 globalStyle(':root[data-ios-standalone]', {
   vars: {
     '--safe-top': `calc(env(safe-area-inset-top, 0px) + ${IOS_STATUS_BAR_EXTRA})`,
