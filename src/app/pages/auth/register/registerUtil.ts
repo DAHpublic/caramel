@@ -22,11 +22,12 @@ import {
   deleteAfterLoginRedirectPath,
   getAfterLoginRedirectPath,
 } from '../../afterLoginRedirectPath';
-import { getHomePath, getLoginPath, withSearchParam } from '../../pathUtils';
+import { getLoginPath, withSearchParam } from '../../pathUtils';
 import { getMxIdLocalPart, getMxIdServer } from '../../../utils/matrix';
 import { AuthResponse } from '../../../utils/matrix-uia';
 import { getJSONRequest } from '../../../../client/request';
 import { sessionsAtom, sessionUserIdAtom } from '../../../state/sessions';
+import { getStartPath } from '../../client/LastRoomTracker';
 
 export enum RegisterError {
   UserTaken = 'UserTaken',
@@ -175,7 +176,7 @@ export const useRegisterComplete = () => {
 
         const afterLoginRedirectPath = getAfterLoginRedirectPath();
         deleteAfterLoginRedirectPath();
-        navigate(afterLoginRedirectPath ?? getHomePath(), { replace: true });
+        navigate(afterLoginRedirectPath ?? getStartPath(userId), { replace: true });
       } else {
         const username = getMxIdLocalPart(userId);
         const userServer = getMxIdServer(userId);

@@ -80,6 +80,8 @@ export interface Settings {
 
   startPage?: StartPage;
   startRoom?: StartRoom;
+  /** Caramel: set once the start page default moved from `last` to `overview`. */
+  startPageV2?: boolean;
 }
 
 const defaultSettings: Settings = {
@@ -119,8 +121,22 @@ const defaultSettings: Settings = {
 
   developerTools: false,
 
-  startPage: 'last',
+  startPage: 'overview',
   startRoom: undefined,
+  startPageV2: true,
+};
+
+/**
+ * Caramel: the start page used to default to `last` (and that default was
+ * saved along with every other setting). The home overview is the start page
+ * now, so settings from before that change open the overview once again;
+ * a fixed channel (`room`) stays as chosen.
+ */
+export const resolveStartPage = (settings: Partial<Settings>): StartPage => {
+  if (!settings.startPageV2) {
+    return settings.startPage === 'room' ? 'room' : 'overview';
+  }
+  return settings.startPage ?? 'overview';
 };
 
 const STORAGE_KEY = 'settings';
@@ -148,9 +164,17 @@ export const makeSettingsAtom = (userId: string): SettingsAtom => {
       if (
         themeId !== settings.themeId ||
         lightThemeId !== settings.lightThemeId ||
-        darkThemeId !== settings.darkThemeId
+        darkThemeId !== settings.darkThemeId ||
+        !settings.startPageV2
       ) {
-        const migrated = { ...settings, themeId, lightThemeId, darkThemeId };
+        const migrated = {
+          ...settings,
+          themeId,
+          lightThemeId,
+          darkThemeId,
+          startPage: resolveStartPage(settings),
+          startPageV2: true,
+        };
         setLocalStorageItem(key, migrated);
         return migrated;
       }

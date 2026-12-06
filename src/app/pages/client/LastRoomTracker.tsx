@@ -3,7 +3,7 @@ import { matchPath, useLocation } from 'react-router-dom';
 import { useClient } from '../../hooks/useClient';
 import { DIRECT_ROOM_PATH, HOME_ROOM_PATH, SPACE_ROOM_PATH } from '../paths';
 import { getDirectRoomPath, getHomePath, getHomeRoomPath, getSpaceRoomPath } from '../pathUtils';
-import { readStoredSettings } from '../../state/settings';
+import { readStoredSettings, resolveStartPage } from '../../state/settings';
 
 /**
  * Caramel: remember the last opened channel or DM, so the app (and especially
@@ -27,14 +27,16 @@ export const getLastRoomPath = (userId: string): string | undefined => {
  * (last opened channel, home overview, or a fixed channel in a server).
  */
 export const getStartPath = (userId: string): string => {
-  const { startPage, startRoom } = readStoredSettings(userId);
-  if (startPage === 'overview') return getHomePath();
+  const settings = readStoredSettings(userId);
+  const startPage = resolveStartPage(settings);
+  const { startRoom } = settings;
   if (startPage === 'room' && startRoom?.roomId) {
     return startRoom.spaceId
       ? getSpaceRoomPath(startRoom.spaceId, startRoom.roomId)
       : getHomeRoomPath(startRoom.roomId);
   }
-  return getLastRoomPath(userId) ?? getHomePath();
+  if (startPage === 'last') return getLastRoomPath(userId) ?? getHomePath();
+  return getHomePath();
 };
 
 const setLastRoomPath = (userId: string, path: string) => {
