@@ -10,6 +10,8 @@ export const UserPanel = style({
   flexShrink: 0,
   height: toRem(56),
   padding: `0 ${config.space.S200}`,
+  // Caramel: keep the buttons clear of the rounded screen corner on phones
+  paddingRight: `calc(${config.space.S200} + var(--safe-bottom, 0px) / 4)`,
   display: 'flex',
   alignItems: 'center',
   gap: config.space.S100,

@@ -15,18 +15,24 @@ import { DIRECT_PATH, EXPLORE_PATH, HOME_PATH, INBOX_PATH, SPACE_PATH } from './
 type MobileFriendlyClientNavProps = {
   children: ReactNode;
 };
-export function MobileFriendlyClientNav({ children }: MobileFriendlyClientNavProps) {
-  const screenSize = useScreenSizeContext();
+/**
+ * True when the current route is one of the nav lists (home, DMs, a server,
+ * explore, inbox). On phones these are the only routes that show the sidebar.
+ */
+export const useIsNavListRoute = (): boolean => {
   const homeMatch = useMatch({ path: HOME_PATH, caseSensitive: true, end: true });
   const directMatch = useMatch({ path: DIRECT_PATH, caseSensitive: true, end: true });
   const spaceMatch = useMatch({ path: SPACE_PATH, caseSensitive: true, end: true });
   const exploreMatch = useMatch({ path: EXPLORE_PATH, caseSensitive: true, end: true });
   const inboxMatch = useMatch({ path: INBOX_PATH, caseSensitive: true, end: true });
+  return !!(homeMatch || directMatch || spaceMatch || exploreMatch || inboxMatch);
+};
 
-  if (
-    screenSize === ScreenSize.Mobile &&
-    !(homeMatch || directMatch || spaceMatch || exploreMatch || inboxMatch)
-  ) {
+export function MobileFriendlyClientNav({ children }: MobileFriendlyClientNavProps) {
+  const screenSize = useScreenSizeContext();
+  const navListRoute = useIsNavListRoute();
+
+  if (screenSize === ScreenSize.Mobile && !navListRoute) {
     return null;
   }
 

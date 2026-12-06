@@ -21,12 +21,15 @@ import { FeatureCheck } from './FeatureCheck';
 import { createRouter } from './Router';
 import { ScreenSizeProvider, useScreenSize } from '../hooks/useScreenSize';
 import { useCompositionEndTracking } from '../hooks/useComposingCheck';
+import { useKeyboardOpenClass } from '../features/mobile/SafeArea';
+import '../styles/SafeArea.css';
 
 const queryClient = new QueryClient();
 
 function App() {
   const screenSize = useScreenSize();
   useCompositionEndTracking();
+  useKeyboardOpenClass();
 
   const portalContainer = document.getElementById('portalContainer') ?? undefined;
 

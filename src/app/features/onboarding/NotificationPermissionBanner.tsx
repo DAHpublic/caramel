@@ -43,7 +43,7 @@ export function NotificationPermissionBanner() {
   };
 
   return (
-    <Box direction="Column" shrink="No">
+    <Box direction="Column" shrink="No" data-safe-top-banner="Primary">
       <Box
         className={ContainerColor({ variant: 'Primary' })}
         alignItems="Center"

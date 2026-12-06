@@ -11,21 +11,26 @@ import React, { ReactNode } from 'react';
 import { Box } from 'folds';
 import { NotificationPermissionBanner } from '../../features/onboarding/NotificationPermissionBanner';
 import { LastRoomTracker } from './LastRoomTracker';
-import { EdgeSwipeBack } from '../../features/mobile/EdgeSwipeBack';
+import { SWIPE_SURFACE_ATTR, SwipeNavigation } from '../../features/mobile/SwipeNavigation';
 import { InstallAppHint } from '../../features/mobile/InstallAppHint';
+import { useSafeAreaBackground } from '../../features/mobile/SafeArea';
+import { DrawerRoomTracker } from '../../features/mobile/mobileDrawer';
 
 type ClientLayoutProps = {
   nav: ReactNode;
   children: ReactNode;
 };
 export function ClientLayout({ nav, children }: ClientLayoutProps) {
+  useSafeAreaBackground();
+
   return (
     <Box grow="Yes" direction="Column">
       <LastRoomTracker />
-      <EdgeSwipeBack />
+      <DrawerRoomTracker />
+      <SwipeNavigation />
       <NotificationPermissionBanner />
       <InstallAppHint />
-      <Box grow="Yes" style={{ minHeight: 0 }}>
+      <Box grow="Yes" style={{ minHeight: 0 }} {...{ [SWIPE_SURFACE_ATTR]: true }}>
         <Box shrink="No">{nav}</Box>
         <Box grow="Yes">{children}</Box>
       </Box>
