@@ -23,10 +23,12 @@ globalStyle(':root', {
 
 // iOS 26 draws a blurred, darkened edge effect below the status bar of Home
 // Screen web apps that reaches well past the safe area (WebKit bug 301994).
-// Keep the app's content out of it, so the blur only lies on plain colour.
+// In the installed iOS app the top is therefore a fixed, plain status bar
+// (see the end of this file) that is tall enough to take the whole effect.
+const IOS_STATUS_BAR_EXTRA = '52px';
 globalStyle(':root[data-ios-standalone]', {
   vars: {
-    '--safe-top': 'calc(env(safe-area-inset-top, 0px) * 1.5)',
+    '--safe-top': `calc(env(safe-area-inset-top, 0px) + ${IOS_STATUS_BAR_EXTRA})`,
   },
 });
 
@@ -60,6 +62,12 @@ globalStyle(':root:has([data-safe-top-banner="SurfaceVariant"])', {
 });
 globalStyle(':root:has([data-safe-top-banner="Primary"])', {
   vars: { '--cm-safe-top-banner': banner(color.Primary.Container) },
+});
+
+// Installed iOS app: one plain status bar in the colour of the server rail,
+// whatever is below it (banners included). Comes last so it wins.
+globalStyle(':root[data-ios-standalone]', {
+  vars: { '--cm-safe-top-banner': banner(`var(--cm-rail, ${color.Background.Container})`) },
 });
 
 // Dialogs and full screen views (settings, image viewer, …) are rendered into
