@@ -23,19 +23,22 @@ const columns = (stops: [string, string | undefined][]): string => {
 
 const solid = (c: string): string => `linear-gradient(${c}, ${c})`;
 
-const strips = (top: string, bottom: string, rest: string): string =>
+/**
+ * Page background: `base` repeats over the whole canvas (so the columns run on
+ * behind the home indicator and into any area outside the app), `top` covers
+ * the status bar area.
+ */
+const layers = (top: string, base: string): string =>
   [
     // a banner at the very top (see SafeArea.css.ts) takes over the top strip
     `var(--cm-safe-top-banner, ${top}) left top / 100% calc(var(--safe-top) + 1px) no-repeat`,
-    `${bottom} left bottom / 100% calc(var(--safe-bottom) + 1px) no-repeat`,
-    rest,
+    `${base} left top / 100% 100% repeat-y`,
   ].join(', ');
 
 /**
- * Caramel: paint the safe-area strips around #root (status bar on top, home
- * indicator at the bottom) in the colours of the UI right next to them, so the
- * app looks like it continues under the system bars without any UI being
- * drawn there.
+ * Caramel: let the server rail, channel list, user panel and chat run on into
+ * the safe areas (status bar on top, home indicator below) by painting the
+ * page background in their colours. No UI is drawn there, only colour.
  */
 export function useSafeAreaBackground() {
   const screenSize = useScreenSizeContext();
@@ -45,9 +48,9 @@ export function useSafeAreaBackground() {
   let background: string;
   if (mobile && !navListRoute) {
     // a channel / page is open full screen: header on top, composer below
-    background = strips(solid(SURFACE), solid(SURFACE), SURFACE);
+    background = layers(solid(SURFACE), solid(SURFACE));
   } else if (mobile) {
-    background = strips(
+    background = layers(
       columns([
         [RAIL, RAIL_END],
         [NAV_HEADER, undefined],
@@ -55,11 +58,10 @@ export function useSafeAreaBackground() {
       columns([
         [RAIL, RAIL_END],
         [PANEL, undefined],
-      ]),
-      NAV_HEADER
+      ])
     );
   } else {
-    background = strips(
+    background = layers(
       columns([
         [RAIL, RAIL_END],
         [NAV_HEADER, NAV_END],
@@ -69,42 +71,65 @@ export function useSafeAreaBackground() {
         [RAIL, RAIL_END],
         [PANEL, NAV_END],
         [SURFACE, undefined],
-      ]),
-      SURFACE
+      ])
     );
   }
 
   useEffect(() => {
-    // Set on #root (not :root) so the theme variables it refers to resolve.
-    const root = document.getElementById('root');
-    if (!root) return undefined;
-    root.style.setProperty('--cm-safe-bg', background);
+    // The theme variables it refers to are defined on <html>, so set it there.
+    const html = document.documentElement;
+    html.style.setProperty('--cm-safe-bg', background);
     return () => {
-      root.style.removeProperty('--cm-safe-bg');
+      html.style.removeProperty('--cm-safe-bg');
     };
   }, [background]);
 }
 
 const KEYBOARD_MIN_PX = 150;
 
+const isIOSStandalone = (): boolean =>
+  (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
 /**
- * Caramel: mark the document while the on-screen keyboard is open. The
- * keyboard covers the home indicator, so the bottom safe area is dropped then
- * (see SafeArea.css.ts) instead of leaving a gap above the keyboard.
+ * Caramel: viewport fixes for phones, set as attributes / variables on <html>
+ * (used by SafeArea.css.ts and index.css):
+ * - `data-keyboard-open` while the on-screen keyboard is open. It covers the
+ *   home indicator, so the bottom safe area is dropped then.
+ * - `data-ios-standalone` in the installed iOS web app.
+ * - `--app-height`: iOS 26 Home Screen web apps report a viewport that is
+ *   shorter than the screen by the status bar height, which leaves an empty
+ *   band at the bottom. There the app is sized to the full screen instead.
  */
-export function useKeyboardOpenClass() {
+export function useViewportFixes() {
   useEffect(() => {
+    const html = document.documentElement;
+    const iosStandalone = isIOSStandalone();
+    html.toggleAttribute('data-ios-standalone', iosStandalone);
+
     const vv = window.visualViewport;
-    if (!vv) return undefined;
     const update = () => {
-      const open = window.innerHeight - vv.height > KEYBOARD_MIN_PX;
-      document.documentElement.classList.toggle('cm-keyboard-open', open);
+      const keyboardOpen = !!vv && window.innerHeight - vv.height > KEYBOARD_MIN_PX;
+      html.toggleAttribute('data-keyboard-open', keyboardOpen);
+
+      const portrait = window.innerHeight > window.innerWidth;
+      const screenHeight = Math.max(window.screen.width, window.screen.height);
+      if (iosStandalone && portrait && !keyboardOpen && screenHeight > window.innerHeight + 1) {
+        html.style.setProperty('--app-height', `${screenHeight}px`);
+      } else {
+        html.style.removeProperty('--app-height');
+      }
     };
     update();
-    vv.addEventListener('resize', update);
+    vv?.addEventListener('resize', update);
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
     return () => {
-      vv.removeEventListener('resize', update);
-      document.documentElement.classList.remove('cm-keyboard-open');
+      vv?.removeEventListener('resize', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+      html.removeAttribute('data-keyboard-open');
+      html.removeAttribute('data-ios-standalone');
+      html.style.removeProperty('--app-height');
     };
   }, []);
 }

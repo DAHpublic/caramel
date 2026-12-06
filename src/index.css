@@ -47,7 +47,9 @@ Please see LICENSE file in root of repository for full details.
 }
 
 html {
-  height: 100%;
+  /* Caramel: --app-height works around iOS standalone web apps that report a
+     viewport shorter than the screen (see features/mobile/SafeArea.tsx) */
+  height: var(--app-height, 100%);
   overflow: hidden;
 }
 

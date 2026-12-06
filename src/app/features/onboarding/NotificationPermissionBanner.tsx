@@ -47,14 +47,14 @@ export function NotificationPermissionBanner() {
       <Box
         className={ContainerColor({ variant: 'Primary' })}
         alignItems="Center"
-        justifyContent="Center"
-        gap="300"
-        wrap="Wrap"
-        style={{ padding: `${config.space.S100} ${config.space.S300}` }}
+        gap="200"
+        style={{
+          padding: `${config.space.S100} ${config.space.S200} ${config.space.S100} ${config.space.S300}`,
+        }}
       >
         <Icon size="100" src={Icons.Bell} />
-        <Text size="T300">
-          {t('Get notified about new messages, even when Caramel is in the background.')}
+        <Text size="T300" truncate style={{ flexGrow: 1, minWidth: 0 }}>
+          {t('Get notifications?')}
         </Text>
         <Button
           size="300"
@@ -63,8 +63,9 @@ export function NotificationPermissionBanner() {
           fill="Soft"
           outlined
           onClick={handleEnable}
+          style={{ flexShrink: 0 }}
         >
-          <Text size="B300">{t('Enable notifications')}</Text>
+          <Text size="B300">{t('Allow')}</Text>
         </Button>
         <IconButton
           size="300"
