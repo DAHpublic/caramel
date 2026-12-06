@@ -21,9 +21,9 @@ import {
   deleteAfterLoginRedirectPath,
   getAfterLoginRedirectPath,
 } from '../../afterLoginRedirectPath';
-import { getHomePath } from '../../pathUtils';
 import { getAuthJSONRequest, getJSONRequest } from '../../../../client/request';
 import { sessionsAtom, sessionUserIdAtom } from '../../../state/sessions';
+import { getStartPath } from '../../client/LastRoomTracker';
 import { userHasSession } from '../../../../client/sessions';
 
 export enum GetBaseUrlError {
@@ -151,7 +151,7 @@ export const useLoginComplete = () => {
 
       const afterLoginRedirectUrl = getAfterLoginRedirectPath();
       deleteAfterLoginRedirectPath();
-      navigate(afterLoginRedirectUrl ?? getHomePath(), { replace: true });
+      navigate(afterLoginRedirectUrl ?? getStartPath(loginRes.user_id), { replace: true });
     },
     [navigate, setSession, setSessionUserId]
   );

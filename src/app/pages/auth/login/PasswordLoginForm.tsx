@@ -38,7 +38,8 @@ import { useClientConfig } from '../../../hooks/useClientConfig';
 import { LoginError, factoryGetBaseUrl, login, useLoginComplete } from './loginUtil';
 import { PasswordInput } from '../../../components/password-input';
 import { FieldError } from '../FiledError';
-import { getHomePath, getResetPasswordPath } from '../../pathUtils';
+import { getResetPasswordPath } from '../../pathUtils';
+import { getStartPath } from '../../client/LastRoomTracker';
 import { stopPropagation } from '../../../utils/keyboard';
 import { getInitialDeviceDisplayName } from '../../../utils/user-agent';
 import { sessionUserIdAtom } from '../../../state/sessions';
@@ -137,7 +138,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
 
   const openExisting = (userId: string) => {
     setSessionUserId(userId);
-    navigate(getHomePath(), { replace: true });
+    navigate(getStartPath(userId), { replace: true });
   };
 
   const handleUsernameLogin = (username: string, password: string) => {

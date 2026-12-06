@@ -38,8 +38,8 @@ import { stopPropagation } from '../../../utils/keyboard';
 import { t } from '../../../i18n';
 
 const MODE_OPTIONS: { value: StartPageMode; label: () => string }[] = [
-  { value: 'last', label: () => t('Last opened channel') },
   { value: 'overview', label: () => t('Overview') },
+  { value: 'last', label: () => t('Last opened channel') },
   { value: 'room', label: () => t('Fixed channel') },
 ];
 
@@ -198,7 +198,7 @@ function StartRoomPicker() {
 
 export function StartPage() {
   const [startPage, setStartPage] = useSetting('startPage');
-  const mode: StartPageMode = startPage ?? 'last';
+  const mode: StartPageMode = startPage ?? 'overview';
 
   return (
     <Box direction="Column" gap="100">
