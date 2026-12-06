@@ -86,6 +86,8 @@ export function useSafeAreaBackground() {
 }
 
 const KEYBOARD_MIN_PX = 150;
+/** The iOS viewport bug lacks about the status bar height; never correct more. */
+const MAX_MISSING_PX = 80;
 
 const isIOSStandalone = (): boolean =>
   (navigator as Navigator & { standalone?: boolean }).standalone === true;
@@ -107,26 +109,54 @@ export function useViewportFixes() {
     html.toggleAttribute('data-ios-standalone', iosStandalone);
 
     const vv = window.visualViewport;
-    const update = () => {
-      const keyboardOpen = !!vv && window.innerHeight - vv.height > KEYBOARD_MIN_PX;
-      html.toggleAttribute('data-keyboard-open', keyboardOpen);
+    const screenHeight = (): number => Math.max(window.screen.width, window.screen.height);
+    const portrait = (): boolean => window.innerHeight > window.innerWidth;
 
-      const portrait = window.innerHeight > window.innerWidth;
-      const screenHeight = Math.max(window.screen.width, window.screen.height);
-      if (iosStandalone && portrait && !keyboardOpen && screenHeight > window.innerHeight + 1) {
-        html.style.setProperty('--app-height', `${screenHeight}px`);
-      } else {
-        html.style.removeProperty('--app-height');
-      }
+    // How much taller the screen is than the viewport iOS reports. Measured
+    // only while no override is applied: with the override in place iOS may
+    // report the taller height, and re-measuring then would switch the
+    // override off and on again in a loop (the app would jitter).
+    let missing = 0;
+    let applied = false;
+    const measure = () => {
+      if (applied) return;
+      const gap = screenHeight() - window.innerHeight;
+      missing = iosStandalone && portrait() && gap > 1 && gap <= MAX_MISSING_PX ? gap : 0;
     };
+
+    const update = () => {
+      const fullHeight = applied ? screenHeight() : window.innerHeight;
+      const keyboardOpen = !!vv && fullHeight - vv.height > KEYBOARD_MIN_PX + missing;
+      if (html.hasAttribute('data-keyboard-open') !== keyboardOpen) {
+        html.toggleAttribute('data-keyboard-open', keyboardOpen);
+      }
+
+      const apply = missing > 0 && portrait() && !keyboardOpen;
+      if (apply === applied) return;
+      applied = apply;
+      if (apply) html.style.setProperty('--app-height', `${screenHeight()}px`);
+      else html.style.removeProperty('--app-height');
+    };
+
+    const handleOrientation = () => {
+      // start over: drop the override, then measure the new orientation
+      applied = false;
+      html.style.removeProperty('--app-height');
+      window.setTimeout(() => {
+        measure();
+        update();
+      }, 300);
+    };
+
+    measure();
     update();
     vv?.addEventListener('resize', update);
     window.addEventListener('resize', update);
-    window.addEventListener('orientationchange', update);
+    window.addEventListener('orientationchange', handleOrientation);
     return () => {
       vv?.removeEventListener('resize', update);
       window.removeEventListener('resize', update);
-      window.removeEventListener('orientationchange', update);
+      window.removeEventListener('orientationchange', handleOrientation);
       html.removeAttribute('data-keyboard-open');
       html.removeAttribute('data-ios-standalone');
       html.style.removeProperty('--app-height');
