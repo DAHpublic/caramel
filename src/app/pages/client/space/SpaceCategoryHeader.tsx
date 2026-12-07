@@ -25,6 +25,8 @@ import { useOpenSpaceSettings } from '../../../state/hooks/spaceSettings';
 import { CreateRoomType } from '../../../components/create-room/types';
 import { stopPropagation } from '../../../utils/keyboard';
 import { t } from '../../../i18n';
+import { useIsRoomAdmin } from '../../../hooks/useIsRoomAdmin';
+import { useOpenDeleteRoomPrompt } from '../../../components/delete-room-prompt';
 
 type CategoryMenuProps = {
   rootSpaceId: string;
@@ -41,6 +43,11 @@ const CategoryMenu = forwardRef<HTMLDivElement, CategoryMenuProps>(
     const openCreateSpaceModal = useOpenCreateSpaceModal();
     const openSpaceSettings = useOpenSpaceSettings();
     const isRoot = categoryId === rootSpaceId;
+    // Caramel: admins of the server and the category may delete the category.
+    const isRootAdmin = useIsRoomAdmin(rootSpaceId);
+    const isCategoryAdmin = useIsRoomAdmin(categoryId);
+    const canDelete = !isRoot && isRootAdmin && isCategoryAdmin;
+    const openDeleteRoomPrompt = useOpenDeleteRoomPrompt();
 
     const handleCreateChannel = (type: CreateRoomType) => {
       openCreateRoomModal(categoryId, type);
@@ -112,6 +119,23 @@ const CategoryMenu = forwardRef<HTMLDivElement, CategoryMenuProps>(
                   {t('Edit Category')}
                 </Text>
               </MenuItem>
+              {canDelete && (
+                <MenuItem
+                  size="300"
+                  radii="300"
+                  variant="Critical"
+                  fill="None"
+                  onClick={() => {
+                    openDeleteRoomPrompt(categoryId, 'category', [rootSpaceId]);
+                    requestClose();
+                  }}
+                  after={<Icon size="100" src={Icons.Delete} />}
+                >
+                  <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                    {t('Delete Category')}
+                  </Text>
+                </MenuItem>
+              )}
             </Box>
           </>
         )}

@@ -57,6 +57,8 @@ import { useRecursiveChildScopeFactory, useSpaceChildren } from '../../../state/
 import { roomToParentsAtom } from '../../../state/room/roomToParents';
 import { UseStateProvider } from '../../../components/UseStateProvider';
 import { LeaveSpacePrompt } from '../../../components/leave-space-prompt';
+import { useOpenDeleteRoomPrompt } from '../../../components/delete-room-prompt';
+import { useIsRoomAdmin } from '../../../hooks/useIsRoomAdmin';
 import { copyToClipboard } from '../../../utils/dom';
 import { useClosedNavCategoriesAtom } from '../../../state/hooks/closedNavCategories';
 import { StateEventType } from '../../../../types/matrix/room';
@@ -130,6 +132,9 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
   const openCreateSpaceModal = useOpenCreateSpaceModal();
 
   const [invitePrompt, setInvitePrompt] = useState(false);
+  // Caramel: only server admins may delete the whole server.
+  const isAdmin = useIsRoomAdmin(spaceId);
+  const openDeleteRoomPrompt = useOpenDeleteRoomPrompt();
 
   const allChild = useSpaceChildren(
     allRoomsAtom,
@@ -321,6 +326,23 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ requestClose }, 
             </>
           )}
         </UseStateProvider>
+        {isAdmin && (
+          <MenuItem
+            onClick={() => {
+              openDeleteRoomPrompt(spaceId, 'server');
+              requestClose();
+            }}
+            variant="Critical"
+            fill="None"
+            size="300"
+            after={<Icon size="100" src={Icons.Delete} />}
+            radii="300"
+          >
+            <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+              {t('Delete Server')}
+            </Text>
+          </MenuItem>
+        )}
       </Box>
     </Menu>
   );
