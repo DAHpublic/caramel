@@ -62,6 +62,7 @@ import { ClientRoomsNotificationPreferences } from './client/ClientRoomsNotifica
 import { SpaceSettingsRenderer } from '../features/space-settings';
 import { UserRoomProfileRenderer } from '../components/UserRoomProfileRenderer';
 import { CreateRoomModalRenderer } from '../features/create-room';
+import { DeleteRoomPromptRenderer } from '../components/delete-room-prompt';
 import { HomeCreateRoom } from './client/home/CreateRoom';
 import { Create } from './client/create';
 import { CreateSpaceModalRenderer } from '../features/create-space';
@@ -111,6 +112,7 @@ export const createRouter = (clientConfig: ClientConfig, screenSize: ScreenSize)
                     <CreateSpaceModalRenderer />
                     <RoomSettingsRenderer />
                     <SpaceSettingsRenderer />
+                    <DeleteRoomPromptRenderer />
                     <ReceiveSelfDeviceVerification />
                   </ClientRoomsNotificationPreferences>
                 </ClientRoot>

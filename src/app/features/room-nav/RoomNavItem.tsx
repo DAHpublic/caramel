@@ -64,6 +64,8 @@ import { VoiceChannelMembers } from './VoiceChannelMembers';
 import { useJoinVoiceChannel } from './useJoinVoiceChannel';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 import { t } from '../../i18n';
+import { useIsRoomAdmin } from '../../hooks/useIsRoomAdmin';
+import { useOpenDeleteRoomPrompt } from '../../components/delete-room-prompt';
 
 type RoomNavItemMenuProps = {
   roomId: string;
@@ -88,6 +90,16 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
     const unreadOrNotification = (notifications && notifications.count > 0) || unread;
 
     const [invitePrompt, setInvitePrompt] = useState(false);
+
+    // Caramel: only admins of the server (and of the channel) may delete it.
+    const isSpaceAdmin = useIsRoomAdmin(spaceId);
+    const isRoomAdmin = useIsRoomAdmin(roomId);
+    const canDelete = !!spaceId && isSpaceAdmin && isRoomAdmin;
+    const openDeleteRoomPrompt = useOpenDeleteRoomPrompt();
+    const parentIds = useMemo(
+      () => [...Array.from(ct.roomToParents.read.get(roomId) ?? []), ...(spaceId ? [spaceId] : [])],
+      [ct, roomId, spaceId]
+    );
 
     const handleMarkAsRead = () => {
       markAsRead();
@@ -220,6 +232,23 @@ const RoomNavItemMenu = forwardRef<HTMLDivElement, RoomNavItemMenuProps>(
               </>
             )}
           </UseStateProvider>
+          {canDelete && (
+            <MenuItem
+              onClick={() => {
+                openDeleteRoomPrompt(roomId, 'channel', parentIds);
+                requestClose();
+              }}
+              variant="Critical"
+              fill="None"
+              size="300"
+              after={<Icon size="100" src={Icons.Delete} />}
+              radii="300"
+            >
+              <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                {t('Delete Channel')}
+              </Text>
+            </MenuItem>
+          )}
         </Box>
       </Menu>
     );
