@@ -123,7 +123,7 @@ export const initializeClient = async (session: Session): Promise<InitializeClie
 
   const decryption = new DecryptionManager(machine);
 
-  const callSessions = new CallSessions(storage, syncObservable);
+  const callSessions = new CallSessions(storage, syncObservable, requestAuthJSON);
   const roomToTimeline = createTimelines(
     rooms.join,
     syncObservable,

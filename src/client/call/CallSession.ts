@@ -11,6 +11,8 @@ import { Disposable, Disposer } from 'neurone/lib/utils/disposable';
 import { ObservableValue } from 'neurone/lib/utils/observable';
 import { StateEventWithoutRoomId } from 'neurone/lib/api/types';
 import { ObjectReader } from 'neurone/lib/utils';
+import { MatrixRequest, parseMatrixResp } from 'neurone/lib/matrix-request';
+import { getMembers, GetMembersOK } from 'neurone/lib/api/matrix/client/v3/rooms';
 import { Storage } from '../storage';
 import {
   JoinRoomStateObject,
@@ -81,6 +83,11 @@ export class CallSession implements Disposable {
 
   private readonly storage: Storage;
 
+  private readonly requestAuthJSON?: MatrixRequest;
+
+  /** Senders whose room membership we already tried to fetch from the server. */
+  private readonly fetchedSenders = new Set<string>();
+
   private readonly publisherKey = randomStr();
 
   private callEvents: JoinRoomStateObject[] = [];
@@ -107,9 +114,10 @@ export class CallSession implements Disposable {
 
   private disposer = new Disposer();
 
-  constructor(roomId: string, storage: Storage) {
+  constructor(roomId: string, storage: Storage, requestAuthJSON?: MatrixRequest) {
     this.roomId = roomId;
     this.storage = storage;
+    this.requestAuthJSON = requestAuthJSON;
     this.members = new ObservableValue<CallMember[]>([], this.publisherKey);
 
     this.disposer.collect(
@@ -221,6 +229,49 @@ export class CallSession implements Disposable {
     this.memberEntries = entries;
     this.memberEntriesDisposer = disposer;
     old?.run();
+
+    this.fetchMissingMembers(senders, entries.read);
+  }
+
+  /**
+   * Caramel: the initial sync lazy-loads room members, so the membership of
+   * someone who joined the call a while ago is often not stored yet. Without it
+   * they'd be filtered out and the voice channel would look empty in the
+   * sidebar. Load the joined members of the room once for such senders.
+   */
+  private async fetchMissingMembers(
+    senders: string[],
+    entries: Array<JoinRoomMemberObject | undefined>
+  ) {
+    if (!this.requestAuthJSON) return;
+    const missing = senders.filter(
+      (userId, i) => !entries[i] && !this.fetchedSenders.has(userId)
+    );
+    if (missing.length === 0) return;
+    missing.forEach((userId) => this.fetchedSenders.add(userId));
+
+    try {
+      const response = await this.requestAuthJSON(
+        getMembers({ pathParams: { roomId: this.roomId }, searchParams: { membership: 'join' } })
+      );
+      const [err, result] = await parseMatrixResp<GetMembersOK>(response);
+      if (err || this.disposed) return;
+
+      const memberObjects: JoinRoomMemberObject[] = result.chunk.map((event) => {
+        const evt: StateEventWithoutRoomId = { ...event };
+        if ('room_id' in evt) delete (evt as { room_id?: string }).room_id;
+        return {
+          id: getJoinRoomMemberId(this.roomId, evt.state_key),
+          roomId: this.roomId,
+          userId: evt.state_key,
+          event: evt,
+        };
+      });
+      await this.storage.joinRoomMember.write.putMultiple(memberObjects);
+    } catch {
+      // allow another try with the next membership change
+      missing.forEach((userId) => this.fetchedSenders.delete(userId));
+    }
   }
 
   private recompute() {

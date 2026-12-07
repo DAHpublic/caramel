@@ -8,6 +8,7 @@ Please see LICENSE file in root of repository for full details.
 */
 
 import { Disposable, Disposer } from 'neurone/lib/utils/disposable';
+import { MatrixRequest } from 'neurone/lib/matrix-request';
 import { ObservableValue } from 'neurone/lib/utils/observable';
 import { Storage } from '../storage';
 import { JoinRoomStateObject, JoinRoomStickyObject } from '../storage/collections';
@@ -23,11 +24,18 @@ export class CallSessions implements Disposable {
 
   private readonly disposer = new Disposer();
 
+  private readonly requestAuthJSON?: MatrixRequest;
+
   private readonly roomToSessions = new Map<string, CallSession>();
 
-  constructor(storage: Storage, syncObservable: ObservableValue<SyncValue>) {
+  constructor(
+    storage: Storage,
+    syncObservable: ObservableValue<SyncValue>,
+    requestAuthJSON?: MatrixRequest
+  ) {
     this.storage = storage;
     this.syncObservable = syncObservable;
+    this.requestAuthJSON = requestAuthJSON;
 
     this.start();
   }
@@ -124,7 +132,7 @@ export class CallSessions implements Disposable {
   public getSession(roomId: string): CallSession {
     let session = this.roomToSessions.get(roomId);
     if (!session) {
-      session = new CallSession(roomId, this.storage);
+      session = new CallSession(roomId, this.storage, this.requestAuthJSON);
       this.roomToSessions.set(roomId, session);
     }
     return session;
