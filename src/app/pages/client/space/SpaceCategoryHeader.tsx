@@ -35,91 +35,90 @@ type CategoryMenuProps = {
 };
 // forwardRef: FocusTrap needs the menu's DOM node, otherwise it never activates
 // and the menu doesn't close on outside click / Escape.
-const CategoryMenu = forwardRef<HTMLDivElement, CategoryMenuProps>(function CategoryMenu(
-  { rootSpaceId, categoryId, canManage, canManageRoot, requestClose },
-  ref
-) {
-  const openCreateRoomModal = useOpenCreateRoomModal();
-  const openCreateSpaceModal = useOpenCreateSpaceModal();
-  const openSpaceSettings = useOpenSpaceSettings();
-  const isRoot = categoryId === rootSpaceId;
+const CategoryMenu = forwardRef<HTMLDivElement, CategoryMenuProps>(
+  ({ rootSpaceId, categoryId, canManage, canManageRoot, requestClose }, ref) => {
+    const openCreateRoomModal = useOpenCreateRoomModal();
+    const openCreateSpaceModal = useOpenCreateSpaceModal();
+    const openSpaceSettings = useOpenSpaceSettings();
+    const isRoot = categoryId === rootSpaceId;
 
-  const handleCreateChannel = (type: CreateRoomType) => {
-    openCreateRoomModal(categoryId, type);
-    requestClose();
-  };
-  const handleCreateCategory = () => {
-    openCreateSpaceModal(rootSpaceId);
-    requestClose();
-  };
-  const handleEdit = () => {
-    openSpaceSettings(categoryId, isRoot ? undefined : rootSpaceId);
-    requestClose();
-  };
+    const handleCreateChannel = (type: CreateRoomType) => {
+      openCreateRoomModal(categoryId, type);
+      requestClose();
+    };
+    const handleCreateCategory = () => {
+      openCreateSpaceModal(rootSpaceId);
+      requestClose();
+    };
+    const handleEdit = () => {
+      openSpaceSettings(categoryId, isRoot ? undefined : rootSpaceId);
+      requestClose();
+    };
 
-  return (
-    <Menu ref={ref} style={{ maxWidth: toRem(200), width: '100vw' }}>
-      <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
-        <MenuItem
-          size="300"
-          radii="300"
-          variant="Primary"
-          fill="None"
-          disabled={!canManage}
-          onClick={() => handleCreateChannel(CreateRoomType.TextRoom)}
-          after={<Icon size="100" src={Icons.Hash} />}
-        >
-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            {t('Create Text Channel')}
-          </Text>
-        </MenuItem>
-        <MenuItem
-          size="300"
-          radii="300"
-          variant="Primary"
-          fill="None"
-          disabled={!canManage}
-          onClick={() => handleCreateChannel(CreateRoomType.VoiceRoom)}
-          after={<Icon size="100" src={Icons.VolumeHigh} />}
-        >
-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            {t('Create Voice Channel')}
-          </Text>
-        </MenuItem>
-        <MenuItem
-          size="300"
-          radii="300"
-          fill="None"
-          disabled={!canManageRoot}
-          onClick={handleCreateCategory}
-          after={<Icon size="100" src={Icons.Category} />}
-        >
-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-            {t('Create Category')}
-          </Text>
-        </MenuItem>
-      </Box>
-      {!isRoot && (
-        <>
-          <Line variant="Surface" size="300" />
-          <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
-            <MenuItem
-              size="300"
-              radii="300"
-              fill="None"
-              onClick={handleEdit}
-              after={<Icon size="100" src={Icons.Setting} />}
-            >
-              <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
-                {t('Edit Category')}
-              </Text>
-            </MenuItem>
-          </Box>
-        </>
-      )}
-    </Menu>
-  );
-});
+    return (
+      <Menu ref={ref} style={{ maxWidth: toRem(200), width: '100vw' }}>
+        <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+          <MenuItem
+            size="300"
+            radii="300"
+            variant="Primary"
+            fill="None"
+            disabled={!canManage}
+            onClick={() => handleCreateChannel(CreateRoomType.TextRoom)}
+            after={<Icon size="100" src={Icons.Hash} />}
+          >
+            <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+              {t('Create Text Channel')}
+            </Text>
+          </MenuItem>
+          <MenuItem
+            size="300"
+            radii="300"
+            variant="Primary"
+            fill="None"
+            disabled={!canManage}
+            onClick={() => handleCreateChannel(CreateRoomType.VoiceRoom)}
+            after={<Icon size="100" src={Icons.VolumeHigh} />}
+          >
+            <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+              {t('Create Voice Channel')}
+            </Text>
+          </MenuItem>
+          <MenuItem
+            size="300"
+            radii="300"
+            fill="None"
+            disabled={!canManageRoot}
+            onClick={handleCreateCategory}
+            after={<Icon size="100" src={Icons.Category} />}
+          >
+            <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+              {t('Create Category')}
+            </Text>
+          </MenuItem>
+        </Box>
+        {!isRoot && (
+          <>
+            <Line variant="Surface" size="300" />
+            <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+              <MenuItem
+                size="300"
+                radii="300"
+                fill="None"
+                onClick={handleEdit}
+                after={<Icon size="100" src={Icons.Setting} />}
+              >
+                <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+                  {t('Edit Category')}
+                </Text>
+              </MenuItem>
+            </Box>
+          </>
+        )}
+      </Menu>
+    );
+  }
+);
 
 type SpaceCategoryHeaderProps = {
   rootSpaceId: string;

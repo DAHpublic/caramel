@@ -244,9 +244,7 @@ export class CallSession implements Disposable {
     entries: Array<JoinRoomMemberObject | undefined>
   ) {
     if (!this.requestAuthJSON) return;
-    const missing = senders.filter(
-      (userId, i) => !entries[i] && !this.fetchedSenders.has(userId)
-    );
+    const missing = senders.filter((userId, i) => !entries[i] && !this.fetchedSenders.has(userId));
     if (missing.length === 0) return;
     missing.forEach((userId) => this.fetchedSenders.add(userId));
 
