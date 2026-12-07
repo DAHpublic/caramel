@@ -26,6 +26,25 @@ import { sessionValue } from './storage/collections';
 import { syncLatestEvent } from './syncLatestEvent';
 import { SyncValue } from './sync';
 
+const SYNC_STEP_ATTEMPTS = 3;
+
+/** Runs a sync step, retrying it a few times before giving up. */
+const withRetry = async (label: string, step: () => Promise<void>): Promise<void> => {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < SYNC_STEP_ATTEMPTS; attempt += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const [err] = await to(step());
+    if (!err) return;
+    lastError = err;
+    console.warn(`[sync] ${label} failed (attempt ${attempt + 1})`, err);
+    // eslint-disable-next-line no-await-in-loop
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1000 * (attempt + 1));
+    });
+  }
+  throw lastError;
+};
+
 export type SyncResponseManagerCallbacks = {
   onWriteComplete: () => void;
   onSyncToken: (token: string) => void;
@@ -73,10 +92,16 @@ export class SyncResponseManager implements Disposable {
     const [, response] = syncValue ?? [];
     if (!response) return;
 
-    // TODO: make it error safe or we can miss saving since token.
-    // resulting in staled sync loop
-    await this.beforeWrite(response);
-    await writeSync(this.ct, response);
+    // Caramel: error safe. Before, any exception here (crypto, storage or a
+    // failing observer) silently stopped the sync loop: nothing new (new
+    // channels, messages, ...) showed up until the page was reloaded.
+    // not retried: to-device events must not be processed twice
+    const [beforeErr] = await to(this.beforeWrite(response));
+    if (beforeErr) console.error('[sync] processing encryption changes failed', beforeErr);
+
+    const [writeErr] = await to(withRetry('writeSync', () => writeSync(this.ct, response)));
+    if (writeErr) console.error('[sync] writing sync response failed', writeErr);
+
     await this.afterWrite(response.next_batch);
   }
 
@@ -108,9 +133,11 @@ export class SyncResponseManager implements Disposable {
   }
 
   private async afterWrite(nextBatch: string) {
-    this.callbacks.onWriteComplete();
+    const [completeErr] = await to(Promise.resolve().then(() => this.callbacks.onWriteComplete()));
+    if (completeErr) console.error('[sync] onWriteComplete failed', completeErr);
 
-    await this.ct.machine.outgoingRequests.processAll();
+    const [requestsErr] = await to(this.ct.machine.outgoingRequests.processAll());
+    if (requestsErr) console.error('[sync] outgoing crypto requests failed', requestsErr);
 
     const currentSyncToken = this.syncTokenObservable.read;
     this.ct.storage.sessionValue.write.put({
