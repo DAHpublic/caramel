@@ -1,4 +1,4 @@
-import React, { MouseEventHandler, useState } from 'react';
+import React, { MouseEventHandler, forwardRef, useState } from 'react';
 import {
   Box,
   Icon,
@@ -33,13 +33,12 @@ type CategoryMenuProps = {
   canManageRoot: boolean;
   requestClose: () => void;
 };
-function CategoryMenu({
-  rootSpaceId,
-  categoryId,
-  canManage,
-  canManageRoot,
-  requestClose,
-}: CategoryMenuProps) {
+// forwardRef: FocusTrap needs the menu's DOM node, otherwise it never activates
+// and the menu doesn't close on outside click / Escape.
+const CategoryMenu = forwardRef<HTMLDivElement, CategoryMenuProps>(function CategoryMenu(
+  { rootSpaceId, categoryId, canManage, canManageRoot, requestClose },
+  ref
+) {
   const openCreateRoomModal = useOpenCreateRoomModal();
   const openCreateSpaceModal = useOpenCreateSpaceModal();
   const openSpaceSettings = useOpenSpaceSettings();
@@ -59,7 +58,7 @@ function CategoryMenu({
   };
 
   return (
-    <Menu style={{ maxWidth: toRem(200), width: '100vw' }}>
+    <Menu ref={ref} style={{ maxWidth: toRem(200), width: '100vw' }}>
       <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
         <MenuItem
           size="300"
@@ -120,7 +119,7 @@ function CategoryMenu({
       )}
     </Menu>
   );
-}
+});
 
 type SpaceCategoryHeaderProps = {
   rootSpaceId: string;
