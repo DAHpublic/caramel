@@ -124,6 +124,9 @@ export function CreateRoomForm({
   // abschalten, damit auch später Beitretende den Verlauf lesen können.
   const [encryption, setEncryption] = useState(true);
   const [knock, setKnock] = useState(false);
+  // Caramel: Sprachkanäle werden immer Ende-zu-Ende-verschlüsselt angelegt. Für sie
+  // gibt es keinen Verlauf, den Neue nachlesen müssten, also keinen Grund für "aus".
+  const isVoice = type === CreateRoomType.VoiceRoom;
   const [advance, setAdvance] = useState(false);
   // Caramel: inside a server we show a slim, Discord-like form (type, name,
   // private toggle). Everything else lives behind "Advanced Options".
@@ -187,7 +190,7 @@ export function CreateRoomForm({
       name: roomName,
       topic: roomTopic || undefined,
       aliasLocalPart: publicRoom ? aliasLocalPart : undefined,
-      encryption: publicRoom ? false : encryption,
+      encryption: isVoice || (!publicRoom && encryption),
       knock: roomKnock,
       allowFederation: federation,
       additionalCreators: allowAdditionalCreators ? additionalCreators : undefined,
@@ -263,7 +266,21 @@ export function CreateRoomForm({
           />
         </SequenceCard>
       )}
-      {simple && !advance && access !== CreateRoomAccess.Public && (
+      {simple && !advance && isVoice && (
+        <SequenceCard
+          style={{ padding: config.space.S300 }}
+          variant="SurfaceVariant"
+          direction="Column"
+          gap="500"
+        >
+          <SettingTile
+            before={<Icon size="200" src={Icons.ShieldLock} />}
+            title={t('Encrypted Channel')}
+            description={t('Voice channels are always created end-to-end encrypted.')}
+          />
+        </SequenceCard>
+      )}
+      {simple && !advance && !isVoice && access !== CreateRoomAccess.Public && (
         <SequenceCard
           style={{ padding: config.space.S300 }}
           variant="SurfaceVariant"
@@ -330,29 +347,45 @@ export function CreateRoomForm({
             />
           </SequenceCard>
         )}
+        {showMore && isVoice && (
+          <SequenceCard
+            style={{ padding: config.space.S300 }}
+            variant="SurfaceVariant"
+            direction="Column"
+            gap="500"
+          >
+            <SettingTile
+              before={<Icon size="200" src={Icons.ShieldLock} />}
+              title={t('End-to-End Encryption')}
+              description={t('Voice channels are always created end-to-end encrypted.')}
+            />
+          </SequenceCard>
+        )}
         {showMore && access !== CreateRoomAccess.Public && (
           <>
-            <SequenceCard
-              style={{ padding: config.space.S300 }}
-              variant="SurfaceVariant"
-              direction="Column"
-              gap="500"
-            >
-              <SettingTile
-                title={t('End-to-End Encryption')}
-                description={t(
-                  "Once this feature is enabled, it can't be disabled after the room is created."
-                )}
-                after={
-                  <Switch
-                    variant="Primary"
-                    value={encryption}
-                    onChange={setEncryption}
-                    disabled={disabled}
-                  />
-                }
-              />
-            </SequenceCard>
+            {!isVoice && (
+              <SequenceCard
+                style={{ padding: config.space.S300 }}
+                variant="SurfaceVariant"
+                direction="Column"
+                gap="500"
+              >
+                <SettingTile
+                  title={t('End-to-End Encryption')}
+                  description={t(
+                    "Once this feature is enabled, it can't be disabled after the room is created."
+                  )}
+                  after={
+                    <Switch
+                      variant="Primary"
+                      value={encryption}
+                      onChange={setEncryption}
+                      disabled={disabled}
+                    />
+                  }
+                />
+              </SequenceCard>
+            )}
             {advance && (allowKnock || allowKnockRestricted) && (
               <SequenceCard
                 style={{ padding: config.space.S300 }}
