@@ -125,6 +125,9 @@ export function useViewportFixes() {
     };
 
     const update = () => {
+      // iOS can switch to the short viewport later (e.g. after the app comes
+      // back from the background), so look again as long as no override is set.
+      measure();
       const fullHeight = applied ? screenHeight() : window.innerHeight;
       const keyboardOpen = !!vv && fullHeight - vv.height > KEYBOARD_MIN_PX + missing;
       if (html.hasAttribute('data-keyboard-open') !== keyboardOpen) {
@@ -142,20 +145,20 @@ export function useViewportFixes() {
       // start over: drop the override, then measure the new orientation
       applied = false;
       html.style.removeProperty('--app-height');
-      window.setTimeout(() => {
-        measure();
-        update();
-      }, 300);
+      window.setTimeout(update, 300);
     };
 
-    measure();
     update();
     vv?.addEventListener('resize', update);
     window.addEventListener('resize', update);
+    window.addEventListener('pageshow', update);
+    document.addEventListener('visibilitychange', update);
     window.addEventListener('orientationchange', handleOrientation);
     return () => {
       vv?.removeEventListener('resize', update);
       window.removeEventListener('resize', update);
+      window.removeEventListener('pageshow', update);
+      document.removeEventListener('visibilitychange', update);
       window.removeEventListener('orientationchange', handleOrientation);
       html.removeAttribute('data-keyboard-open');
       html.removeAttribute('data-ios-standalone');
