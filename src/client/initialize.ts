@@ -11,6 +11,7 @@ import { MatrixRequest } from 'neurone/lib/matrix-request';
 import { Disposer } from 'neurone/lib/utils/disposable';
 import { ObservableValue } from 'neurone/lib/utils/observable';
 import { removeSession, Session } from './sessions';
+import { hardenObservers } from './hardenObservers';
 import {
   ClientContext,
   createSecretsObservable,
@@ -55,6 +56,9 @@ import { CallSessions } from './call';
 import { randomStr } from '../app/utils/common';
 import { ReadMarker } from './ReadMarker';
 import { MemberCache } from './MemberCache';
+
+// Caramel: one failing listener must not stop updates for the rest of the app.
+hardenObservers();
 
 export type InitializeClientResult = {
   ct: ClientContext;
