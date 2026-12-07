@@ -97,6 +97,8 @@ import { UserPanel } from '../../../features/user-panel';
 import { FirstStepsCard } from '../../../features/onboarding/FirstStepsCard';
 import { SpaceCategoryHeader } from './SpaceCategoryHeader';
 import { UnjoinedChannelItem } from './UnjoinedChannelItem';
+import { SidebarDnDItem, SidebarDnDProvider } from './SidebarDnD';
+import { ScreenSize, useScreenSizeContext } from '../../../hooks/useScreenSize';
 import {
   useAutoJoinServerCategories,
   useHierarchyWithUnjoined,
@@ -472,6 +474,10 @@ export function Space() {
   const spaceId = useSpace();
 
   const [showAvatar] = useSetting('roomListShowAvatar');
+  const [sortByActivity] = useSetting('roomListByActivity');
+  const screenSize = useScreenSizeContext();
+  // Caramel: drag & drop to reorder channels (desktop, manual sort order only)
+  const dndEnabled = !sortByActivity && screenSize === ScreenSize.Desktop;
 
   useNavToActivePathMapper(spaceId);
   const spaceRooms = useObservableValue(ct.spaceRooms);
@@ -555,23 +561,96 @@ export function Space() {
     <PageNav>
       <SpaceHeader spaceName={getRoomName(spaceId) ?? 'Unknown'} />
       <PageNavContent scrollRef={scrollRef}>
-        <Box direction="Column" gap="300">
-          {replacementRoomId && (
-            <SpaceTombstone roomId={spaceId} replacementRoomId={replacementRoomId} />
-          )}
-          <NavCategory
-            style={{
-              height: virtualizer.getTotalSize(),
-              position: 'relative',
-            }}
-          >
-            {virtualizer.getVirtualItems().map((vItem) => {
-              const item = hierarchyItems[vItem.index] ?? {};
-              if (!item) return null;
-              const { roomId } = item;
+        <SidebarDnDProvider
+          rootSpaceId={spaceId}
+          hierarchy={hierarchy}
+          enabled={dndEnabled}
+          scrollRef={scrollRef}
+        >
+          <Box direction="Column" gap="300">
+            {replacementRoomId && (
+              <SpaceTombstone roomId={spaceId} replacementRoomId={replacementRoomId} />
+            )}
+            <NavCategory
+              style={{
+                height: virtualizer.getTotalSize(),
+                position: 'relative',
+              }}
+            >
+              {virtualizer.getVirtualItems().map((vItem) => {
+                const item = hierarchyItems[vItem.index] ?? {};
+                if (!item) return null;
+                const { roomId } = item;
 
-              if (spaceRooms.has(roomId)) {
-                const categoryId = makeNavCategoryId(spaceId, roomId);
+                if (spaceRooms.has(roomId)) {
+                  const categoryId = makeNavCategoryId(spaceId, roomId);
+
+                  return (
+                    <VirtualTile
+                      virtualItem={vItem}
+                      key={vItem.index}
+                      ref={virtualizer.measureElement}
+                    >
+                      <div
+                        style={{ paddingTop: vItem.index === 0 ? undefined : config.space.S400 }}
+                      >
+                        <SidebarDnDItem
+                          data={{
+                            caramelSidebarDnD: true,
+                            kind: 'category',
+                            roomId,
+                            parentId: item.parentId ?? spaceId,
+                          }}
+                        >
+                          <SpaceCategoryHeader
+                            rootSpaceId={spaceId}
+                            categoryId={roomId}
+                            data-category-id={categoryId}
+                            onToggle={handleCategoryClick}
+                            closed={closedCategories.has(categoryId)}
+                            name={
+                              roomId === spaceId
+                                ? t('Channels')
+                                : getRoomName(roomId) ?? t('Unknown')
+                            }
+                          />
+                        </SidebarDnDItem>
+                      </div>
+                    </VirtualTile>
+                  );
+                }
+
+                if (unjoined.has(roomId)) {
+                  return (
+                    <VirtualTile
+                      virtualItem={vItem}
+                      key={vItem.index}
+                      ref={virtualizer.measureElement}
+                    >
+                      <SidebarDnDItem
+                        data={{
+                          caramelSidebarDnD: true,
+                          kind: 'channel',
+                          roomId,
+                          parentId: item.parentId ?? spaceId,
+                          unjoined: true,
+                        }}
+                      >
+                        <UnjoinedChannelItem
+                          roomId={roomId}
+                          chunk={serverDirectory.get(roomId)}
+                          via={item.content.via}
+                          onJoined={setRoomToOpen}
+                        />
+                      </SidebarDnDItem>
+                    </VirtualTile>
+                  );
+                }
+
+                const n = roomToNotifications.get(roomId);
+                const notifications = n && getRoomTotalNotifications(n, true);
+                const threadNotifications = n?.threads;
+                const timeline = roomToTimeline.get(roomId);
 
                 return (
                   <VirtualTile
@@ -579,71 +658,41 @@ export function Space() {
                     key={vItem.index}
                     ref={virtualizer.measureElement}
                   >
-                    <div style={{ paddingTop: vItem.index === 0 ? undefined : config.space.S400 }}>
-                      <SpaceCategoryHeader
-                        rootSpaceId={spaceId}
-                        categoryId={roomId}
-                        data-category-id={categoryId}
-                        onToggle={handleCategoryClick}
-                        closed={closedCategories.has(categoryId)}
-                        name={
-                          roomId === spaceId ? t('Channels') : getRoomName(roomId) ?? t('Unknown')
-                        }
+                    <SidebarDnDItem
+                      data={{
+                        caramelSidebarDnD: true,
+                        kind: 'channel',
+                        roomId,
+                        parentId: item.parentId ?? spaceId,
+                      }}
+                    >
+                      <RoomNavItem
+                        roomId={roomId}
+                        roomName={getRoomName(roomId) ?? 'Unknown'}
+                        avatarUrl={getRoomAvatar(roomId)}
+                        selected={selectedRoomId === roomId}
+                        showAvatar={showAvatar || mDirects.has(roomId)}
+                        joinRule={roomToJoinRule.get(roomId)}
+                        linkPath={getToLink(roomId)}
+                        notificationMode={getRoomNotificationMode(notificationPreferences, roomId)}
+                        notifications={notifications}
+                        unread={unreadRooms.has(roomId)}
                       />
-                    </div>
+                    </SidebarDnDItem>
+                    {timeline && threadNotifications && threadNotifications.size > 0 && (
+                      <ThreadNavItems
+                        linkPath={getToLink(roomId)}
+                        roomSelected={selectedRoomId === roomId}
+                        timeline={timeline}
+                        threadNotifications={threadNotifications}
+                      />
+                    )}
                   </VirtualTile>
                 );
-              }
-
-              if (unjoined.has(roomId)) {
-                return (
-                  <VirtualTile
-                    virtualItem={vItem}
-                    key={vItem.index}
-                    ref={virtualizer.measureElement}
-                  >
-                    <UnjoinedChannelItem
-                      roomId={roomId}
-                      chunk={serverDirectory.get(roomId)}
-                      via={item.content.via}
-                      onJoined={setRoomToOpen}
-                    />
-                  </VirtualTile>
-                );
-              }
-
-              const n = roomToNotifications.get(roomId);
-              const notifications = n && getRoomTotalNotifications(n, true);
-              const threadNotifications = n?.threads;
-              const timeline = roomToTimeline.get(roomId);
-
-              return (
-                <VirtualTile virtualItem={vItem} key={vItem.index} ref={virtualizer.measureElement}>
-                  <RoomNavItem
-                    roomId={roomId}
-                    roomName={getRoomName(roomId) ?? 'Unknown'}
-                    avatarUrl={getRoomAvatar(roomId)}
-                    selected={selectedRoomId === roomId}
-                    showAvatar={showAvatar || mDirects.has(roomId)}
-                    joinRule={roomToJoinRule.get(roomId)}
-                    linkPath={getToLink(roomId)}
-                    notificationMode={getRoomNotificationMode(notificationPreferences, roomId)}
-                    notifications={notifications}
-                    unread={unreadRooms.has(roomId)}
-                  />
-                  {timeline && threadNotifications && threadNotifications.size > 0 && (
-                    <ThreadNavItems
-                      linkPath={getToLink(roomId)}
-                      roomSelected={selectedRoomId === roomId}
-                      timeline={timeline}
-                      threadNotifications={threadNotifications}
-                    />
-                  )}
-                </VirtualTile>
-              );
-            })}
-          </NavCategory>
-        </Box>
+              })}
+            </NavCategory>
+          </Box>
+        </SidebarDnDProvider>
       </PageNavContent>
       <FirstStepsCard />
       <UserPanel />

@@ -324,7 +324,12 @@ export function RoomNavItem({
         {...hoverProps}
         {...focusWithinProps}
       >
-        <NavLink to={linkPath} onClick={isVoiceChannel ? handleVoiceChannelClick : undefined}>
+        <NavLink
+          to={linkPath}
+          onClick={isVoiceChannel ? handleVoiceChannelClick : undefined}
+          // Caramel: the row itself is draggable (reorder channels), not the link
+          draggable={false}
+        >
           <NavItemContent>
             <Box as="span" grow="Yes" alignItems="Center" gap="200">
               <Avatar size="200" radii="400">

@@ -140,6 +140,8 @@ export const useDnDMonitor = (
 
     return combine(
       monitorForElements({
+        // Caramel: ignore drags from the sidebar channel list
+        canMonitor: ({ source }) => source.data.caramelSidebarDnD !== true,
         onDrop: ({ source, location }) => {
           onDragging(undefined);
           const { dropTargets } = location.current;
