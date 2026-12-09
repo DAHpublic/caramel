@@ -17,5 +17,10 @@
   "{{count}} unread chats_one": "{{count}} unread chat",
   "{{count}} unread chats_other": "{{count}} unread chats",
   "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server._one": "{{count}} channel could not be deleted because you are not admin there. It was only removed from the server.",
-  "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server._other": "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server."
+  "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server._other": "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server.",
+  "Welcome to #{{name}}!": "Welcome to #{{name}}!",
+  "Your servers": "Your servers",
+  "Servers": "Servers",
+  "Inbox": "Inbox",
+  "Navigation": "Navigation"
 }

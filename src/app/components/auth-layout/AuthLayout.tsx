@@ -32,6 +32,7 @@ export function AuthLayout({ center, header, children }: AuthLayoutProps) {
         className={classNames(css.AuthLayout, PatternsCss.BackgroundDotPattern)}
         direction="Column"
         alignItems="Center"
+        justifyContent="Center"
         gap="400"
       >
         <Box

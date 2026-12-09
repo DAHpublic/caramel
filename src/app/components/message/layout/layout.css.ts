@@ -95,6 +95,17 @@ export const MessageBase = recipe({
       marginTop: SpacingVar,
       padding: `${config.space.S100} ${config.space.S200} ${config.space.S100} ${config.space.S400}`,
       borderRadius: `0 ${config.radii.R400} ${config.radii.R400} 0`,
+      // Caramel: subtle row highlight under the pointer, like Discord.
+      transition: 'background-color 80ms ease',
+      '@media': {
+        '(hover: hover)': {
+          selectors: {
+            '&:hover': {
+              backgroundColor: color.Surface.ContainerHover,
+            },
+          },
+        },
+      },
     },
   ],
   variants: {

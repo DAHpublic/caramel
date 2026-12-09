@@ -66,3 +66,29 @@ export const ThreadViewMoreChip = style({
   marginLeft: toRem(8),
   marginBottom: config.space.S200,
 });
+
+// Caramel: Discord-like unread marker. The pill sits in the panel gutter, left
+// of the channel row, and grows a little when the row is hovered.
+export const RoomNavItem = style({
+  position: 'relative',
+  transition: 'background-color 120ms ease, color 120ms ease',
+});
+
+export const UnreadPill = style({
+  position: 'absolute',
+  left: toRem(-8),
+  top: '50%',
+  width: toRem(4),
+  height: toRem(8),
+  marginTop: toRem(-4),
+  borderRadius: '0 4px 4px 0',
+  backgroundColor: color.Background.OnContainer,
+  transition: 'height 150ms ease, margin-top 150ms ease',
+  pointerEvents: 'none',
+  selectors: {
+    [`${RoomNavItem}:hover &`]: {
+      height: toRem(16),
+      marginTop: toRem(-8),
+    },
+  },
+});

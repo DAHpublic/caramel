@@ -7,7 +7,7 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import { style } from '@vanilla-extract/css';
+import { keyframes, style } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
 import { DefaultReset, color, config, toRem } from 'folds';
 
@@ -18,16 +18,36 @@ export const AuthLayout = style({
   padding: config.space.S400,
   paddingBottom: 0,
   position: 'relative',
+  isolation: 'isolate',
+  // Caramel: a soft glow in the theme accent behind the card.
+  selectors: {
+    '&::before': {
+      content: '',
+      position: 'absolute',
+      inset: 0,
+      zIndex: -1,
+      pointerEvents: 'none',
+      background: `radial-gradient(ellipse 60% 45% at 50% 40%, color-mix(in srgb, ${color.Primary.Main} 22%, transparent), transparent 70%)`,
+    },
+  },
+});
+
+const cardIn = keyframes({
+  from: { opacity: 0, transform: 'translateY(8px) scale(0.98)' },
 });
 
 export const AuthCard = style({
-  marginTop: '1vh',
+  '@media': {
+    '(prefers-reduced-motion: no-preference)': {
+      animation: `${cardIn} 260ms cubic-bezier(0.2, 0.8, 0.2, 1)`,
+    },
+  },
   maxWidth: toRem(460),
   width: '100%',
   backgroundColor: color.Surface.Container,
   color: color.Surface.OnContainer,
   borderRadius: config.radii.R500,
-  boxShadow: config.shadow.E100,
+  boxShadow: '0 24px 60px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12)',
   border: `${config.borderWidth.B300} solid ${color.Surface.ContainerLine}`,
   overflow: 'hidden',
 });

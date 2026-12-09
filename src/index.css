@@ -27,6 +27,17 @@ Please see LICENSE file in root of repository for full details.
   --mx-uc-7: hsl(242, 100%, 45%);
   --mx-uc-8: hsl(94, 100%, 35%);
 
+  /* Caramel: fallback avatar colors (initials on top in white). Mid tones that
+     sit well on every theme, light or dark, unlike the pastel name colors. */
+  --cm-av-1: hsl(235, 62%, 60%);
+  --cm-av-2: hsl(28, 70%, 52%);
+  --cm-av-3: hsl(152, 45%, 40%);
+  --cm-av-4: hsl(345, 60%, 55%);
+  --cm-av-5: hsl(195, 60%, 44%);
+  --cm-av-6: hsl(275, 45%, 56%);
+  --cm-av-7: hsl(45, 70%, 42%);
+  --cm-av-8: hsl(10, 55%, 52%);
+
   --font-emoji: 'Twemoji_DISABLED';
   --font-secondary: 'InterVariable', var(--font-emoji), sans-serif;
 }
@@ -148,4 +159,47 @@ audio:not([controls]) {
 li p::before {
   content: '';
   display: inline-block;
+}
+
+/* ---------- Caramel: motion ----------
+   Short, calm transitions for overlays, menus and tooltips. The class names
+   are the generated ones of folds 2.7.3 (Overlay backdrop, Modal, Dialog,
+   Menu, Tooltip); if a folds update renames them, things simply appear
+   without animation again. Everything is off with "reduce motion". */
+@keyframes cm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cm-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+@keyframes cm-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ._1oc5jl82 {
+    animation: cm-fade-in 160ms ease-out;
+  }
+  ._1fc5sz51,
+  ._5z5e2h1 {
+    animation: cm-pop-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  ._1fptcza0 {
+    animation: cm-drop-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  ._6plmi21 {
+    animation: cm-fade-in 120ms ease-out;
+  }
+  button,
+  a {
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease,
+      box-shadow 120ms ease, opacity 120ms ease;
+  }
 }

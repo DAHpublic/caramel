@@ -7,8 +7,8 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import React, { RefObject, useMemo, useRef } from 'react';
-import { Badge, Box, color, Header, Scroll, Text, toRem } from 'folds';
+import React, { ReactNode, RefObject, useMemo, useRef } from 'react';
+import { Box, color, Icon, Icons, Scroll, Text, toRem } from 'folds';
 import { useCallEmbed, useCallJoined, useCallEmbedPlacementSync } from '../../hooks/useCallEmbed';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import { PrescreenControls } from './PrescreenControls';
@@ -18,7 +18,9 @@ import { useRoomCreators } from '../../hooks/useRoomCreators';
 import { useRoomPermissions } from '../../hooks/useRoomPermissions';
 import { StateEvent } from '../../../types/matrix/room';
 import { useCallMembers, useCallSession } from '../../hooks/useCall';
-import { CallMemberRenderer } from './CallMemberCard';
+import { CallStage } from './CallMemberCard';
+import { useRoomHeroes } from '../../hooks/storage/useRoomHeros';
+import { useGetRoomName } from '../../hooks/storage/useGetRoomName';
 import * as css from './styles.css';
 import { CallControls } from './CallControls';
 import { useLivekitSupport } from '../../hooks/useLivekitSupport';
@@ -31,7 +33,7 @@ import { t } from '../../i18n';
 
 function LivekitServerMissingMessage() {
   return (
-    <Text style={{ margin: 'auto', color: color.Critical.Main }} size="L400" align="Center">
+    <Text style={{ margin: 'auto' }} size="T300" align="Center">
       {t('Your homeserver does not support calling.')}
     </Text>
   );
@@ -46,11 +48,9 @@ function WebRTCMissingError() {
 }
 
 function JoinMessage({
-  hasParticipant,
   livekitSupported,
   rtcSupported,
 }: {
-  hasParticipant?: boolean;
   livekitSupported?: boolean;
   rtcSupported?: boolean;
 }) {
@@ -62,13 +62,8 @@ function JoinMessage({
     return <LivekitServerMissingMessage />;
   }
 
-  if (hasParticipant) return null;
-
-  return (
-    <Text style={{ margin: 'auto' }} size="L400" align="Center">
-      {t('Voice chat’s empty — Be the first to hop in!')}
-    </Text>
-  );
+  // Caramel: the stage title already says whether anyone is here.
+  return null;
 }
 
 function NoPermissionMessage() {
@@ -111,40 +106,42 @@ function CallPrescreen() {
 
   const canJoin = hasPermission && livekitSupported && rtcSupported;
   const { microphone } = useCallPreferences();
+  const getRoomName = useGetRoomName(useRoomHeroes());
 
+  const roomName = getRoomName(roomId) ?? '';
+  let notice: ReactNode = null;
+  if (inOtherCall) notice = <AlreadyInCallMessage />;
+  else if (!hasPermission) notice = <NoPermissionMessage />;
+  else if (rtcSupported === false || livekitSupported === false) {
+    notice = <JoinMessage livekitSupported={livekitSupported} rtcSupported={rtcSupported} />;
+  }
+
+  // Caramel: Discord-like voice stage. Channel name on top, participants as
+  // big tiles, then camera/audio setup and the join controls.
   return (
     <Scroll variant="Surface" hideTrack>
       <Box className={css.CallViewContent} alignItems="Center" justifyContent="Center">
-        <Box style={{ maxWidth: toRem(382), width: '100%' }} direction="Column" gap="100">
-          {hasParticipant && (
-            <Header size="300">
-              <Box grow="Yes" alignItems="Center">
-                <Text size="L400">{t('Participant')}</Text>
-              </Box>
-              <Badge variant="Critical" fill="Solid" size="400">
-                <Text as="span" size="L400" truncate>
-                  {users.length} Live
-                </Text>
-              </Badge>
-            </Header>
-          )}
-          <CameraPreview />
-          <CallMemberRenderer members={callMembers} />
-          {canJoin && !inOtherCall && <AudioSettingsCard microphone={microphone} />}
-          <PrescreenControls canJoin={canJoin} />
-          <Box className={css.PrescreenMessage} alignItems="Center">
-            {!inOtherCall &&
-              (hasPermission ? (
-                <JoinMessage
-                  hasParticipant={hasParticipant}
-                  livekitSupported={livekitSupported}
-                  rtcSupported={rtcSupported}
-                />
-              ) : (
-                <NoPermissionMessage />
-              ))}
-            {inOtherCall && <AlreadyInCallMessage />}
+        <Box style={{ maxWidth: toRem(760), width: '100%' }} direction="Column" gap="400">
+          <Box className={css.StageHero} direction="Column" gap="200" alignItems="Center">
+            <span className={css.StageHeroIcon}>
+              <Icon size="500" src={Icons.VolumeHigh} />
+            </span>
+            <Text size="H3" priority="500" truncate style={{ maxWidth: '100%' }}>
+              {roomName}
+            </Text>
+            <Text size="T300" priority="300">
+              {hasParticipant
+                ? t('{{count}} in voice', { count: users.length })
+                : t('Voice chat’s empty — Be the first to hop in!')}
+            </Text>
           </Box>
+          {hasParticipant && <CallStage members={callMembers} />}
+          <div className={css.StageSetup}>
+            <CameraPreview />
+            {canJoin && !inOtherCall && <AudioSettingsCard microphone={microphone} />}
+          </div>
+          <PrescreenControls canJoin={canJoin} />
+          {notice && <Box className={css.StageNotice}>{notice}</Box>}
         </Box>
       </Box>
     </Scroll>

@@ -25,7 +25,7 @@ import {
   toRem,
 } from 'folds';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import FocusTrap from 'focus-trap-react';
 import { activityTsScope, factoryRoomIdByActivity, factoryRoomIdByAtoZ } from '../../../utils/sort';
 import {
@@ -45,8 +45,16 @@ import {
   getHomePath,
   getHomeRoomPath,
   getHomeSearchPath,
+  getSpacePath,
   withSearchParam,
 } from '../../pathUtils';
+import { useOrphanSpaces } from '../../../state/hooks/roomList';
+import { roomToParentsAtom } from '../../../state/room/roomToParents';
+import { allRoomsAtom } from '../../../state/room-list/roomList';
+import { RoomAvatar } from '../../../components/room-avatar';
+import { nameInitials } from '../../../utils/common';
+import { mxcToHttp } from '../../../../client/mxcToHttp';
+import { useMediaAuthentication } from '../../../hooks/useMediaAuthentication';
 import { useSelectedRoom } from '../../../hooks/router/useSelectedRoom';
 import {
   useHomeCreateSelected,
@@ -178,6 +186,61 @@ function HomeHeader() {
   );
 }
 
+/**
+ * Caramel: with every channel living in a server, the home list used to say
+ * "No rooms". Show the user's servers instead, as a quick way in.
+ */
+function HomeServers({ spaceIds }: { spaceIds: string[] }) {
+  const ct = useClient();
+  const useAuthentication = useMediaAuthentication();
+  const getRoomHeroes = useRoomHeroes();
+  const getRoomName = useGetRoomName(getRoomHeroes);
+  const getRoomAvatar = useGetRoomAvatar(getRoomHeroes);
+
+  return (
+    <Box grow="Yes" direction="Column" gap="100" style={{ padding: `0 ${config.space.S200}` }}>
+      <Box style={{ padding: `${config.space.S200} ${config.space.S200} ${config.space.S100}` }}>
+        <Text size="L400" priority="300">
+          {t('Your servers')}
+        </Text>
+      </Box>
+      {spaceIds.map((spaceId) => {
+        const name = getRoomName(spaceId) ?? spaceId;
+        const avatar = getRoomAvatar(spaceId);
+        return (
+          <NavItem key={spaceId} variant="Background" radii="400">
+            <NavLink to={getSpacePath(ct.roomToAlias.read.get(spaceId) ?? spaceId)}>
+              <NavItemContent>
+                <Box as="span" grow="Yes" alignItems="Center" gap="300">
+                  <Avatar size="300" radii="400">
+                    <RoomAvatar
+                      roomId={spaceId}
+                      src={
+                        avatar &&
+                        mxcToHttp(ct.session.baseUrl, avatar, useAuthentication).thumbnail({
+                          width: 96,
+                          height: 96,
+                        })
+                      }
+                      alt={name}
+                      renderFallback={() => <Text size="H6">{nameInitials(name, 2)}</Text>}
+                    />
+                  </Avatar>
+                  <Box as="span" grow="Yes">
+                    <Text as="span" size="Inherit" truncate>
+                      {name}
+                    </Text>
+                  </Box>
+                </Box>
+              </NavItemContent>
+            </NavLink>
+          </NavItem>
+        );
+      })}
+    </Box>
+  );
+}
+
 function HomeEmpty() {
   const navigate = useNavigate();
 
@@ -225,6 +288,7 @@ export function Home() {
   useNavToActivePathMapper('home');
   const scrollRef = useRef<HTMLDivElement>(null);
   const rooms = useHomeRooms();
+  const orphanSpaces = useOrphanSpaces(ct, allRoomsAtom, useAtomValue(roomToParentsAtom));
   const [sortByActivity] = useSetting('roomListByActivity');
   const [showAvatar] = useSetting('roomListShowAvatar');
 
@@ -318,7 +382,7 @@ export function Home() {
               <NavCategory>{overviewItem}</NavCategory>
             </Box>
           )}
-          <HomeEmpty />
+          {orphanSpaces.length > 0 ? <HomeServers spaceIds={orphanSpaces} /> : <HomeEmpty />}
         </>
       ) : (
         <PageNavContent scrollRef={scrollRef}>
