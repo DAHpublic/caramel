@@ -849,5 +849,9 @@
   "Room not found": "Raum nicht gefunden",
   "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server._one": "{{count}} Kanal konnte nicht gelöscht werden, weil du dort kein Admin bist. Er wurde nur aus dem Server entfernt.",
   "{{count}} channels could not be deleted because you are not admin there. They were only removed from the server._other": "{{count}} Kanäle konnten nicht gelöscht werden, weil du dort kein Admin bist. Sie wurden nur aus dem Server entfernt.",
-  "Welcome to #{{name}}!": "Willkommen in #{{name}}!"
+  "Welcome to #{{name}}!": "Willkommen in #{{name}}!",
+  "Your servers": "Deine Server",
+  "Servers": "Server",
+  "Inbox": "Mitteilungen",
+  "Navigation": "Navigation"
 }

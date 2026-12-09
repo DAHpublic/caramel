@@ -114,3 +114,65 @@ export function CallMemberRenderer({ members, max = 4 }: { members: CallMember[]
     </>
   );
 }
+
+/**
+ * Caramel: a big participant tile for the voice channel stage (Discord-like
+ * grid). Shows the avatar large with the name below.
+ */
+export function CallMemberTile({ member }: CallMemberCardProps) {
+  const ct = useClient();
+  const useAuthentication = useMediaAuthentication();
+  const roomId = useRoom();
+  const membersAPI = useRoomMembersAPI();
+  const openUserProfile = useOpenUserRoomProfile();
+
+  const { userId } = member;
+  if (!userId) return null;
+
+  const name = membersAPI.getName(userId);
+  const avatarMxc = membersAPI.getAvatar(userId);
+  const avatarUrl = avatarMxc
+    ? mxcToHttp(ct.session.baseUrl, avatarMxc, useAuthentication).thumbnail({
+        width: 160,
+        height: 160,
+      })
+    : undefined;
+
+  return (
+    <button
+      type="button"
+      className={css.CallMemberTile}
+      onClick={(evt) =>
+        openUserProfile(roomId, undefined, userId, getMouseEventCords(evt.nativeEvent), 'Right')
+      }
+    >
+      <Avatar className={css.CallMemberTileAvatar} radii="Pill">
+        <UserAvatar
+          userId={userId}
+          src={avatarUrl}
+          alt={name}
+          renderFallback={() => <Icon size="400" src={Icons.User} filled />}
+        />
+      </Avatar>
+      <Text size="T300" truncate className={css.CallMemberTileName}>
+        {name}
+      </Text>
+    </button>
+  );
+}
+
+export function CallStage({ members }: { members: CallMember[] }) {
+  const seen = new Set<string>();
+  const unique = members.filter((m) => {
+    if (!m.userId || seen.has(m.userId)) return false;
+    seen.add(m.userId);
+    return true;
+  });
+  return (
+    <div className={css.CallStage}>
+      {unique.map((member) => (
+        <CallMemberTile key={member.userId} member={member} />
+      ))}
+    </div>
+  );
+}

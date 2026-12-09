@@ -17,6 +17,7 @@ import {
 import { postJoin, postLeave } from 'neurone/lib/api/matrix/client/v3/rooms';
 import { parseMatrixResp } from 'neurone/lib/matrix-request';
 import { MessageEventWithoutRoomId } from 'neurone/lib/api/types';
+import * as css from './HomeOverview.css';
 import { Page, PageContent } from '../../../components/page';
 import { useClient } from '../../../hooks/useClient';
 import { allRoomsAtom } from '../../../state/room-list/roomList';
@@ -239,6 +240,7 @@ function ChannelCard({
 
   return (
     <button
+      className={css.HoverCard}
       type="button"
       onClick={() => onOpen(roomId)}
       style={{ ...plainButtonStyle, padding: config.space.S300 }}
@@ -300,6 +302,7 @@ function ChatRow({
 
   return (
     <button
+      className={css.HoverCard}
       type="button"
       onClick={() => onOpen(roomId)}
       style={{
@@ -823,6 +826,7 @@ export function HomeOverview() {
                     ) : (
                       mentions.map((roomId) => (
                         <button
+                          className={css.HoverCard}
                           key={roomId}
                           type="button"
                           onClick={() => openRoom(roomId)}

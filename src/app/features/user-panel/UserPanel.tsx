@@ -43,6 +43,7 @@ import { CallEmbed, useCallControlState } from '../../plugins/call';
 import { useCallPreferences } from '../../state/hooks/callPreferences';
 import { AccountSwitcher } from '../../pages/client/sidebar/SettingsTab';
 import { VoiceConnectedPanel } from './VoiceConnectedPanel';
+import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
 import * as css from './UserPanel.css';
 import { t } from '../../i18n';
 
@@ -137,6 +138,7 @@ export function UserPanel() {
   const presence = useUserPresence(userId);
   const presenceLabel = usePresenceLabel();
   const callEmbed = useCallEmbed();
+  const mobile = useScreenSizeContext() === ScreenSize.Mobile;
 
   const [settings, setSettings] = useState(false);
   const [menuAnchor, setMenuAnchor] = useState<RectCords>();
@@ -198,12 +200,15 @@ export function UserPanel() {
         </button>
         <Box shrink="No" alignItems="Center">
           {callEmbed ? <CallAudioButtons callEmbed={callEmbed} /> : <PreferenceAudioButtons />}
-          <PanelButton
-            label={t('User Settings')}
-            icon={Icons.Setting}
-            onClick={openSettings}
-            pressed={settings}
-          />
+          {/* Caramel: on phones settings live in the "You" tab of the tab bar. */}
+          {!mobile && (
+            <PanelButton
+              label={t('User Settings')}
+              icon={Icons.Setting}
+              onClick={openSettings}
+              pressed={settings}
+            />
+          )}
         </Box>
 
         <PopOut

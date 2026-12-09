@@ -15,6 +15,9 @@ import { SWIPE_SURFACE_ATTR, SwipeNavigation } from '../../features/mobile/Swipe
 import { InstallAppHint } from '../../features/mobile/InstallAppHint';
 import { useSafeAreaBackground } from '../../features/mobile/SafeArea';
 import { DrawerRoomTracker } from '../../features/mobile/mobileDrawer';
+import { MobileTabBar } from '../../features/mobile/MobileTabBar';
+import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
+import { useIsNavListRoute } from '../MobileFriendly';
 
 type ClientLayoutProps = {
   nav: ReactNode;
@@ -22,6 +25,9 @@ type ClientLayoutProps = {
 };
 export function ClientLayout({ nav, children }: ClientLayoutProps) {
   useSafeAreaBackground();
+  const screenSize = useScreenSizeContext();
+  const navListRoute = useIsNavListRoute();
+  const showTabBar = screenSize === ScreenSize.Mobile && navListRoute;
 
   return (
     <Box grow="Yes" direction="Column">
@@ -34,6 +40,7 @@ export function ClientLayout({ nav, children }: ClientLayoutProps) {
         <Box shrink="No">{nav}</Box>
         <Box grow="Yes">{children}</Box>
       </Box>
+      {showTabBar && <MobileTabBar />}
     </Box>
   );
 }
