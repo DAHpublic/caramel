@@ -3,13 +3,25 @@ Caramel – Discord-style Matrix client
 SPDX-License-Identifier: AGPL-3.0-only
 */
 
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 import { color, config, toRem } from 'folds';
 
+/*
+ * The tab bar runs down to the screen edge and takes the bottom safe area
+ * (home indicator) itself, so #root drops its bottom padding while it shows.
+ * Only part of the inset is used as padding: the labels stay clear of the
+ * home indicator without leaving a tall empty strip.
+ */
 export const TabBar = style({
   flexShrink: 0,
   display: 'flex',
-  height: toRem(60),
+  boxSizing: 'content-box',
+  height: toRem(52),
+  paddingBottom: 'calc(var(--safe-bottom, 0px) * 0.6)',
+  marginLeft: 'calc(-1 * var(--safe-left, 0px))',
+  marginRight: 'calc(-1 * var(--safe-right, 0px))',
+  paddingLeft: 'var(--safe-left, 0px)',
+  paddingRight: 'var(--safe-right, 0px)',
   backgroundColor: `var(--cm-rail, ${color.Background.Container})`,
   borderTop: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
   color: color.Background.OnContainer,
@@ -76,4 +88,8 @@ export const TabDot = style({
 export const TabAvatar = style({
   width: toRem(24),
   height: toRem(24),
+});
+
+globalStyle(`#root:has(.${TabBar})`, {
+  paddingBottom: 0,
 });
