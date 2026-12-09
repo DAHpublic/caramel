@@ -98,6 +98,10 @@ export const SidebarItem = recipe({
           background: 'var(--cm-rail-pill, CurrentColor)',
           transition: 'height 160ms ease-out, opacity 160ms ease-out',
         },
+        '&[data-rail-unread=true]::before': {
+          opacity: 1,
+          height: toRem(8),
+        },
         '&:hover::before': {
           opacity: 1,
           height: toRem(20),
@@ -111,7 +115,7 @@ export const SidebarItem = recipe({
     active: {
       true: {
         selectors: {
-          '&::before, &:hover::before': {
+          '&::before, &:hover::before, &[data-rail-unread=true]::before': {
             opacity: 1,
             height: toRem(40),
           },
@@ -134,13 +138,19 @@ export const SidebarItemBadge = recipe({
   ],
   variants: {
     hasCount: {
+      // Caramel: count badges sit top-right with a ring in the rail color,
+      // so they read as "cut out" of the server icon like Discord's.
       true: {
-        top: toRem(-6),
-        left: toRem(-6),
+        top: toRem(-4),
+        right: toRem(-4),
+        borderRadius: toRem(999),
+        boxShadow: `0 0 0 ${toRem(3)} var(--cm-rail, ${color.Background.Container})`,
       },
       false: {
         top: toRem(-2),
-        left: toRem(-2),
+        right: toRem(-2),
+        borderRadius: toRem(999),
+        boxShadow: `0 0 0 ${toRem(3)} var(--cm-rail, ${color.Background.Container})`,
       },
     },
   },

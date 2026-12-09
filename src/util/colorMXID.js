@@ -10,7 +10,7 @@ function hashCode(str) {
   for (i = 0; i < str.length; i += 1) {
     chr = str.charCodeAt(i);
     // eslint-disable-next-line no-bitwise
-    hash = ((hash << 5) - hash) + chr;
+    hash = (hash << 5) - hash + chr;
     // eslint-disable-next-line no-bitwise
     hash |= 0;
   }
@@ -24,4 +24,10 @@ export function cssColorMXID(userId) {
 
 export default function colorMXID(userId) {
   return `var(${cssColorMXID(userId)})`;
+}
+
+/** Caramel: background for avatars without an image (see --cm-av-* in index.css). */
+export function avatarColorMXID(userId) {
+  const colorNumber = hashCode(userId) % 8;
+  return `var(--cm-av-${colorNumber + 1})`;
 }

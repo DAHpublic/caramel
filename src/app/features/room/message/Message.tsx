@@ -947,9 +947,13 @@ export function RenderMessageLayout({
 
   const headerJSX = !collapse && (
     <Box
-      gap="300"
       direction={messageLayout === MessageLayout.Compact ? 'RowReverse' : 'Row'}
-      justifyContent={ownBubble ? 'End' : 'SpaceBetween'}
+      // Caramel: in the modern layout the time sits right after the name (Discord).
+      justifyContent={
+        // eslint-disable-next-line no-nested-ternary
+        ownBubble ? 'End' : messageLayout === MessageLayout.Modern ? 'Start' : 'SpaceBetween'
+      }
+      gap={messageLayout === MessageLayout.Modern ? '200' : '300'}
       alignItems="Baseline"
       grow="Yes"
     >

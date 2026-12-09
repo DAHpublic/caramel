@@ -17,7 +17,8 @@ import { useRoomJoinRuleLabel } from './JoinRulesSwitcher';
 export const getRoomAccessIconSrc = (joinRule?: JoinRule): IconSrc | undefined => {
   if (!joinRule) return Icons.Lock;
 
-  if (joinRule === 'public') return Icons.Globe;
+  // Caramel: public is the normal case for channels; only mark private ones.
+  if (joinRule === 'public') return undefined;
   if (joinRule === 'invite' || joinRule === 'knock' || joinRule === 'private') {
     return Icons.Lock;
   }

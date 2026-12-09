@@ -572,6 +572,11 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
     setThreadsMenuAnchor(evt.currentTarget.getBoundingClientRect());
   };
 
+  // Caramel: desktop channel header reads "# name | topic" in one line.
+  const inlineTopic = !isDirect && screenSize !== ScreenSize.Mobile;
+  let nameSize: 'H3' | 'H4' | 'H5' = topic || directUserId ? 'H5' : 'H3';
+  if (inlineTopic) nameSize = 'H4';
+
   const openRoomSettings = useOpenRoomSettings();
   const handleMemberToggle = () => {
     if (callView) {
@@ -599,32 +604,37 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
           </BackRouteHandler>
         )}
         <Box grow="Yes" alignItems="Center" gap="300">
-          {screenSize !== ScreenSize.Mobile && (
+          {/* Caramel: channels show a plain # / speaker like Discord; only
+              direct chats (people) get an avatar in the header. */}
+          {screenSize !== ScreenSize.Mobile && isDirect && (
             <Avatar size="300">
               <RoomAvatar
                 roomId={roomId}
                 src={avatarUrl}
                 alt={name}
-                renderFallback={() =>
-                  isDirect ? (
-                    <Text as="span" size="H6">
-                      {nameInitials(name)}
-                    </Text>
-                  ) : (
-                    <RoomIcon
-                      size="200"
-                      joinRule={roomToJoinRule.get(roomId)}
-                      roomType={ct.roomToType.read.get(roomId)}
-                      filled
-                    />
-                  )
-                }
+                renderFallback={() => (
+                  <Text as="span" size="H6">
+                    {nameInitials(name)}
+                  </Text>
+                )}
               />
             </Avatar>
           )}
-          <Box direction="Column">
-            <Box grow="Yes" alignItems="Center" gap="200">
-              <Text size={topic || directUserId ? 'H5' : 'H3'} truncate>
+          {!isDirect && (
+            <RoomIcon
+              className={css.HeaderChannelIcon}
+              size="300"
+              joinRule={roomToJoinRule.get(roomId)}
+              roomType={ct.roomToType.read.get(roomId)}
+            />
+          )}
+          <Box
+            direction={inlineTopic ? 'Row' : 'Column'}
+            alignItems={inlineTopic ? 'Center' : undefined}
+            gap={inlineTopic ? '300' : undefined}
+          >
+            <Box shrink="No" alignItems="Center" gap="200" style={{ maxWidth: '100%' }}>
+              <Text size={nameSize} truncate>
                 {name}
               </Text>
               {!isDirect && <RoomAccessIndicator roomId={roomId} />}
@@ -652,12 +662,13 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
                         </FocusTrap>
                       </OverlayCenter>
                     </Overlay>
+                    {inlineTopic && <span className={css.HeaderDivider} aria-hidden />}
                     <Text
                       as="button"
                       type="button"
                       onClick={() => setViewTopic(true)}
                       className={css.HeaderTopic}
-                      size="T200"
+                      size={inlineTopic ? 'T300' : 'T200'}
                       priority="300"
                       truncate
                     >

@@ -320,6 +320,7 @@ export function Direct() {
                         notificationMode={getRoomNotificationMode(notificationPreferences, roomId)}
                         notifications={notifications}
                         unread={unreadRooms.has(roomId)}
+                        direct
                       />
 
                       {timeline && threadNotifications && threadNotifications.size > 0 && (

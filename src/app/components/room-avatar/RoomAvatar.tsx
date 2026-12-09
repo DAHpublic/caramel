@@ -7,7 +7,7 @@ https://cinny.in
 Please see LICENSE file in root of repository for full details.
 */
 
-import { AvatarFallback, AvatarImage, Icon, Icons, color } from 'folds';
+import { AvatarFallback, AvatarImage, Icon, Icons } from 'folds';
 import React, {
   ComponentProps,
   ReactEventHandler,
@@ -19,7 +19,7 @@ import React, {
 import classNames from 'classnames';
 import * as css from './RoomAvatar.css';
 import { getRoomIconSrc } from '../../utils/room';
-import colorMXID from '../../../util/colorMXID';
+import { avatarColorMXID } from '../../../util/colorMXID';
 import { JoinRule } from '../../../types/matrix/room';
 import { useDocumentVisibilityChange } from '../../hooks/useDocumentVisibilityChange';
 import { useDocumentFocusChange } from '../../hooks/useDocumentFocusChange';
@@ -42,7 +42,7 @@ function RoomAvatarError({ roomId, setError, children }: RoomAvatarErrorProps) {
 
   return (
     <AvatarFallback
-      style={{ backgroundColor: colorMXID(roomId ?? ''), color: color.Surface.Container }}
+      style={{ backgroundColor: avatarColorMXID(roomId ?? ''), color: '#fff' }}
       className={css.RoomAvatar}
     >
       {children}
@@ -55,8 +55,13 @@ type RoomAvatarProps = {
   src?: string;
   alt?: string;
   renderFallback: () => ReactNode;
+  /**
+   * Caramel: no colored circle behind the fallback, it takes the parent's
+   * colors instead (server icons in the rail follow the theme this way).
+   */
+  plainFallback?: boolean;
 };
-export function RoomAvatar({ roomId, src, alt, renderFallback }: RoomAvatarProps) {
+export function RoomAvatar({ roomId, src, alt, renderFallback, plainFallback }: RoomAvatarProps) {
   const [error, setError] = useState(false);
 
   const handleLoad: ReactEventHandler<HTMLImageElement> = (evt) => {
@@ -66,7 +71,11 @@ export function RoomAvatar({ roomId, src, alt, renderFallback }: RoomAvatarProps
   if (!src) {
     return (
       <AvatarFallback
-        style={{ backgroundColor: colorMXID(roomId ?? ''), color: color.Surface.Container }}
+        style={
+          plainFallback
+            ? { backgroundColor: 'transparent', color: 'inherit' }
+            : { backgroundColor: avatarColorMXID(roomId ?? ''), color: '#fff' }
+        }
         className={css.RoomAvatar}
       >
         {renderFallback()}
@@ -101,5 +110,12 @@ export const RoomIcon = forwardRef<
     roomType?: string;
   }
 >(({ joinRule, roomType, ...props }, ref) => (
-  <Icon src={getRoomIconSrc(Icons, roomType, joinRule)} {...props} ref={ref} />
+  // Caramel: like Discord, public channels show a plain # / speaker icon.
+  // Only private channels get a marker (lock); the globe badge made every
+  // row look busy. Settings still show the full join rule icons.
+  <Icon
+    src={getRoomIconSrc(Icons, roomType, joinRule === 'public' ? undefined : joinRule)}
+    {...props}
+    ref={ref}
+  />
 ));

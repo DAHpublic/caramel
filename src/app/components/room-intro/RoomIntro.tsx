@@ -12,7 +12,8 @@ import { Avatar, Box, Button, Icon, Icons, Text, as } from 'folds';
 import { useAtomValue } from 'jotai';
 import { timeDayMonthYear, timeHourMinute } from '../../utils/time';
 import { useRoomNavigate } from '../../hooks/useRoomNavigate';
-import { RoomAvatar } from '../room-avatar';
+import { RoomAvatar, RoomIcon } from '../room-avatar';
+import * as css from './RoomIntro.css';
 import { nameInitials } from '../../utils/common';
 import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
 import { useSetting } from '../../state/hooks/settings';
@@ -63,6 +64,7 @@ export const RoomIntro = as<
     event.content.predecessor.room_id;
 
   const [hour24Clock] = useSetting('hour24Clock');
+  const roomType = ct.roomToType.read.get(roomId);
   const isDirect = useAtomValue(mDirectAtom).has(roomId);
 
   let description: string;
@@ -76,19 +78,26 @@ export const RoomIntro = as<
   return (
     <Box direction="Column" grow="Yes" gap="500" {...props} ref={ref}>
       <Box>
-        <Avatar size="500">
-          <RoomAvatar
-            roomId={roomId}
-            src={avatarHttpUrl ?? undefined}
-            alt={name}
-            renderFallback={() => <Text size="H2">{nameInitials(name)}</Text>}
-          />
-        </Avatar>
+        {isDirect ? (
+          <Avatar size="500">
+            <RoomAvatar
+              roomId={roomId}
+              src={avatarHttpUrl ?? undefined}
+              alt={name}
+              renderFallback={() => <Text size="H2">{nameInitials(name)}</Text>}
+            />
+          </Avatar>
+        ) : (
+          // Caramel: Discord-like channel start, a big # (or speaker) in a circle.
+          <span className={css.ChannelIntroIcon}>
+            <RoomIcon size="500" roomType={roomType} />
+          </span>
+        )}
       </Box>
       <Box direction="Column" gap="300">
         <Box direction="Column" gap="100">
-          <Text size="H3" priority="500">
-            {name}
+          <Text size="H2" priority="500">
+            {isDirect ? name : t('Welcome to #{{name}}!', { name })}
           </Text>
           <Text size="T400" priority="400">
             {description}

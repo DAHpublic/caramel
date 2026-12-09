@@ -61,6 +61,7 @@ import { useCallMembers, useCallSession } from '../../hooks/useCall';
 import { useCallEmbed } from '../../hooks/useCallEmbed';
 import { isCallRoom } from '../../utils/room';
 import { VoiceChannelMembers } from './VoiceChannelMembers';
+import * as css from './styles.css';
 import { useJoinVoiceChannel } from './useJoinVoiceChannel';
 import { useMarkAsRead } from '../../hooks/useMarkAsRead';
 import { t } from '../../i18n';
@@ -284,6 +285,8 @@ type RoomNavItemProps = {
   showAvatar?: boolean;
   notifications?: TotalNotifications;
   unread?: boolean;
+  /** Caramel: direct chats show every unread count, channels only mentions. */
+  direct?: boolean;
 };
 export function RoomNavItem({
   roomId,
@@ -296,6 +299,7 @@ export function RoomNavItem({
   joinRule,
   notifications,
   unread,
+  direct,
 }: RoomNavItemProps) {
   const ct = useClient();
   const { baseUrl, userId } = ct.session;
@@ -322,6 +326,10 @@ export function RoomNavItem({
 
   const optionsVisible = hover || !!menuAnchor;
   const unreadOrNotification = (notifications && notifications.count > 0) || unread;
+  // Caramel: like Discord, a channel with plain unread messages only gets bold
+  // text and a small pill on the left; the count badge is kept for mentions
+  // (and for direct chats, where every message is meant for you).
+  const showCountBadge = unreadOrNotification && (direct || !!notifications?.highlight);
   const callSession = useCallSession(roomId);
   const callMembers = useCallMembers(callSession);
   const callEmbed = useCallEmbed();
@@ -352,7 +360,9 @@ export function RoomNavItem({
         onContextMenu={handleContextMenu}
         {...hoverProps}
         {...focusWithinProps}
+        className={css.RoomNavItem}
       >
+        {unreadOrNotification && !selected && <span className={css.UnreadPill} aria-hidden />}
         <NavLink
           to={linkPath}
           onClick={isVoiceChannel ? handleVoiceChannelClick : undefined}
@@ -406,7 +416,7 @@ export function RoomNavItem({
                   <TypingIndicator size="300" disableAnimation />
                 </Badge>
               )}
-              {!optionsVisible && unreadOrNotification && (
+              {!optionsVisible && showCountBadge && (
                 <UnreadBadgeCenter>
                   <UnreadBadge
                     highlight={notifications?.highlight}

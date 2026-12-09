@@ -513,6 +513,7 @@ function SpaceTab({
   return (
     <SidebarItem
       active={selected}
+      data-rail-unread={unreadOrNotification || undefined}
       ref={targetRef}
       aria-disabled={disabled}
       data-drop-child={dropType === 'make-child'}
@@ -527,6 +528,7 @@ function SpaceTab({
             data-id={spaceId}
             ref={triggerRef}
             size={folder ? '300' : '400'}
+            outlined={!avatarUrl}
             onClick={onClick}
             onContextMenu={handleContextMenu}
           >
@@ -534,6 +536,7 @@ function SpaceTab({
               roomId={spaceId}
               src={avatarUrl}
               alt={spaceName}
+              plainFallback
               renderFallback={() => (
                 <Text size={folder ? 'H6' : 'H4'}>{nameInitials(spaceName, 2)}</Text>
               )}
@@ -541,7 +544,9 @@ function SpaceTab({
           </SidebarAvatar>
         )}
       </SidebarItemTooltip>
-      {unreadOrNotification && (
+      {/* Caramel: plain unread = small pill on the left (see data-rail-unread),
+          the red count badge is reserved for mentions, like Discord. */}
+      {unreadOrNotification && notifications?.highlight && (
         <SidebarItemBadge hasCount={notifications.count > 0}>
           <UnreadBadge highlight={notifications.highlight} count={notifications.count} />
         </SidebarItemBadge>
@@ -657,6 +662,7 @@ function ClosedSpaceFolder({
   return (
     <SidebarItem
       active={selected}
+      data-rail-unread={unreadOrNotification || undefined}
       ref={handlerRef}
       aria-disabled={disabled}
       data-drop-child={dropType === 'make-child'}
@@ -694,7 +700,9 @@ function ClosedSpaceFolder({
           </SidebarFolder>
         )}
       </SidebarItemTooltip>
-      {unreadOrNotification && (
+      {/* Caramel: plain unread = small pill on the left (see data-rail-unread),
+          the red count badge is reserved for mentions, like Discord. */}
+      {unreadOrNotification && notifications?.highlight && (
         <SidebarItemBadge hasCount={notifications.count > 0}>
           <UnreadBadge highlight={notifications.highlight} count={notifications.count} />
         </SidebarItemBadge>
